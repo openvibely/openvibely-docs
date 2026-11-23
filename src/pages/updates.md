@@ -6,10 +6,18 @@ Released desktop apps and server binaries can update themselves from the OpenVib
 
 | Installation | Update Method |
 |---|---|
-| macOS, Linux, or Windows desktop app | Approve the update in OpenVibely. The app replaces itself and restarts. |
-| macOS, Linux, or Windows server binary | Approve the update in OpenVibely. The binary replaces itself and restarts. |
+| macOS, Linux, or Windows desktop app | Updates install automatically by default, or can be approved manually. The app replaces itself and restarts. |
+| macOS, Linux, or Windows server binary | Updates install automatically by default, or can be approved manually. The binary replaces itself and restarts. |
 | Docker | Pull the new image and replace the container. Keep `/data` mounted. |
 | Source checkout | Pull the desired source revision and rebuild. |
+
+## Automatic Updates
+
+Open **Settings → App updates** to enable or disable automatic updates for the installation. They are enabled by default, including existing installations without a saved preference. Only administrators and owners can change this setting.
+
+On supported installations, the updater verifies and stages a release, stops admitting new work, waits for active tasks, chats, and automations to finish, then installs and restarts. Hosted updates remain controlled by the hosting administrator; source builds and manually deployed Docker containers require manual deployment. The settings page indicates when automatic installation is unavailable.
+
+Disabling the setting prevents new automatic installations; an already accepted update continues. Hiding update notifications does not disable automatic installation.
 
 ## What Users See
 
@@ -23,7 +31,7 @@ After three failed automatic update checks, OpenVibely pauses checks for 24 hour
 
 ## Accept Or Dismiss An Update
 
-For supported desktop apps and server binaries:
+When automatic updates are disabled, or you want to accept an update manually:
 
 1. Open **Alerts** from the app rail when the update indicator appears.
 2. Review the **OpenVibely update** card: current and available versions, release notes, update state, and active work.
@@ -39,8 +47,8 @@ Click the notice's **×** to dismiss that notification without accepting the upd
 
 | Step | What Happens |
 |---|---|
-| Before approval: download and verify | OpenVibely downloads the replacement and verifies it against signed release metadata before asking for approval. |
-| Drain | After approval, it waits for active AI operations to finish. |
+| Download and verify | OpenVibely downloads the replacement and verifies it against signed release metadata before automatic or manual acceptance. |
+| Drain | After acceptance, it waits for active AI operations to finish. |
 | Replace | A recovery helper replaces the installed app or executable. |
 | Restart | The new version starts and reports healthy. |
 | Complete or roll back | The update is marked complete. If startup or health validation fails, the helper restores the previous version. |
@@ -52,6 +60,10 @@ The updater replaces application files only. App data stays in the platform data
 Browser tabs automatically reload after the restarted server reports a healthy new version, so the updated UI appears without a manual refresh. Native desktop windows load the new UI when the app restarts.
 
 Update targets are bound to their signed release metadata, artifact digest, platform, variant, and the current build's compatibility requirements. OpenVibely also revalidates cached downloads before installation and rejects substituted, incompatible, incorrectly cached, or unsigned targets.
+
+## Retry A Failed Update
+
+Use the manual retry control after a download failure, interruption, cancellation, or rollback. The updater validates and reuses staged files when possible, and downloads missing artifacts when needed. A version already accepted automatically is not automatically accepted again after failure, cancellation, or rollback, including across restarts; a newer release can still install automatically.
 
 ## Reinstall After A Failed Update
 

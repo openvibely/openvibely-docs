@@ -35,14 +35,14 @@ Expand a chart to inspect it in a larger modal preview with interactive tooltips
 
 ## Live Provider Usage
 
-Open **Analytics** from the app rail to see current OpenAI and Anthropic account limits, account identities, and plans. Usage cards request live provider data; a failed refresh does not display stale limits as current. Background monitoring creates deduplicated usage-limit alerts across projects.
+Open **Analytics** from the app rail to see current OpenAI, Anthropic, and Gemini account limits, account identities, and plans. Usage cards request live provider data; a failed refresh does not display stale limits as current. Background monitoring creates deduplicated usage-limit alerts across projects.
 
 Where your provider account offers usage-reset credits or grants, the usage controls let you view and redeem them. Availability and the reset result are determined by the provider.
 
 
 ## Sidebar Usage Meters
 
-Provider-account usage is also available directly in the app rail. Hover over or click a meter to see allowances, reset countdowns, and refresh controls without leaving your work. Usage updates are shared with Analytics.
+Provider-account usage is also available directly in the app rail. Hover over or click a meter to see allowances, reset countdowns, and refresh controls without leaving your work. Usage updates are shared with Analytics. Gemini meters show its five-hour and weekly quotas when supplied by the connected account.
 
 Choose **Settings → Appearance → Account usage meters** for Letters + rings, Logos + rings, Logo fill, or Logos + bars. Meters depend on provider usage data and account access; they are not spending limits or automatic scheduling controls.
 

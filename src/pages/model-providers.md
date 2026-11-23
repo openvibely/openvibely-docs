@@ -18,6 +18,7 @@ Claude Opus and Sonnet configs are alternatives for teams using Anthropic. Local
 |---|---|---|
 | Anthropic | `anthropic` | OAuth, API key; Anthropic API key can also serve as vision fallback when no vision-capable model is configured |
 | OpenAI | `openai` | OAuth, API key; OAuth includes account/workspace tracking |
+| Google Gemini | `gemini` | API key or Google sign-in; personal and business account types, shared OAuth connections, and quota tracking |
 | Ollama | `ollama` | Local provider with configurable base URL and default `http://localhost:11434` |
 | OpenAI-compatible | `openai_compatible` plus preset-specific values | OpenAI-style Chat Completions providers, gateways, and local endpoints with base URL, optional auth header settings, optional extra headers/body, and model discovery when supported |
 | Mixture of Models | `mixture` | Virtual config composed from existing non-mixture reference and aggregator model configs; no separate provider credential |
@@ -41,6 +42,38 @@ OpenVibely ships presets for these OpenAI-compatible providers:
 | Local and self-hosted runtimes | Local vLLM, LM Studio, SGLang, LiteLLM, Inferrs Local, ds4 Local |
 
 These presets are convenience defaults, not separate provider types. They all save as OpenAI-compatible model configs with preset-specific base URLs and discovery behavior.
+
+## Google Gemini
+
+In **Settings → Models**, choose **Google Gemini**, then use an API key or OAuth. For Google sign-in, select **Personal (Google AI subscription)** or **Business (Google Cloud)**. Supply the optional Google Cloud project for business accounts when required; `GOOGLE_CLOUD_PROJECT` supplies the fallback. Finish sign-in and wait for account setup to complete before using the model.
+
+Compatible model configurations share the saved Google connection and refreshed credentials. Model access depends on the connected account. Gemini 4 through business Code Assist sign-in is not yet verified.
+
+Gemini supports image attachments, tools, conversation compaction, and Google-backed web search with source links. Gemini 4 models provide the effort choices below and default to `medium`; temperature is not configurable for them. The default Gemini preset is `gemini-3.8-flash`.
+
+| Model | Reasoning effort | Authentication |
+|---|---|---|
+| `claude-sonnet-5-5-low` | No separate effort dropdown | OAuth only |
+| `claude-sonnet-5-5-medium` | No separate effort dropdown | OAuth only |
+| `claude-sonnet-5-5-high` | No separate effort dropdown | OAuth only |
+| `claude-opus-5-5-low` | No separate effort dropdown | OAuth only |
+| `claude-opus-5-5-medium` | No separate effort dropdown | OAuth only |
+| `claude-opus-5-5-high` | No separate effort dropdown | OAuth only |
+| `gpt-oss-120b-medium` | No separate effort dropdown | OAuth only |
+| `gemini-4-carbon` | low / medium / high | API key or OAuth |
+| `gemini-4-neon` | low / medium / high / xhigh | API key or OAuth |
+| `gemini-4-hydrogen` | low / medium / high / xhigh | API key or OAuth |
+| `gemini-4-argon` | low / medium / high | API key or OAuth |
+| `gemini-3.8-flash` | No separate effort dropdown | API key or OAuth |
+| `gemini-3.6-flash` | No separate effort dropdown | API key or OAuth |
+| `gemini-3.5-flash` | No separate effort dropdown | API key or OAuth |
+| `gemini-3-flash` | No separate effort dropdown | API key or OAuth |
+| `gemini-3.5-flash-lite` | No separate effort dropdown | API key or OAuth |
+| `gemini-3.1-flash-lite` | No separate effort dropdown | API key or OAuth |
+| `gemini-3.1-pro-preview` | No separate effort dropdown | API key or OAuth |
+| `gemini-3-flash-preview` | No separate effort dropdown | API key or OAuth |
+
+The Google-hosted Claude entries encode effort in the model selection. Google-hosted Claude and GPT-OSS require OAuth and do not enable Google-backed web search. These are Google-provider configurations, separate from direct Anthropic or OpenAI connections.
 
 ## OAuth Variables
 

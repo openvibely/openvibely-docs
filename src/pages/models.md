@@ -4,13 +4,14 @@ Models tell OpenVibely how to run AI work. Users configure them from the Models 
 
 ## Bring Your Own Model Access
 
-OpenVibely connects to hosted model providers, gateways, and local or self-hosted inference servers. Bring API keys for providers such as Anthropic, OpenAI, DeepSeek, Mistral, Groq, Cerebras, and Together; use gateways such as OpenRouter or NVIDIA NIM; connect supported Anthropic/OpenAI subscription accounts through OAuth; or run local inference. Built-in presets simplify setup, and custom OpenAI-compatible endpoints support additional providers and gateways. See the [provider catalog](model-providers.html#built-in-presets) for the full preset list.
+OpenVibely connects to hosted model providers, gateways, and local or self-hosted inference servers. Bring API keys for providers such as Anthropic, OpenAI, DeepSeek, Mistral, Groq, Cerebras, and Together; use gateways such as OpenRouter or NVIDIA NIM; connect supported Anthropic/OpenAI/Google accounts through OAuth; or run local inference. Built-in presets simplify setup, and custom OpenAI-compatible endpoints support additional providers and gateways. See the [provider catalog](model-providers.html#built-in-presets) for the full preset list.
 
 | Access Path | How To Set It Up |
 |---|---|
-| Provider API key | Choose Anthropic, OpenAI, or an OpenAI-compatible provider in **Settings → Models**, select API-key authentication where offered, and enter your credentials. Usage is charged to your provider account. |
+| Provider API key | Choose Anthropic, OpenAI, Google Gemini, or an OpenAI-compatible provider in **Settings → Models**, select API-key authentication where offered, and enter your credentials. Usage is charged to your provider account. |
 | Anthropic subscription sign-in | Choose Anthropic and OAuth, then connect your Claude account using the built-in sign-in flow. The app implements subscription OAuth access; availability and usage limits depend on the connected account. |
 | OpenAI subscription sign-in | Choose OpenAI and OAuth, then connect your ChatGPT account using the built-in sign-in flow. The app uses the connected account's supported model access and limits. |
+| Google sign-in | Choose Google Gemini and OAuth, then select your personal or business account type. See [Gemini setup and models](model-providers.html#google-gemini). |
 | Local Ollama | Run Ollama with an installed model, choose Ollama, and set the base URL reachable from OpenVibely. The default is `http://localhost:11434`. |
 | Other local or self-hosted inference | Choose an OpenAI-compatible preset such as LM Studio, Local vLLM, or SGLang, or supply a custom compatible endpoint and model ID. |
 

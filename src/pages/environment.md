@@ -36,7 +36,10 @@ This is a concise reference. See [Configuration](configuration.html) for explana
 | Base URL and redirect | `APP_BASE_URL`, `OAUTH_REDIRECT_MODE` |
 | Anthropic OAuth | `ANTHROPIC_OAUTH_CLIENT_ID`, `ANTHROPIC_OAUTH_CLIENT_SECRET`, authorize/token URL, scopes |
 | OpenAI OAuth | `OPENAI_OAUTH_CLIENT_ID`, `OPENAI_OAUTH_CLIENT_SECRET`, authorize/token URL, scopes |
+| Google Gemini OAuth | `GEMINI_OAUTH_CLIENT_ID`, `GEMINI_OAUTH_CLIENT_SECRET`, `GOOGLE_CLOUD_PROJECT` |
 | Provider bootstrap | `ANTHROPIC_API_KEY` |
+
+For hosted Gemini sign-in, configure a Google OAuth Web application client with `APP_BASE_URL/oauth2callback` as an authorized redirect URI. Without the hosted client credentials, Gemini sign-in uses localhost callbacks. `GOOGLE_CLOUD_PROJECT` is the fallback when the model’s Google Cloud project field is blank.
 
 ## Channels
 

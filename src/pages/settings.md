@@ -14,6 +14,7 @@ Click the **gear at the bottom of the app rail** to open Settings. The left task
 | Channels | Connect external services, authorize inbound users, and configure outbound destinations. | [Channels](channels.html) |
 | Personality | Select an interaction style or create and manage custom personalities. | [Personalities](personalities.html) |
 | Organization | Rename the organization, create invitation links, manage organization roles and membership, and revoke invitations. Ordinary members need explicit project access; admins/owners can access all projects. | [Authentication](authentication.html#organization-members) |
+| App updates | Enable or disable automatic installation on supported installations. | [Updates](updates.html#automatic-updates) |
 | Workers | Configure execution capacity and understand global, project, and model limits. | [Worker Capacity & Dispatch](workers.html) |
 
 Available actions depend on your organization and project permissions. Opening Settings does not grant permission to administer shared resources. Appearance preferences belong to the signed-in user; model connections and other shared configuration have their own scope and permissions.
@@ -63,3 +64,7 @@ See [Projects](projects.html), [Skills and Memory Permissions](projects.html#ski
 ## Custom Pages
 
 Open **Custom pages** to describe a page for an agent to build, install an existing package, or manage published pages. See [Custom Pages](custom-pages.html).
+
+## App Updates
+
+Administrators can enable or disable automatic installation in **Settings → App updates**. It is enabled by default on supported installations. See [Updates](updates.html#automatic-updates) for idle waiting, manual acceptance, and retries.
