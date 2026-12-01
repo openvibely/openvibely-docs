@@ -46,7 +46,7 @@ OpenVibely lets you work in an individual project tab or manage work across proj
 | Schedule | Put project work on a calendar so tasks run once or repeat. |
 | Alerts | Review notifications, failures, approval requests, and update availability. |
 | Analytics | Inspect outcomes, performance, token usage, costs, and provider limits. |
-| Insights | Use Grades, Pulse, and Reflection to understand health, upcoming work, and history. |
+| Insights | Use Pulse and Reflection to understand health, upcoming work, and history. |
 | Settings | Configure appearance, models, agents, workers, channels, and other preferences. |
 
 ## What OpenVibely Provides
@@ -74,7 +74,7 @@ The docs start with a high-level user guide, then go deeper into the subfeatures
 |---|---|
 | Get Started | Product overview, feature hub, install, UI quickstart, first setup, and learning paths. |
 | Workspace | Workspace orientation, Projects, Chat, Tasks, Automations, Schedule, Alerts, and Analytics. |
-| Agents | Reusable worker profiles, Memory, Skill Curation, Personalities, and Multi-Agent Workflows. |
+| Agents | Reusable worker profiles, Memory, Skill Curation, and Multi-Agent Workflows. |
 | Capabilities | Task lifecycle, prompt queue and steering, task diffs, review workflows, worktrees, attachments, scheduled tasks, task chaining, and insights. |
 | Channels | Slack, Telegram, Discord, Email, GitHub, outbound messaging, and webhooks as alternate front doors and reporting paths for project work. |
 | Models | Model configs, provider setup, defaults, and worker capacity. |

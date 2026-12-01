@@ -6,18 +6,18 @@ Click the **gear at the bottom of the app rail** to open Settings. The left task
 
 | Destination | What You Can Configure | Guide |
 |---|---|---|
+| Servers | Connect other installations and control local execution. | [Connected Servers](projects.html#connected-servers) |
 | Appearance | Theme colors, workspace layout, and conversation presentation. | See the controls below. |
 | Shortcuts | Search keyboard actions and filter by category; check the focus requirements for each shortcut. | [Keyboard Shortcuts](keyboard-shortcuts.html) |
 | Models | Connect API keys, supported subscription accounts, or local inference; configure models, defaults, and generation settings. | [Models](models.html) |
 | Agents | Configure reusable execution profiles, plugins, marketplace sources, skills, lifecycle hooks, and advanced settings. | [Agents](agents.html) |
 | Skills | Browse and manage reusable instructions, including bundled document skills and optional learning behavior. | [Skill Curation](skills-and-learning.html) |
 | Channels | Connect external services, authorize inbound users, and configure outbound destinations. | [Channels](channels.html) |
-| Personality | Select an interaction style or create and manage custom personalities. | [Personalities](personalities.html) |
 | Organization | Rename the organization, create invitation links, manage organization roles and membership, and revoke invitations. Ordinary members need explicit project access; admins/owners can access all projects. | [Authentication](authentication.html#organization-members) |
 | App updates | Enable or disable automatic installation on supported installations. | [Updates](updates.html#automatic-updates) |
 | Workers | Configure execution capacity and understand global, project, and model limits. | [Worker Capacity & Dispatch](workers.html) |
 
-Available actions depend on your organization and project permissions. Opening Settings does not grant permission to administer shared resources. Appearance preferences belong to the signed-in user; model connections and other shared configuration have their own scope and permissions.
+Available actions depend on your organization and project permissions. Opening Settings does not grant permission to administer shared resources. Appearance display preferences are saved in the current browser or desktop webview; model connections and other shared configuration have their own scope and permissions.
 
 ## Appearance: Themes
 
@@ -30,6 +30,7 @@ Open **Settings → Appearance → Themes**, search the theme catalog, and selec
 | Surfaces | **Default** uses the theme's standard backgrounds. **Layered** separates the outer frame, page, and cards with distinct shades. |
 | Task list | **Floating** leaves a gap between the list and main page. **Unified** joins them into one continuous surface. |
 | Project tabs | **Detached** keeps tabs separate from the page. **Attached** visually connects the active tab to the page. |
+| Account usage meters | **Logos + rings**, **Circle + dots**, **Circle + dots + numbers**, **Logo fill**, or **Logos + bars**. |
 | Task board columns | **Faint tint**, **Filled**, **Inset cards**, or **Tint + header strip** changes how the board's drop zones and cards are distinguished. |
 
 Use the visual previews to compare options. These change presentation; closing tabs, moving tasks, and changing task categories are separate workspace actions.
@@ -68,3 +69,5 @@ Open **Custom pages** to describe a page for an agent to build, install an exist
 ## App Updates
 
 Administrators can enable or disable automatic installation in **Settings → App updates**. It is enabled by default on supported installations. See [Updates](updates.html#automatic-updates) for idle waiting, manual acceptance, and retries.
+
+Layout defaults are **Default** surfaces, **Floating** task list, **Detached** project tabs, **Logos + rings** usage meters, and **Faint tint** board columns. Saved layout choices are kept in local storage. Settings reopens the last section you visited, with Agents as the initial section.

@@ -11,7 +11,7 @@ On wide desktop and browser layouts, the workspace has four main areas:
 | Area | What It Controls |
 |---|---|
 | Project tabs across the top | Choose one project's workspace or **All projects** for a combined view. |
-| App rail at the far left | Switch between Chat, Tasks, Automations, Schedule, Alerts, Analytics, Grades, Pulse, and Reflection. Settings is at the bottom. Hover an icon to see its label. |
+| App rail at the far left | Switch between Chat, Tasks, Automations, Schedule, Alerts, Analytics, Pulse and Reflection. Settings is at the bottom. Hover an icon to see its label. |
 | Task list beside the rail | Browse and manage tasks in vertically stacked Active, Completed, Backlog, and Scheduled groups. |
 | Main work area | Read Chat or a task thread, review Changes, or use the page selected from the rail. |
 
@@ -57,7 +57,6 @@ The narrow strip at the far left is the app rail. These are its destinations in 
 | Calendar | [Schedule](schedule.html) | Manage one-time and recurring task runs. |
 | Bell | [Alerts](alerts.html) | Review notifications, failures, human approval requests, and available updates. |
 | Bar chart | [Analytics](analytics.html) | Inspect outcomes, performance, token usage, costs, and provider limits. |
-| Document with chart | [Grades](insights.html) | Inspect project health, proactive insights, and idea grading. |
 | Checklist | [Pulse](insights.html) | See running, waiting, and upcoming work and pulse summaries. |
 | History arrow / clock | [Reflection](insights.html) | Review historical activity and generated reflections. |
 | Gear, pinned at the bottom | Settings | Configure Appearance, Models, Agents, Channels, Workers, and other preferences. |
@@ -90,7 +89,6 @@ Open the **Settings** gear at the bottom of the app rail. Its left navigation co
 | [Agents](agents.html) | Configure reusable execution profiles. |
 | [Skills](skills-and-learning.html) | Browse and manage skills in scope. |
 | [Channels](channels.html) | Configure external integrations and messaging. |
-| [Personality](personalities.html) | Choose interaction style and behavior preferences. |
 | [Organization](authentication.html#organization-members) | Invite members and manage organization roles and invitations. Grant project access separately in Project Settings → Sharing. |
 | [Workers](workers.html) | Set execution capacity. |
 
@@ -98,4 +96,4 @@ Right-click an individual project tab and choose **Project Settings** to configu
 
 ## Insights
 
-The **Insights** destinations in the rail are **Grades**, **Pulse**, and **Reflection**. Use these for project health, upcoming work, and historical activity. See [Insights](insights.html) for details.
+The **Insights** destinations in the rail are **Pulse** and **Reflection**. Use these for project health, upcoming work, and historical activity. See [Insights](insights.html) for details.

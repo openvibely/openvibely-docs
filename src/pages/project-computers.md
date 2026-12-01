@@ -34,7 +34,7 @@ Use the composer for uploads and ask the agent to transfer or publish files thro
 
 In the expanded preview, choose **Teach a skill**, start recording, and demonstrate the workflow. Pause and save to send selected screenshots and an action timeline into the task thread for the agent to create a reusable skill, or discard the recording. See [Skill Curation](skills-and-learning.html#teach-a-skill) for skill-write permissions and managing the resulting skill.
 
-Recording stops after ten minutes. Pause before entering private information: screenshots can contain sensitive data even though typed text and clipboard values are omitted from the action log. Preview reconnects preserve the recording; restarting the computer loses an unsaved recording.
+Recording stops after ten minutes. Pause before entering private information: the timeline records typing and shortcuts, and sensitive-field detection is best effort. Text and screenshots may contain private information. Preview reconnects preserve the recording; restarting the computer loses an unsaved recording.
 
 ## Import Chrome Sign-Ins
 

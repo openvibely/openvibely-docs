@@ -6,7 +6,6 @@ Insights are the analysis and reflection surfaces in the OpenVibely app rail. Th
 
 | UI Label | What Users Use It For |
 |---|---|
-| Grades | View proactive insights, health checks and idea grading. |
 | Pulse | See upcoming work and generated pulse summaries. |
 | Reflection | Review historical task activity and generated reflections. |
 
@@ -18,7 +17,7 @@ Pulse separates running work from waiting work, including pending and queued tas
 
 ## How Insights Fit The Workflow
 
-Use the task board for live execution. Use Insights when you want to step back and ask whether tasks reach their goals, which agents, models, skills, or automations produce strong outcomes, what work is coming up, and what historical trends are emerging. Use Analytics to connect outcome and task evidence with provider spend, token consumption, execution performance, and learning.
+Use the task board for live execution. Use Insights when you want to step back and ask what work is coming up and what happened in past tasks. Use Analytics to connect outcome and task evidence with provider spend, token consumption, execution performance, and learning.
 
 ## Live Provider Usage
 

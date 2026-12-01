@@ -106,5 +106,4 @@ Use agent-owned skills when the knowledge should stay with that agent. Use stand
 | [Memory](memory.html) | Explains the protected Memory Curator and managed project memory. |
 | [Skill Curation](skills-and-learning.html) | Explains standalone skills, agent-owned skills, and autonomous curation. |
 | [Models](models.html) | Agents can inherit or choose model behavior. |
-| [Personalities](personalities.html) | Personality settings affect tone and behavior. |
 | [Workflows](workflows.html) | Multi-agent workflows coordinate agents across larger work. |

@@ -55,5 +55,5 @@ Provider usage and reset controls follow account ownership. Use only the account
 | Page | Why It Matters |
 |---|---|
 | [Tasks](tasks.html) | Review the work behind outcome metrics. |
-| [Insights](insights.html) | Grades, Pulse, and Reflection cover health, upcoming work, and history. |
+| [Insights](insights.html) | Pulse and Reflection cover health, upcoming work, and history. |
 | [Alerts](alerts.html) | Review provider usage-limit alerts and task failures. |

@@ -99,7 +99,7 @@ Project Settings reports the current repository-path health as `Healthy`, `Missi
 | Workers | A blank or `0` project limit inherits global capacity; a positive limit sets a project-specific cap. |
 | Agents | The selected project's Agent list includes global agents and its own project-scoped agents, not project-scoped agents from other projects. |
 | Channels | Channel-origin Chat maintains active project context. Slack, Telegram, Discord, and Email inbound allowlists are system-level. Outbound Message Targets and explicit-unsaved-target policy belong to the selected project; X mention authorization is also project-scoped. |
-| Insights | Grades, Pulse, and Reflection summarize project health, upcoming work, and history. |
+| Insights | Pulse and Reflection summarize project health, upcoming work, and history. |
 | Analytics | Summarizes project outcomes, performance, and usage from the Workspace section. |
 
 ## First Project Checklist
@@ -152,3 +152,15 @@ Removing access stops affected live subscriptions and prevents new work from bei
 Project roles enforce application access; they do not sandbox agent processes or isolate repository files and secrets on the host. A separate private-project mode is not currently available.
 
 See [Authentication](authentication.html) for invitations, organization roles, and signing in.
+
+## Connected Servers
+
+Open **Settings → Servers → Add Server** to save another OpenVibely installation. Enter its URL and a name, then choose **Save & connect**. Use your account on that server; leave username and password empty if it allows anonymous access. For SSO, save the server first and use **Sign in with SSO**. Passwords are saved and can be revealed or changed in the server dialog.
+
+**All Projects** combines work across connected servers. Use the searchable server and project pickers to choose where a task or conversation runs. Models and agents come from that destination, and server icons distinguish remote work. This does not copy repositories or move execution to your local machine.
+
+If a server goes offline, drafts are preserved and sending is blocked until you reconnect or choose another destination. Reconnect through **Settings → Servers**.
+
+### Local Execution
+
+The **Run Local services** switch in **Settings → Servers** controls local execution, channels, and automations. Turning it off stops new local work from being admitted and lets active work drain before dependent services stop. Remote connections and the app interface remain available. The setting survives restarts in desktop and web installations.

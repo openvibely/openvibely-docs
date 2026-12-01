@@ -16,7 +16,6 @@ This reference summarizes the major route groups registered by OpenVibely. Use r
 | Models | `/models`, `/models/ollama/available`, model OAuth routes |
 | Workers | `/workers`, worker stats routes |
 | Channels | `/channels`, GitHub, Slack, Telegram, Discord, Email, outbound message targets, webhooks |
-| Personality | `/personality`, custom personality routes |
 | Worktrees | `/tasks/:taskId/worktree`, merge, PR, resolve, abort, cleanup, settings |
 | Chat | `/chat`, `/chat/send`, chat attachments, clear history |
 | Alerts | `/alerts`, unread count, read/delete actions |

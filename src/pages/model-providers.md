@@ -38,7 +38,7 @@ OpenVibely ships presets for these OpenAI-compatible providers:
 | Category | Presets |
 |---|---|
 | Hosted gateways and provider routers | OpenRouter, NVIDIA NIM, DeepInfra, Fireworks, Groq, Mistral, Cerebras, Together, Hugging Face Router, DeepSeek, Moonshot, NovitaAI, Venice, Kilo Code, Arcee AI, GMI Cloud, Chutes |
-| Regional and platform providers | Qwen / DashScope, Qwen / DashScope Intl, Alibaba Coding Plan, Z.AI / GLM, Qianfan, StepFun, StepFun Step Plan, Tencent TokenHub, Tencent TokenHub Intl, Xiaomi MiMo |
+| Regional and platform providers | Qwen / DashScope, Qwen / DashScope Intl, Alibaba Coding Plan, Z.AI / GLM, Z.AI Coding Plan, Qianfan, StepFun, StepFun Step Plan, Tencent TokenHub, Tencent TokenHub Intl, Xiaomi MiMo |
 | Local and self-hosted runtimes | Local vLLM, LM Studio, SGLang, LiteLLM, Inferrs Local, ds4 Local |
 
 These presets are convenience defaults, not separate provider types. They all save as OpenAI-compatible model configs with preset-specific base URLs and discovery behavior.
@@ -134,3 +134,5 @@ The default effort is model-dependent. GPT-6.2 Astra/Sol and GPT-6.1 Sol/Terra d
 Claude Opus 5.5 uses a 128K default and maximum output-token allowance in the Anthropic runtime.
 
 If a configured effort level is not supported by the selected model, OpenVibely falls back to the nearest supported level automatically.
+
+Recent preset support includes Qwen4-Max, Mistral Large 4, GigaChat 4, GLM-5.4 vision, and StepFun Step 5. Reasoning controls and token defaults depend on the selected model. Direct Anthropic Sonnet 4.5 is retired; select an available model when editing an older configuration.

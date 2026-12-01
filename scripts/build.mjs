@@ -56,7 +56,6 @@ const nav = [
       ['Agents Overview', 'agents.md', 'Reusable AI worker profiles'],
       ['Memory', 'memory.md', 'Autonomous project memory creation, recall, updates, and consolidation'],
       ['Skill Curation', 'skills-and-learning.md', 'OpenVibely curates reusable skills from completed work'],
-      ['Personalities', 'personalities.md', 'Reusable tone and behavior profiles'],
       ['Multi-Agent Workflows', 'workflows.md', 'Coordinate work across agents'],
     ],
   },
@@ -78,7 +77,7 @@ const nav = [
       ['Attachments As Context', 'attachments.md', 'Files attached to chat, tasks, queues, and follow-ups'],
       ['Documents With Paperworks', 'documents.md', 'Create and edit Word files, spreadsheets, presentations, and PDFs'],
       ['Scheduled Task Runs', 'scheduled-tasks.md', 'Recurring, one-off, and system maintenance runs'],
-      ['Insights', 'insights.md', 'Grades, Pulse, and Reflection'],
+      ['Insights', 'insights.md', 'Pulse and Reflection'],
     ],
   },
   {

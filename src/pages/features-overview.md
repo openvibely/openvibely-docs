@@ -19,7 +19,7 @@ OpenVibely is **bring your own model access** across hosted providers, gateways,
 | Follow-ups and steering | Continue a task, queue another instruction, edit pending input, or steer an active turn where supported. | [Task Threads & Follow-Ups](task-threads-followups.html), [Prompt Queue & Steering](prompt-queue-steering.html) |
 | Documents | Use Paperworks skills to read, create, and edit Word files, spreadsheets, presentations, and PDFs. | [Documents With Paperworks](documents.html) |
 | Images and file outputs | Generate or edit images in supported OpenAI conversations, create SVG drawings and interactive HTML previews, and browse or download conversation files. | [Image Generation and Editing](chat.html#image-generation-and-editing), [Attachments](attachments.html) |
-| Insights | Grades covers health and insights; Pulse shows current and upcoming work; Reflection covers past activity. | [Insights](insights.html) |
+| Insights | Pulse shows current and upcoming work; Reflection covers past activity. | [Insights](insights.html) |
 | Team access | Invite organization members and grant explicit project roles, transfer ownership, and inspect project audit history. All projects Chat is personal; project conversations are shared with authorized members. | [Authentication](authentication.html), [Project Sharing](projects.html#sharing-and-ownership) |
 | Automations | Project-scoped visual graphs that connect schedules, tasks, Agents, Native approvals, supported GitHub actions, and outcomes through explicit handoffs. | [Automations](automations.html) |
 | Scheduling | Time-based automation for one-time, recurring, and system maintenance runs. | [Schedule](schedule.html), [Scheduled Task Runs](scheduled-tasks.html) |
@@ -88,10 +88,14 @@ See [Settings](settings.html) for every destination and appearance control. Open
 | Create documents or images | [Documents With Paperworks](documents.html), [Image Generation and Editing](chat.html#image-generation-and-editing), and [Attachments](attachments.html) |
 | Track outcomes and upcoming work | [Analytics](analytics.html), [Insights](insights.html), and [Alerts](alerts.html) |
 | Understand work mechanics | [Task Threads & Follow-Ups](task-threads-followups.html), [Task Chaining & Branch Lineage](task-chaining.html), [Lifecycle Hooks](lifecycle-hooks.html), [Worker Capacity & Dispatch](workers.html), and [Scheduled Task Runs](scheduled-tasks.html) |
-| Configure AI behavior | [Models](models.html), [Model Selection & Tool Policy](model-selection-tool-policy.html), [Agents](agents.html), [Memory](memory.html), [Skill Curation](skills-and-learning.html), and [Personalities](personalities.html) |
+| Configure AI behavior | [Models](models.html), [Model Selection & Tool Policy](model-selection-tool-policy.html), [Agents](agents.html), [Memory](memory.html), and [Skill Curation](skills-and-learning.html) |
 | Review generated code | [Task Diffs & Review](task-diffs-review.html), [Review Workflows](review-workflows.html), [Task Lifecycle](task-lifecycle.html), [Git Worktrees & Merge Safety](git-worktrees.html), and [GitHub](github.html) |
 | Run for a team | [Deployment Modes](deployment.html), [Authentication](authentication.html), [Configuration](configuration.html), [Worker Capacity & Dispatch](workers.html), and [Channels Overview](channels.html) |
 
 ## Build Your Own Pages
 
 Create dashboards and tools for a project with [Custom Pages](custom-pages.html). Describe what you need, let a task build it, and use its saved side chat to ask questions or request edits.
+
+## Work Across Servers
+
+Connect other installations under **Settings → Servers**, then use **All Projects** to work across them. Choose where chats and tasks run without opening a separate app for each server. See [Connected Servers](projects.html#connected-servers).
