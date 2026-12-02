@@ -44,7 +44,7 @@ Where your provider account offers usage-reset credits or grants, the usage cont
 
 Provider-account usage is also available directly in the app rail. Hover over or click a meter to see allowances, reset countdowns, and refresh controls without leaving your work. Usage updates are shared with Analytics. Gemini meters show its five-hour and weekly quotas when supplied by the connected account.
 
-Choose **Settings → Appearance → Account usage meters** for Letters + rings, Logos + rings, Logo fill, or Logos + bars. Meters depend on provider usage data and account access; they are not spending limits or automatic scheduling controls.
+Choose **Settings → Appearance → Account usage meters** for Logos + rings, Circle + dots, Circle + dots + numbers, Logo fill, or Logos + bars. Meters depend on provider usage data and account access; they are not spending limits or automatic scheduling controls.
 
 ## Account Usage Permissions
 

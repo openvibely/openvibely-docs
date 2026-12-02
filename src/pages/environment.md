@@ -6,7 +6,7 @@ This is a concise reference. See [Configuration](configuration.html) for explana
 
 | Variable | Default |
 |---|---|
-| `PORT` | `3001` server, `0` desktop |
+| `PORT` | `3001` server and desktop |
 | `DATABASE_PATH` | `~/.openvibely/openvibely.db` |
 | `DATABASE_URL` | empty |
 | `ENVIRONMENT` | `development` |
@@ -15,6 +15,10 @@ This is a concise reference. See [Configuration](configuration.html) for explana
 | `OPENVIBELY_ENABLE_LOCAL_REPO_PATH` | false server, true desktop when unset |
 | `OPENVIBELY_PLUGIN_ROOT` | app-local plugin root when unset |
 | `OPENVIBELY_CODEX_REASONING_EFFORT` | Model-dependent fallback when no supported Codex effort is configured. GPT-6.1 Sol/Terra default to `low`; see [Model Providers](model-providers.html) for supported effort levels and defaults. |
+
+## Local Services
+
+Set `OPENVIBELY_LOCAL_BACKEND=off` to disable local execution in desktop mode. You can also use **Settings → Servers → Run Local services**; the choice persists across restarts. Desktop stores it in its config file, while standalone web servers store the switch setting in the database. The interface and remote connections remain available. See [Connected Servers](projects.html#connected-servers).
 
 ## Auth
 

@@ -121,12 +121,12 @@ In Chat or a task thread, click the model name at the bottom of the composer to 
 
 ### Find And Select A Model
 
-- **Provider groups:** Hover over or click a provider to open its model submenu. OpenAI-compatible configurations use their provider preset names where available.
+- **Provider icons:** Select a provider in the icon rail to show its models. OpenAI-compatible configurations use their provider preset names where available.
 - **Search models:** Search by configuration name, provider, model ID, or the model's displayed details. Results appear directly in the menu across provider groups.
 - **Favorites:** Click a model's star to add or remove it from **Favorites** in the main menu. Favorites are saved, so frequently used models are easier to reach next time.
 - **Auto/default choices:** These appear when offered by the current composer. They follow the app's selection rules rather than selecting a named configuration explicitly. See [Model Selection & Tool Policy](model-selection-tool-policy.html).
 
-Click a model row to select it. The composer displays the selected model. You can also navigate rows with Up/Down, open a focused provider with Right, return from its submenu with Left, and activate a focused model with Enter.
+Click a model row to select it. The composer displays the selected model. You can also navigate rows with Up/Down, move from the provider rail into the model list with Right, return to the rail with Left, and activate a focused model with Enter.
 
 ### Reasoning Effort And Fast Mode
 

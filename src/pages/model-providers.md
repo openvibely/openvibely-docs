@@ -126,7 +126,6 @@ The default effort is model-dependent. GPT-6.2 Astra/Sol and GPT-6.1 Sol/Terra d
 | Claude Mythos 5 | low · medium · high · xhigh · **max** |
 | Claude Opus 4.6 | low · medium · high · **max** |
 | Claude Sonnet 4.6 | low · medium · high · **max** |
-| Claude Sonnet 4.5 | *(no effort — reasoning not supported)* |
 | Claude Haiku 4.5 | *(no effort — reasoning not supported)* |
 
 `xhigh` and `max` are distinct effort choices on models that support both. Claude Haiku 5.5 defaults to `medium` and supports API key or OAuth authentication; it does not support configurable temperature.

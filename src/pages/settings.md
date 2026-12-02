@@ -37,7 +37,7 @@ Use the visual previews to compare options. These change presentation; closing t
 
 ## Account Usage Meters
 
-In Appearance, choose Letters + rings, Logos + rings, Logo fill, or Logos + bars to display provider allowances in the app rail. See [Sidebar Usage Meters](analytics.html#sidebar-usage-meters).
+In Appearance, choose Logos + rings, Circle + dots, Circle + dots + numbers, Logo fill, or Logos + bars to display provider allowances in the app rail. See [Sidebar Usage Meters](analytics.html#sidebar-usage-meters).
 
 ## Project Computer
 
