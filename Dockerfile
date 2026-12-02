@@ -36,6 +36,7 @@ ENV NODE_ENV=production \
 
 COPY --from=node-runtime /lib/ld-musl-*.so.1 /lib/
 COPY --from=node-runtime /usr/lib/libgcc_s.so.1 /usr/lib/
+COPY --from=node-runtime /usr/lib/libatomic.so.1* /usr/lib/
 COPY --from=node-runtime /usr/lib/libstdc++.so.6* /usr/lib/
 COPY --from=node-runtime /usr/local/bin/node /usr/local/bin/node
 COPY --from=builder /app/dist /app/dist
