@@ -155,12 +155,8 @@ See [Authentication](authentication.html) for invitations, organization roles, a
 
 ## Connected Servers
 
-Open **Settings → Servers → Add Server** to save another OpenVibely installation. Enter its URL and a name, then choose **Save & connect**. Use your account on that server; leave username and password empty if it allows anonymous access. For SSO, save the server first and use **Sign in with SSO**. Passwords are saved and can be revealed or changed in the server dialog.
-
-**All Projects** combines work across connected servers. Use the searchable server and project pickers to choose where a task or conversation runs. Models and agents come from that destination, and server icons distinguish remote work. This does not copy repositories or move execution to your local machine.
-
-If a server goes offline, drafts are preserved and sending is blocked until you reconnect or choose another destination. Reconnect through **Settings → Servers**.
+Connect other installations and choose where tasks and chats run. See [Servers](servers.html) for setup, authentication, and reconnecting.
 
 ### Local Execution
 
-The **Run Local services** switch in **Settings → Servers** controls local execution, channels, and automations. Turning it off stops new local work from being admitted and lets active work drain before dependent services stop. Remote connections and the app interface remain available. The setting survives restarts in desktop and web installations.
+See [Local Services](servers.html#local-services) to control local execution while keeping remote connections available.

@@ -39,6 +39,7 @@ const nav = [
       ['Keyboard Shortcuts', 'keyboard-shortcuts.md', 'Keyboard controls and their focus requirements'],
       ['Settings', 'settings.md', 'Appearance controls and every Settings destination'],
       ['Projects', 'projects.md', 'Create, switch, and configure workspaces'],
+      ['Servers', 'servers.md', 'Connect installations and choose where work runs'],
       ['Project Computers', 'project-computers.md', 'Local task desktops, browsers, and skill demonstrations'],
       ['Chat', 'chat.md', 'Plan and orchestrate from a project conversation'],
       ['Tasks', 'tasks.md', 'Run, monitor, and review AI coding work'],

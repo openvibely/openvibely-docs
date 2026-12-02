@@ -6,7 +6,7 @@ Click the **gear at the bottom of the app rail** to open Settings. The left task
 
 | Destination | What You Can Configure | Guide |
 |---|---|---|
-| Servers | Connect other installations and control local execution. | [Connected Servers](projects.html#connected-servers) |
+| Servers | Connect other installations and control local execution. | [Servers](servers.html) |
 | Appearance | Theme colors, workspace layout, and conversation presentation. | See the controls below. |
 | Shortcuts | Search keyboard actions and filter by category; check the focus requirements for each shortcut. | [Keyboard Shortcuts](keyboard-shortcuts.html) |
 | Models | Connect API keys, supported subscription accounts, or local inference; configure models, defaults, and generation settings. | [Models](models.html) |

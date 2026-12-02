@@ -18,7 +18,7 @@ This is a concise reference. See [Configuration](configuration.html) for explana
 
 ## Local Services
 
-Set `OPENVIBELY_LOCAL_BACKEND=off` to disable local execution in desktop mode. You can also use **Settings → Servers → Run Local services**; the choice persists across restarts. Desktop stores it in its config file, while standalone web servers store the switch setting in the database. The interface and remote connections remain available. See [Connected Servers](projects.html#connected-servers).
+Set `OPENVIBELY_LOCAL_BACKEND=off` to disable local execution in desktop mode. You can also use **Settings → Servers → Run Local services**; the choice persists across restarts. Desktop stores it in its config file, while standalone web servers store the switch setting in the database. The interface and remote connections remain available. See [Servers](servers.html).
 
 ## Auth
 

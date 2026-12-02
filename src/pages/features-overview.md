@@ -98,4 +98,4 @@ Create dashboards and tools for a project with [Custom Pages](custom-pages.html)
 
 ## Work Across Servers
 
-Connect other installations under **Settings → Servers**, then use **All Projects** to work across them. Choose where chats and tasks run without opening a separate app for each server. See [Connected Servers](projects.html#connected-servers).
+Connect other installations under **Settings → Servers**, then use **All Projects** to work across them. Choose where chats and tasks run without opening a separate app for each server. See [Servers](servers.html).

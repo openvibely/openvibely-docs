@@ -200,4 +200,4 @@ For SVG drawings, interactive HTML outputs, gallery controls, and revision examp
 
 ## Working Across Servers
 
-In **All Projects**, choose a server and then a project before sending. Search either picker to find the destination. The model picker groups choices by provider and uses that server’s models. Switching destinations preserves draft text and attachments. An offline destination blocks sending until it is reachable or you choose another one. See [Connected Servers](projects.html#connected-servers).
+In **All Projects**, choose a server and then a project before sending. Search either picker to find the destination. The model picker groups choices by provider and uses that server’s models. Switching destinations preserves draft text and attachments. An offline destination blocks sending until it is reachable or you choose another one. See [Servers](servers.html).
