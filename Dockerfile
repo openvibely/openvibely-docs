@@ -1,7 +1,7 @@
 # =============================================================================
 # Stage 1: Build the static docs site
 # =============================================================================
-FROM node:22-alpine AS builder
+FROM node:26-alpine AS builder
 
 WORKDIR /app
 
@@ -15,7 +15,7 @@ RUN npm run build
 # =============================================================================
 # Stage 2: Collect the minimal Node runtime files needed by scratch
 # =============================================================================
-FROM node:22-alpine AS node-runtime
+FROM node:26-alpine AS node-runtime
 
 # =============================================================================
 # Stage 3: Scratch runtime for the generated static site
