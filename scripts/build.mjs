@@ -16,120 +16,149 @@ const stylesVersion = createHash('sha256')
 
 const outlineVersion = createHash('sha256')
   .update(await readFile(join(publicDir, 'assets', 'page-outline.js')))
-  .digest('hex').slice(0, 12);
+  .digest('hex')
+  .slice(0, 12);
 
-const nav = [
+const hubs = [
   {
-    section: 'Get Started',
-    description: 'Overview, install, quickstart, and setup path',
-    items: [
-      ['Overview', 'index.md', 'The product, the web UI, and the main workflow'],
-      ['Features Overview', 'features-overview.md', 'A high-level hub for the OpenVibely app'],
-      ['Install', 'installation.md', 'Run OpenVibely and open the web app'],
-      ['Quickstart', 'quickstart.md', 'Use the UI to create a project and run work'],
-      ['First-Time Setup', 'first-time-setup.md', 'Recommended setup order inside the app'],
-      ['Learning Paths', 'learning-paths.md', 'Pick the path that matches your role'],
+    id: 'guides',
+    label: 'Guides',
+    groups: [
+      {
+        section: 'Get Started',
+        items: [
+          ['Overview', 'index.md', 'The product, the web UI, and the main workflow'],
+          ['Features Overview', 'features-overview.md', 'A high-level hub for the OpenVibely app'],
+          ['Install', 'installation.md', 'Run OpenVibely and open the web app'],
+          ['Quickstart', 'quickstart.md', 'Use the UI to create a project and run work'],
+          ['First-Time Setup', 'first-time-setup.md', 'Recommended setup order inside the app'],
+          ['Learning Paths', 'learning-paths.md', 'Pick the path that matches your role'],
+        ],
+      },
+      {
+        section: 'Workspace',
+        items: [
+          ['Workspace Overview', 'dashboard.md', 'Find your way around project work and settings'],
+          ['Projects', 'projects.md', 'Create, switch, and configure workspaces'],
+          ['Chat', 'chat.md', 'Plan and orchestrate from a project conversation'],
+          ['Tasks', 'tasks.md', 'Run, monitor, and review AI coding work'],
+          ['Custom Pages', 'custom-pages.md', 'Build project dashboards and tools with page-aware chat'],
+          ['Automations', 'automations.md', 'Connect supported capabilities in live visual graphs'],
+        ],
+      },
+      {
+        section: 'Views & Setup',
+        items: [
+          ['Schedule', 'schedule.md', 'Calendar-driven project work'],
+          ['Alerts', 'alerts.md', 'Failures and follow-up notifications'],
+          ['Analytics', 'analytics.md', 'Task outcomes, model performance, and provider usage'],
+          ['Project Computers', 'project-computers.md', 'Local task desktops, browsers, and skill demonstrations'],
+          ['Servers', 'servers.md', 'Connect installations and choose where work runs'],
+          ['Settings', 'settings.md', 'Appearance controls and every Settings destination'],
+          ['Keyboard Shortcuts', 'keyboard-shortcuts.md', 'Keyboard controls and their focus requirements'],
+        ],
+      },
     ],
   },
   {
-    section: 'Workspace',
-    description: 'Daily project work in the UI',
-    items: [
-      ['Workspace Overview', 'dashboard.md', 'Find your way around project work and settings'],
-      ['Keyboard Shortcuts', 'keyboard-shortcuts.md', 'Keyboard controls and their focus requirements'],
-      ['Settings', 'settings.md', 'Appearance controls and every Settings destination'],
-      ['Projects', 'projects.md', 'Create, switch, and configure workspaces'],
-      ['Servers', 'servers.md', 'Connect installations and choose where work runs'],
-      ['Project Computers', 'project-computers.md', 'Local task desktops, browsers, and skill demonstrations'],
-      ['Chat', 'chat.md', 'Plan and orchestrate from a project conversation'],
-      ['Tasks', 'tasks.md', 'Run, monitor, and review AI coding work'],
-      ['Custom Pages', 'custom-pages.md', 'Build project dashboards and tools with page-aware chat'],
-      ['Automations', 'automations.md', 'Connect supported capabilities in live visual graphs'],
-      ['Schedule', 'schedule.md', 'Calendar-driven project work'],
-      ['Alerts', 'alerts.md', 'Failures and follow-up notifications'],
-      ['Analytics', 'analytics.md', 'Task outcomes, model performance, and provider usage'],
+    id: 'workflows',
+    label: 'Workflows',
+    groups: [
+      {
+        section: 'Agents & Learning',
+        items: [
+          ['Agents Overview', 'agents.md', 'Reusable AI worker profiles'],
+          ['Memory', 'memory.md', 'Autonomous project memory creation, recall, updates, and consolidation'],
+          ['Skill Curation', 'skills-and-learning.md', 'OpenVibely curates reusable skills from completed work'],
+          ['Multi-Agent Workflows', 'workflows.md', 'Coordinate work across agents'],
+          ['Lifecycle Hooks', 'lifecycle-hooks.md', 'Supporting hooks for memory, skills, routing, and learning'],
+        ],
+      },
+      {
+        section: 'Execution',
+        items: [
+          ['Task Lifecycle', 'task-lifecycle.md', 'From prompt to queued, running, completed, or failed'],
+          ['Swarm Orchestration', 'swarm-orchestration.md', 'Coordinate planner, worker, reviewer, and merger task roles'],
+          ['Task Threads & Follow-Ups', 'task-threads-followups.md', 'Continue one task through queued follow-ups and preserved context'],
+          ['Task Goals', 'task-goals.md', 'Persistent objectives with autonomous continuation and evaluation'],
+          ['Task Chaining & Branch Lineage', 'task-chaining.md', 'Dependent work with parent/child task and branch context'],
+          ['Prompt Queue & Steering', 'prompt-queue-steering.md', 'Keep chat moving with queued follow-ups and active-turn steering'],
+          ['Scheduled Task Runs', 'scheduled-tasks.md', 'Recurring, one-off, and system maintenance runs'],
+        ],
+      },
+      {
+        section: 'Review & Files',
+        items: [
+          ['Task Diffs & Review', 'task-diffs-review.md', 'Inspect generated file changes, live diffs, and review comments'],
+          ['Review Workflows', 'review-workflows.md', 'Inspect, comment on, merge, or publish generated changes'],
+          ['Git Worktrees & Merge Safety', 'git-worktrees.md', 'Isolated changes, branch safety, conflicts, and cleanup'],
+          ['Attachments As Context', 'attachments.md', 'Files attached to chat, tasks, queues, and follow-ups'],
+          ['Documents With Paperworks', 'documents.md', 'Create and edit Word files, spreadsheets, presentations, and PDFs'],
+          ['Runtime Capabilities', 'runtime-capabilities.md', 'Mode, provider, agent, and integration action boundaries'],
+          ['Insights', 'insights.md', 'Pulse and Reflection'],
+        ],
+      },
     ],
   },
   {
-    section: 'Agents',
-    description: 'Reusable worker profiles and learned behavior',
-    items: [
-      ['Agents Overview', 'agents.md', 'Reusable AI worker profiles'],
-      ['Memory', 'memory.md', 'Autonomous project memory creation, recall, updates, and consolidation'],
-      ['Skill Curation', 'skills-and-learning.md', 'OpenVibely curates reusable skills from completed work'],
-      ['Multi-Agent Workflows', 'workflows.md', 'Coordinate work across agents'],
+    id: 'integrations',
+    label: 'Integrations',
+    groups: [
+      {
+        section: 'Models',
+        items: [
+          ['Models Overview', 'models.md', 'Provider access and model defaults'],
+          ['Mixture of Models', 'mixture-of-models.md', 'Reference-model advice with an acting aggregator'],
+          ['Model Selection & Tool Policy', 'model-selection-tool-policy.md', 'Mode-gated tools, provider behavior, and model choice'],
+          ['Model Providers', 'model-providers.md', 'Provider-specific setup details'],
+          ['Worker Capacity & Dispatch', 'workers.md', 'Capacity controls for active execution'],
+        ],
+      },
+      {
+        section: 'Channels',
+        items: [
+          ['Channels Overview', 'channels.md', 'How external channels connect to projects'],
+          ['Outbound Messaging', 'outbound-messaging.md', 'Project-scoped destinations and proactive agent sends'],
+          ['GitHub', 'github.md', 'Repository access and pull request workflows'],
+          ['Slack', 'slack.md', 'Team chat integration'],
+          ['Telegram', 'telegram.md', 'Mobile bot control'],
+          ['Discord', 'discord.md', 'Bot DMs, mentioned server messages, threads, and attachments'],
+          ['Email', 'email.md', 'Authorized inbox intake and threaded SMTP replies'],
+          ['X', 'x.md', 'Mention-driven project work through X'],
+          ['Webhook Triggers', 'webhooks.md', 'Create one project task from trusted external systems'],
+        ],
+      },
     ],
   },
   {
-    section: 'Capabilities',
-    description: 'Feature deep dives and review workflows',
-    items: [
-      ['Task Lifecycle', 'task-lifecycle.md', 'From prompt to queued, running, completed, or failed'],
-      ['Swarm Orchestration', 'swarm-orchestration.md', 'Coordinate planner, worker, reviewer, and merger task roles'],
-      ['Runtime Capabilities', 'runtime-capabilities.md', 'Mode, provider, agent, and integration action boundaries'],
-      ['Lifecycle Hooks', 'lifecycle-hooks.md', 'Supporting hooks for memory, skills, routing, and learning'],
-      ['Task Threads & Follow-Ups', 'task-threads-followups.md', 'Continue one task through queued follow-ups and preserved context'],
-      ['Task Goals', 'task-goals.md', 'Persistent objectives with autonomous continuation and evaluation'],
-      ['Task Chaining & Branch Lineage', 'task-chaining.md', 'Dependent work with parent/child task and branch context'],
-      ['Prompt Queue & Steering', 'prompt-queue-steering.md', 'Keep chat moving with queued follow-ups and active-turn steering'],
-      ['Task Diffs & Review', 'task-diffs-review.md', 'Inspect generated file changes, live diffs, and review comments'],
-      ['Review Workflows', 'review-workflows.md', 'Inspect, comment on, merge, or publish generated changes'],
-      ['Git Worktrees & Merge Safety', 'git-worktrees.md', 'Isolated changes, branch safety, conflicts, and cleanup'],
-      ['Attachments As Context', 'attachments.md', 'Files attached to chat, tasks, queues, and follow-ups'],
-      ['Documents With Paperworks', 'documents.md', 'Create and edit Word files, spreadsheets, presentations, and PDFs'],
-      ['Scheduled Task Runs', 'scheduled-tasks.md', 'Recurring, one-off, and system maintenance runs'],
-      ['Insights', 'insights.md', 'Pulse and Reflection'],
-    ],
-  },
-  {
-    section: 'Channels',
-    description: 'Use OpenVibely from team tools',
-    items: [
-      ['Channels Overview', 'channels.md', 'How external channels connect to projects'],
-      ['Outbound Messaging', 'outbound-messaging.md', 'Project-scoped destinations and proactive agent sends'],
-      ['GitHub', 'github.md', 'Repository access and pull request workflows'],
-      ['Slack', 'slack.md', 'Team chat integration'],
-      ['Telegram', 'telegram.md', 'Mobile bot control'],
-      ['Discord', 'discord.md', 'Bot DMs, mentioned server messages, threads, and attachments'],
-      ['Email', 'email.md', 'Authorized inbox intake and threaded SMTP replies'],
-      ['X', 'x.md', 'Mention-driven project work through X'],
-      ['Webhook Triggers', 'webhooks.md', 'Create one project task from trusted external systems'],
-    ],
-  },
-  {
-    section: 'Models',
-    description: 'Provider access and execution capacity',
-    items: [
-      ['Models Overview', 'models.md', 'Provider access and model defaults'],
-      ['Mixture of Models', 'mixture-of-models.md', 'Reference-model advice with an acting aggregator'],
-      ['Model Selection & Tool Policy', 'model-selection-tool-policy.md', 'Mode-gated tools, provider behavior, and model choice'],
-      ['Model Providers', 'model-providers.md', 'Provider-specific setup details'],
-      ['Worker Capacity & Dispatch', 'workers.md', 'Capacity controls for active execution'],
-    ],
-  },
-  {
-    section: 'Platforms',
-    description: 'Deployment modes and access control',
-    items: [
-      ['Deployment Modes', 'deployment.md', 'Server, desktop, Docker, and VPS setups'],
-      ['Updates', 'updates.md', 'Desktop, binary, Docker, and source update paths'],
-      ['Authentication', 'authentication.md', 'Local auth, OAuth, and access control'],
-      ['Configuration', 'configuration.md', 'Runtime settings for operators'],
-      ['Environment Variables', 'environment.md', 'Complete environment variable reference'],
-    ],
-  },
-  {
-    section: 'Gateway & Ops',
-    description: 'Reference, APIs, operations, and troubleshooting',
-    items: [
-      ['API Reference', 'api-reference.md', 'Swagger and integration endpoints'],
-      ['Routes', 'routes.md', 'Implemented web and API routes'],
-      ['Troubleshooting', 'troubleshooting.md', 'Common setup and runtime issues'],
-      ['Glossary', 'glossary.md', 'Product terms and meanings'],
-      ['LLM Index', 'llms.md', 'Machine-readable docs entry points'],
+    id: 'reference',
+    label: 'Reference',
+    groups: [
+      {
+        section: 'Platforms',
+        items: [
+          ['Deployment Modes', 'deployment.md', 'Server, desktop, Docker, and VPS setups'],
+          ['Updates', 'updates.md', 'Desktop, binary, Docker, and source update paths'],
+          ['Authentication', 'authentication.md', 'Local auth, OAuth, and access control'],
+          ['Configuration', 'configuration.md', 'Runtime settings for operators'],
+          ['Environment Variables', 'environment.md', 'Complete environment variable reference'],
+        ],
+      },
+      {
+        section: 'Gateway & Ops',
+        items: [
+          ['API Reference', 'api-reference.md', 'Swagger and integration endpoints'],
+          ['Routes', 'routes.md', 'Implemented web and API routes'],
+          ['Troubleshooting', 'troubleshooting.md', 'Common setup and runtime issues'],
+          ['Glossary', 'glossary.md', 'Product terms and meanings'],
+          ['LLM Index', 'llms.md', 'Machine-readable docs entry points'],
+        ],
+      },
     ],
   },
 ];
+
+const allGroups = hubs.flatMap(hub => hub.groups);
 
 function slugFor(file) {
   if (file === 'index.md') return 'index.html';
@@ -305,11 +334,34 @@ function sourceModifiedDate(file) {
 }
 
 function pageDetails(file) {
-  for (const group of nav) {
-    const item = group.items.find(([, itemFile]) => itemFile === file);
-    if (item) return { group: group.section, label: item[0], summary: item[2] };
+  for (const hub of hubs) {
+    for (const group of hub.groups) {
+      const item = group.items.find(([, itemFile]) => itemFile === file);
+      if (item) return { hub, group: group.section, label: item[0], summary: item[2] };
+    }
   }
   throw new Error(`Navigation details missing for ${file}`);
+}
+
+function hubFirstSlug(hub) {
+  return slugFor(hub.groups[0].items[0][1]);
+}
+
+function hubLinks(activeHubId) {
+  return hubs.map(hub => {
+    const current = hub.id === activeHubId ? ' aria-current="true"' : '';
+    return `<a href="${hubFirstSlug(hub)}" data-hub="${hub.id}"${current}>${escapeHtml(hub.label)}</a>`;
+  }).join('');
+}
+
+function sidebar(activeHub, activeFile) {
+  return activeHub.groups.map(group => {
+    const items = group.items.map(([label, file]) => {
+      const active = file === activeFile ? ' active' : '';
+      return `<a class="nav-link${active}" href="${slugFor(file)}"${active ? ' aria-current="page"' : ''}><span>${escapeHtml(label)}</span></a>`;
+    }).join('\n');
+    return `<div class="side-group"><div class="side-group-title">${escapeHtml(group.section)}</div><div class="side-items">${items}</div></div>`;
+  }).join('\n');
 }
 
 function tableOfContents(html) {
@@ -351,6 +403,7 @@ function installChooser() {
       </fieldset>
     </div>
     <div class="install-command">
+      <span class="prompt-sigil" aria-hidden="true">$</span>
       <code data-install-command>curl -fsSL https://openvibely.ai/install.sh | bash -s -- --variant desktop</code>
       <button type="button" data-install-copy title="Copy install command">Copy</button>
     </div>
@@ -358,26 +411,22 @@ function installChooser() {
   </section>`;
 }
 
-function sidebar(activeFile) {
-  return nav.map((group) => {
-    const isOpen = group.items.some(([, file]) => file === activeFile);
-    const items = group.items.map(([label, file, description]) => {
-      const active = file === activeFile ? ' active' : '';
-      return `<a class="nav-link${active}" href="${slugFor(file)}"${active ? ' aria-current="page"' : ''}><span>${escapeHtml(label)}</span></a>`;
-    }).join('\n');
-    return `<details class="nav-section"${isOpen ? ' open' : ''}><summary><span><strong>${escapeHtml(group.section)}</strong></span></summary><div class="nav-items">${items}</div></details>`;
-  }).join('\n');
-}
-
 function clientScript() {
   return `<script>
     (function () {
       var sidebar = document.querySelector('.sidebar');
+      var sidebarNav = document.querySelector('.sidebar-nav');
       var toggle = document.querySelector('.menu-toggle');
       var backdrop = document.querySelector('.nav-backdrop');
       var mobileNav = window.matchMedia('(max-width: 900px)');
-      var sections = Array.from(document.querySelectorAll('.nav-section'));
-      var search = document.querySelector('#docs-search');
+      var searchTrigger = document.querySelector('#open-search');
+      var cmdkBackdrop = document.querySelector('#cmdk-backdrop');
+      var cmdkInput = document.querySelector('#docs-search');
+      var cmdkList = document.querySelector('#cmdk-list');
+      var searchIndex = null;
+      var searchPromise = null;
+      var selectedHit = -1;
+      var lastFocusedBeforeSearch = null;
 
       function setNavOpen(open, restoreFocus) {
         document.body.classList.toggle('nav-open', open);
@@ -386,31 +435,109 @@ function clientScript() {
           sidebar.toggleAttribute('inert', mobileNav.matches && !open);
         }
         if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        if (open && mobileNav.matches && search) search.focus();
+        if (open && mobileNav.matches && sidebar) {
+          var firstLink = sidebar.querySelector('a');
+          if (firstLink) firstLink.focus();
+        }
         if (restoreFocus && mobileNav.matches && toggle) toggle.focus();
       }
 
-      sections.forEach(function (section) {
-        section.addEventListener('toggle', function () {
-          if (!section.open || (search && search.value.trim())) return;
-          sections.forEach(function (other) {
-            if (other !== section) other.open = false;
-          });
-        });
-      });
+      function escapeText(value) {
+        return String(value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
 
-      if (search) {
-        search.addEventListener('input', function () {
-          var query = search.value.trim().toLowerCase();
-          sections.forEach(function (section) {
-            var links = Array.from(section.querySelectorAll('.nav-link'));
-            links.forEach(function (link) {
-              link.hidden = Boolean(query) && !link.textContent.toLowerCase().includes(query);
-            });
-            section.hidden = Boolean(query) && links.every(function (link) { return link.hidden; });
-            if (query && !section.hidden) section.open = true;
-            if (!query) section.open = Boolean(section.querySelector('.nav-link.active'));
+      function loadSearchIndex() {
+        if (searchIndex) return Promise.resolve(searchIndex);
+        if (!cmdkBackdrop || !cmdkBackdrop.dataset || !cmdkBackdrop.dataset.searchIndex) return Promise.resolve([]);
+        if (!searchPromise) {
+          searchPromise = fetch(cmdkBackdrop.dataset.searchIndex, { headers: { Accept: 'application/json' } })
+            .then(function (res) { return res.ok ? res.json() : []; })
+            .then(function (data) { searchIndex = Array.isArray(data) ? data : []; return searchIndex; })
+            .catch(function () { searchPromise = null; return []; });
+        }
+        return searchPromise;
+      }
+
+      function renderSearchResults(query) {
+        if (!cmdkList) return;
+        var items = searchIndex || [];
+        var term = (query || '').trim().toLowerCase();
+        var hits = items.filter(function (item) {
+          if (!term) return true;
+          return item.label.toLowerCase().includes(term)
+            || item.group.toLowerCase().includes(term)
+            || item.hub.toLowerCase().includes(term)
+            || item.summary.toLowerCase().includes(term);
+        }).slice(0, 16);
+        selectedHit = hits.length ? 0 : -1;
+        if (!hits.length) {
+          cmdkList.innerHTML = '<div class="cmdk-empty">No matching documentation pages</div>';
+          return;
+        }
+        cmdkList.innerHTML = hits.map(function (hit, index) {
+          return '<a class="cmdk-item" role="option" aria-selected="' + (index === 0 ? 'true' : 'false') + '" href="' + escapeText(hit.href) + '">'
+            + '<span>' + escapeText(hit.label) + '</span>'
+            + '<small>' + escapeText(hit.hub + ' · ' + hit.group) + '</small>'
+            + '</a>';
+        }).join('');
+      }
+
+      function setSearchOpen(open, restoreFocus) {
+        if (!cmdkBackdrop) return;
+        cmdkBackdrop.hidden = !open;
+        if (open) {
+          lastFocusedBeforeSearch = document.activeElement;
+          setNavOpen(false, false);
+          if (cmdkInput) {
+            cmdkInput.value = '';
+            cmdkInput.focus();
+          }
+          loadSearchIndex().then(function () {
+            renderSearchResults(cmdkInput ? cmdkInput.value : '');
           });
+        } else if (restoreFocus) {
+          var target = lastFocusedBeforeSearch && typeof lastFocusedBeforeSearch.focus === 'function'
+            ? lastFocusedBeforeSearch
+            : searchTrigger;
+          if (target) target.focus();
+        }
+      }
+
+      if (searchTrigger) {
+        searchTrigger.addEventListener('click', function () {
+          setSearchOpen(true, false);
+        });
+      }
+      if (cmdkBackdrop) {
+        cmdkBackdrop.addEventListener('click', function (event) {
+          if (event.target === cmdkBackdrop) setSearchOpen(false, true);
+        });
+      }
+      if (cmdkInput) {
+        cmdkInput.addEventListener('input', function () {
+          renderSearchResults(cmdkInput.value);
+        });
+        cmdkInput.addEventListener('keydown', function (event) {
+          if (!cmdkList) return;
+          var options = Array.from(cmdkList.querySelectorAll('.cmdk-item'));
+          if (!options.length) return;
+          if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            selectedHit = (selectedHit + (event.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length;
+            options.forEach(function (el, index) {
+              el.setAttribute('aria-selected', index === selectedHit ? 'true' : 'false');
+            });
+            options[selectedHit].scrollIntoView({ block: 'nearest' });
+          } else if (event.key === 'Enter' && selectedHit >= 0 && options[selectedHit]) {
+            event.preventDefault();
+            var url = new URL(options[selectedHit].href, window.location.href);
+            setSearchOpen(false, false);
+            navigate(url, true, true);
+          }
         });
       }
 
@@ -425,12 +552,18 @@ function clientScript() {
         });
       }
       document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && document.body.classList.contains('nav-open')) setNavOpen(false, true);
-      });
-      document.querySelectorAll('.nav-link').forEach(function (link) {
-        link.addEventListener('click', function () {
-          if (mobileNav.matches) setNavOpen(false, false);
-        });
+        if ((event.metaKey || event.ctrlKey) && event.key && event.key.toLowerCase() === 'k') {
+          event.preventDefault();
+          setSearchOpen(cmdkBackdrop ? cmdkBackdrop.hidden : false, true);
+          return;
+        }
+        if (event.key === 'Escape') {
+          if (cmdkBackdrop && !cmdkBackdrop.hidden) {
+            setSearchOpen(false, true);
+            return;
+          }
+          if (document.body.classList.contains('nav-open')) setNavOpen(false, true);
+        }
       });
       mobileNav.addEventListener('change', function () {
         setNavOpen(false, false);
@@ -470,17 +603,21 @@ function clientScript() {
         scrollSaveTimer = window.setTimeout(saveScrollPosition, 200);
       }, { passive: true });
 
+      function updateActiveHub(hubId) {
+        if (!hubId) return;
+        document.querySelectorAll('[data-hub]').forEach(function (link) {
+          if (link.tagName !== 'A') return;
+          if (link.dataset.hub === hubId) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        });
+      }
+
       function updateActiveLink(url) {
         document.querySelectorAll('.nav-link').forEach(function (link) {
           var active = new URL(link.href, window.location.href).pathname === url.pathname;
           link.classList.toggle('active', active);
-          if (active) {
-            link.setAttribute('aria-current', 'page');
-            var section = link.closest('.nav-section');
-            if (section) section.open = true;
-          } else {
-            link.removeAttribute('aria-current');
-          }
+          if (active) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
         });
       }
 
@@ -592,6 +729,14 @@ function clientScript() {
           var currentContent = document.querySelector('.content');
           if (!nextContent || !currentContent) throw new Error('Documentation page content is missing');
 
+          var nextSidebarNav = nextDocument.querySelector('.sidebar-nav');
+          if (nextSidebarNav && sidebarNav && nextSidebarNav.dataset.hub !== sidebarNav.dataset.hub) {
+            sidebarNav.replaceChildren(...Array.from(nextSidebarNav.childNodes));
+            sidebarNav.dataset.hub = nextSidebarNav.dataset.hub;
+            updateActiveHub(nextSidebarNav.dataset.hub);
+            if (sidebar) sidebar.scrollTop = 0;
+          }
+
           currentContent.replaceChildren(...Array.from(nextContent.childNodes));
           renderedPage = url.pathname + url.search;
           document.dispatchEvent(new Event('docs:content-changed'));
@@ -600,6 +745,7 @@ function clientScript() {
           syncSeo(nextDocument);
           updateActiveLink(url);
           setNavOpen(false);
+          setSearchOpen(false, false);
           if (push) {
             var nextState = {};
             nextState[scrollStateKey] = { x: 0, y: 0 };
@@ -681,7 +827,7 @@ function clientScript() {
   </script>`;
 }
 
-function pageTemplate({ title, body, activeFile, modified, contents }) {
+function pageTemplate({ title, body, activeFile, modified, contents, searchIndexVersion }) {
   const details = pageDetails(activeFile);
   const pageTitle = seoTitle(title);
   const description = seoDescription(title, details.summary);
@@ -717,7 +863,7 @@ function pageTemplate({ title, body, activeFile, modified, contents }) {
   <meta name="description" content="${escapeHtml(description)}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#111318">
+  <meta name="theme-color" content="#06070b">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="OpenVibely Docs">
   <meta property="og:title" content="${escapeHtml(pageTitle)}">
@@ -725,35 +871,54 @@ function pageTemplate({ title, body, activeFile, modified, contents }) {
   <meta property="og:url" content="${escapeHtml(canonical)}">
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="${escapeHtml(canonical)}">
+  <link rel="icon" type="image/png" href="assets/avatar.png">
   <link rel="stylesheet" href="assets/styles.css?v=${stylesVersion}">
   <script type="application/ld+json" data-seo="structured-data">${structuredData}</script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
-    <div class="brand"><a class="brand-home" href="https://openvibely.ai/" aria-label="OpenVibely home"><img class="brand-mark" src="assets/avatar.png" alt="" width="32" height="32" decoding="async" fetchpriority="high"></a><span>OpenVibely Docs</span></div>
-    <div class="docs-search"><input id="docs-search" type="search" placeholder="Search docs" aria-label="Search documentation" autocomplete="off"></div>
-    <nav>${sidebar(activeFile)}</nav>
-    <div class="sidebar-footer"><a href="llms.txt">llms.txt</a><a href="llms-full.txt">llms-full.txt</a><a href="sitemap.xml">sitemap</a></div>
-  </aside>
-  <div class="nav-backdrop" aria-hidden="true"></div>
-  <main id="main-content" class="main">
-    <div class="topbar">
-      <button class="menu-toggle" type="button" aria-controls="docs-sidebar" aria-expanded="false">Menu</button>
-      <nav class="top-links" aria-label="Primary links">
-        <a href="index.html">Overview</a>
-        <a href="quickstart.html">Quickstart</a>
-        <a href="features-overview.html">Features</a>
-        <a href="https://openvibely.ai/">Home</a>
-        <a href="https://openvibely.ai/login">Log in</a>
-        <a href="https://github.com/openvibely/openvibely">GitHub</a>
-      </nav>
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="nav-inner">
+      <div class="brand"><a class="brand-home" href="https://openvibely.ai/" aria-label="OpenVibely home"><img class="brand-mark" src="assets/avatar.png" alt="" width="32" height="32" decoding="async" fetchpriority="high"><span>OpenVibely</span></a></div>
+      <nav class="nav-pill" aria-label="Documentation areas">${hubLinks(details.hub.id)}</nav>
+      <div class="nav-right">
+        <button class="icon-btn" type="button" id="open-search" aria-label="Search documentation" aria-haspopup="dialog" aria-controls="docs-search-dialog" title="Search docs (⌘K)"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></button>
+        <a class="icon-btn nav-desktop-only" href="https://github.com/openvibely/openvibely" aria-label="GitHub"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg></a>
+        <a class="nav-link-top nav-desktop-only" href="https://openvibely.ai/login">Log in</a>
+        <button class="menu-toggle" type="button" aria-label="Menu" aria-controls="docs-sidebar" aria-expanded="false"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      </div>
     </div>
-    <div class="doc-layout${contents ? ' has-toc' : ''}">
-      <article class="content" tabindex="-1">${body}</article>
-      <aside class="page-outline" aria-label="Page sections"${contents ? '' : ' hidden'}>${contents}</aside>
+  </header>
+  <div class="docs-shell">
+    <aside id="docs-sidebar" class="sidebar" aria-label="Documentation navigation">
+      <nav class="mobile-hubs" aria-label="Documentation areas">${hubLinks(details.hub.id)}</nav>
+      <nav class="sidebar-nav" data-hub="${details.hub.id}">${sidebar(details.hub, activeFile)}</nav>
+      <div class="mobile-nav-actions"><a href="https://github.com/openvibely/openvibely">GitHub</a><a href="https://openvibely.ai/login">Log in</a></div>
+      <div class="sidebar-footer"><a href="llms.txt">llms.txt</a><a href="llms-full.txt">llms-full.txt</a><a href="sitemap.xml">sitemap</a></div>
+    </aside>
+    <div class="nav-backdrop" aria-hidden="true"></div>
+    <main id="main-content" class="main">
+      <div class="doc-layout${contents ? ' has-toc' : ''}">
+        <article class="content" tabindex="-1">${body}</article>
+        <aside class="page-outline" aria-label="Page sections"${contents ? '' : ' hidden'}>${contents}</aside>
+      </div>
+    </main>
+  </div>
+  <div class="cmdk-backdrop" id="cmdk-backdrop" data-search-index="assets/search-index.json?v=${searchIndexVersion}" hidden>
+    <div class="cmdk" id="docs-search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+      <div class="cmdk-head">
+        <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="docs-search" type="search" placeholder="Search all docs..." aria-label="Search documentation" autocomplete="off">
+        <kbd>Esc</kbd>
+      </div>
+      <div class="cmdk-list" id="cmdk-list" role="listbox" aria-label="Search results"></div>
     </div>
-  </main>
+  </div>
   <script src="assets/page-outline.js?v=${outlineVersion}" defer></script>
   ${clientScript()}
 </body>
@@ -780,7 +945,25 @@ async function main() {
   await mkdir(join(distDir, 'assets'), { recursive: true });
   await copyDir(publicDir, distDir);
 
-  const pageFiles = nav.flatMap(group => group.items.map(item => item[1]));
+  const searchIndex = hubs.flatMap(hub =>
+    hub.groups.flatMap(group =>
+      group.items.map(([label, file, summary]) => ({
+        label,
+        href: slugFor(file),
+        hub: hub.label,
+        group: group.section,
+        summary,
+      })),
+    ),
+  );
+  const searchIndexJson = JSON.stringify(searchIndex);
+  const searchIndexVersion = createHash('sha256')
+    .update(searchIndexJson)
+    .digest('hex')
+    .slice(0, 12);
+  await writeFile(join(distDir, 'assets', 'search-index.json'), searchIndexJson);
+
+  const pageFiles = allGroups.flatMap(group => group.items.map(item => item[1]));
   const allMarkdown = [];
   const sitemapEntries = [];
   for (const file of pageFiles) {
@@ -792,12 +975,12 @@ async function main() {
     body = body.replace('<p>[[install-chooser]]</p>', installChooser());
     const contents = tableOfContents(body);
     if (contents) body = body.replace(/<\/h1>\n/, `</h1>\n<details class="mobile-contents"><summary>On this page</summary>${contents}</details>`);
-    await writeFile(join(distDir, slugFor(file)), pageTemplate({ title, body, activeFile: file, modified, contents }));
+    await writeFile(join(distDir, slugFor(file)), pageTemplate({ title, body, activeFile: file, modified, contents, searchIndexVersion }));
     sitemapEntries.push(`  <url><loc>${escapeHtml(canonicalUrl(file))}</loc>${modified ? `<lastmod>${modified}</lastmod>` : ''}</url>`);
     allMarkdown.push(`# ${title}\n\nSource: /${slugFor(file)}\n\n${source.replace(/^#\s+.+$/m, '').trim()}\n`);
   }
 
-  const shortIndex = nav.map(group => {
+  const shortIndex = allGroups.map(group => {
     const links = group.items.map(([label, file, description]) => `- [${label}](${canonicalUrl(file)}): ${description || ''}`).join('\n');
     return `## ${group.section}\n${links}`;
   }).join('\n\n');

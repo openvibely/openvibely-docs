@@ -32,17 +32,23 @@ test('client-side navigation keeps accessible focus and native-link fallbacks', 
   assert.match(html, /window\.location\.assign\(url\.href\)/, 'failed client navigation has no native fallback');
 });
 
-test('hosted OpenVibely actions and brand home link are available', () => {
+test('hosted OpenVibely actions, hub pill, and brand home link match hosted order', () => {
   assert.match(
     html,
-    /<a class="brand-home" href="https:\/\/openvibely\.ai\/" aria-label="OpenVibely home"><img class="brand-mark" src="assets\/avatar\.png" alt="" width="32" height="32" decoding="async" fetchpriority="high"><\/a>/,
-    'top-left OpenVibely icon should link to the hosted home page'
+    /<a class="brand-home" href="https:\/\/openvibely\.ai\/" aria-label="OpenVibely home"><img class="brand-mark" src="assets\/avatar\.png" alt="" width="32" height="32" decoding="async" fetchpriority="high"><span>OpenVibely<\/span><\/a>/,
+    'top-left OpenVibely wordmark should link to the hosted home page without a Docs badge'
   );
   assert.match(
     html,
-    /<a href="https:\/\/openvibely\.ai\/">Home<\/a>\s*<a href="https:\/\/openvibely\.ai\/login">Log in<\/a>\s*<a href="https:\/\/github\.com\/openvibely\/openvibely">GitHub<\/a>/,
-    'hosted home and login actions should be grouped before the GitHub link'
+    /<nav class="nav-pill" aria-label="Documentation areas"><a href="index\.html" data-hub="guides" aria-current="true">Guides<\/a><a href="agents\.html" data-hub="workflows">Workflows<\/a><a href="models\.html" data-hub="integrations">Integrations<\/a><a href="deployment\.html" data-hub="reference">Reference<\/a><\/nav>/,
+    'top pill should expose the four top-level documentation hubs'
   );
+  assert.match(
+    html,
+    /id="open-search"[\s\S]*?<a class="icon-btn nav-desktop-only" href="https:\/\/github\.com\/openvibely\/openvibely" aria-label="GitHub">[\s\S]*?<a class="nav-link-top nav-desktop-only" href="https:\/\/openvibely\.ai\/login">Log in<\/a>/,
+    'right header actions should follow hosted order: search icon, GitHub icon, then Log in'
+  );
+  assert.doesNotMatch(html, /style="/, 'generated HTML must not use inline style attributes blocked by CSP style-src self');
 });
 
 test('install chooser detects the platform and exposes every supported option', () => {
@@ -85,57 +91,52 @@ test('deployment commands explain launch behavior and provide copy controls', ()
   assert.match(styles, /\.code-copy/, 'code copy controls are not styled');
 });
 
-test('mobile header keeps every horizontally scrolling link reachable', () => {
+test('mobile layout reveals menu toggle, hub switcher, and drawer actions', () => {
   const mobileStyles = styles.match(/@media \(max-width: 900px\) \{([\s\S]*?)\n\}/)?.[1];
   assert.ok(mobileStyles, 'mobile navigation styles are missing');
-  assert.match(
-    mobileStyles,
-    /\.top-links\s*\{[\s\S]*?overflow-x:\s*auto;[\s\S]*?justify-content:\s*flex-start;/,
-    'scrollable mobile links must start-align so leading links are not clipped'
-  );
+  assert.match(mobileStyles, /\.menu-toggle\s*\{\s*display:\s*inline-flex;\s*\}/, 'mobile menu button is not shown');
+  assert.match(mobileStyles, /\.mobile-hubs\s*\{\s*display:\s*grid;\s*\}/, 'mobile hub switcher is not exposed in drawer');
+  assert.match(mobileStyles, /\.mobile-nav-actions\s*\{\s*display:\s*flex;\s*\}/, 'mobile GitHub and Log in links are not exposed in drawer');
 });
 
 test('mobile sidebar is inert when closed and manages keyboard focus', () => {
   assert.match(html, /sidebar\.toggleAttribute\('inert', mobileNav\.matches && !open\)/, 'closed mobile navigation remains keyboard focusable');
-  assert.match(html, /if \(open && mobileNav\.matches && search\) search\.focus\(\)/, 'opening mobile navigation does not move focus into it');
+  assert.match(html, /var firstLink = sidebar\.querySelector\('a'\);\s*if \(firstLink\) firstLink\.focus\(\);/, 'opening mobile navigation does not move focus into it');
   assert.match(html, /if \(restoreFocus && mobileNav\.matches && toggle\) toggle\.focus\(\)/, 'closing mobile navigation does not restore focus');
   assert.match(html, /setNavOpen\(false, true\)/, 'dismissal controls do not request focus restoration');
 });
 
-test('search uses an accessible name with compact borderless focus styling', () => {
-  assert.match(html, /<div class="docs-search"><input id="docs-search"[^>]+aria-label="Search documentation"[^>]*><\/div>/, 'search input does not have an accessible name');
-  assert.doesNotMatch(html, /<label for="docs-search">/, 'search label should not be visible above the input');
+test('popup search uses an icon trigger, accessible dialog, and complete versioned index', async () => {
   assert.match(
-    styles,
-    /\.docs-search input\s*\{[\s\S]*?border:\s*0;[\s\S]*?line-height:\s*1\.3;[\s\S]*?padding:\s*0\.35rem 0\.6rem;/,
-    'search input is not compact and borderless'
-  );
-  assert.doesNotMatch(
-    styles,
-    /--search-focus:/,
-    'search input should not define a selected-state fill color'
+    html,
+    /<button class="icon-btn" type="button" id="open-search" aria-label="Search documentation" aria-haspopup="dialog" aria-controls="docs-search-dialog"/,
+    'header search trigger should be an accessible icon button that opens the search dialog'
   );
   assert.match(
-    styles,
-    /\.docs-search input:focus-visible\s*\{[\s\S]*?outline:\s*none;[\s\S]*?box-shadow:\s*none;[\s\S]*?background:\s*var\(--b2\);[\s\S]*?caret-color:\s*var\(--primary\);/,
-    'search input should retain its resting appearance and use only the text caret as a keyboard focus cue'
-  );
-  assert.doesNotMatch(
-    styles,
-    /\.docs-search input:focus-visible::placeholder/,
-    'search placeholder should not change color when selected'
+    html,
+    /<div class="cmdk-backdrop" id="cmdk-backdrop" data-search-index="assets\/search-index\.json\?v=[a-f0-9]{12}" hidden>/,
+    'search dialog should reference a content-versioned search index'
   );
   assert.match(
-    styles,
-    /\.docs-search input::-webkit-search-cancel-button\s*\{[\s\S]*?-webkit-appearance:\s*none;[\s\S]*?appearance:\s*none;/,
-    'native search clear button should be hidden'
+    html,
+    /<input id="docs-search" type="search"[^>]+aria-label="Search documentation"[^>]*>/,
+    'search dialog input does not have an accessible name'
   );
+  const index = JSON.parse(await readFile(new URL('../dist/assets/search-index.json', import.meta.url), 'utf8'));
+  assert.equal(index.length, 62, 'global search index must cover every documentation page');
+  const hubNames = new Set(index.map(item => item.hub));
+  assert.deepEqual([...hubNames], ['Guides', 'Workflows', 'Integrations', 'Reference']);
 });
 
-test('search keeps every matching accordion section exposed', () => {
-  assert.match(html, /if \(!section\.open \|\| \(search && search\.value\.trim\(\)\)\) return;/, 'accordion still closes other sections during search');
-  assert.match(html, /if \(!query\)[\s\S]*?section\.open = Boolean\(section\.querySelector\('\.nav-link\.active'\)\)/, 'clearing search does not restore the active section');
-  assert.match(html, /if \(query && !section\.hidden\) section\.open = true;/, 'matching sections are not opened');
+test('sidebar is scoped to the active hub and updates cleanly on cross-hub navigation', () => {
+  assert.match(html, /<nav class="sidebar-nav" data-hub="guides">/, 'Guides page should scope sidebar to the Guides hub');
+  assert.doesNotMatch(html, /<nav class="sidebar-nav" data-hub="guides">[\s\S]*?href="deployment\.html"/, 'Guides sidebar should not dump Reference pages');
+  assert.match(deployment, /<nav class="sidebar-nav" data-hub="reference">/, 'Reference page should scope sidebar to the Reference hub');
+  assert.match(
+    html,
+    /if \(nextSidebarNav && sidebarNav && nextSidebarNav\.dataset\.hub !== sidebarNav\.dataset\.hub\)[\s\S]*?sidebarNav\.replaceChildren/,
+    'cross-hub navigation must swap sidebar groups inside .sidebar-nav without replacing the outer shell'
+  );
 });
 
 test('search hides nonmatching grid navigation links', () => {
