@@ -32,17 +32,23 @@ test('client-side navigation keeps accessible focus and native-link fallbacks', 
   assert.match(html, /window\.location\.assign\(url\.href\)/, 'failed client navigation has no native fallback');
 });
 
-test('hosted OpenVibely actions and brand home link are available', () => {
+test('hosted OpenVibely actions, hub pill, and brand home link match hosted order', () => {
   assert.match(
     html,
-    /<a class="brand-home" href="https:\/\/openvibely\.ai\/" aria-label="OpenVibely home"><img class="brand-mark" src="assets\/avatar\.png" alt="" width="32" height="32" decoding="async" fetchpriority="high"><\/a>/,
-    'top-left OpenVibely icon should link to the hosted home page'
+    /<a class="brand-home" href="https:\/\/openvibely\.ai\/" aria-label="OpenVibely home"><img class="brand-mark" src="assets\/avatar\.png" alt="" width="32" height="32" decoding="async" fetchpriority="high"><span>OpenVibely<\/span><\/a>/,
+    'top-left OpenVibely wordmark should link to the hosted home page without a Docs badge'
   );
   assert.match(
     html,
-    /<a href="https:\/\/openvibely\.ai\/">Home<\/a>\s*<a href="https:\/\/openvibely\.ai\/login">Log in<\/a>\s*<a href="https:\/\/github\.com\/openvibely\/openvibely">GitHub<\/a>/,
-    'hosted home and login actions should be grouped before the GitHub link'
+    /<nav class="nav-pill" aria-label="Documentation areas"><a href="index\.html" data-hub="guides" aria-current="true">Guides<\/a><a href="agents\.html" data-hub="workflows">Workflows<\/a><a href="models\.html" data-hub="integrations">Integrations<\/a><a href="deployment\.html" data-hub="reference">Reference<\/a><\/nav>/,
+    'top pill should expose the four top-level documentation hubs'
   );
+  assert.match(
+    html,
+    /id="open-search"[\s\S]*?<a class="icon-btn nav-desktop-only" href="https:\/\/github\.com\/openvibely\/openvibely" aria-label="GitHub">[\s\S]*?<a class="nav-link-top nav-desktop-only" href="https:\/\/openvibely\.ai\/login">Log in<\/a>/,
+    'right header actions should follow hosted order: search icon, GitHub icon, then Log in'
+  );
+  assert.doesNotMatch(html, /style="/, 'generated HTML must not use inline style attributes blocked by CSP style-src self');
 });
 
 test('install chooser detects the platform and exposes every supported option', () => {
@@ -85,57 +91,52 @@ test('deployment commands explain launch behavior and provide copy controls', ()
   assert.match(styles, /\.code-copy/, 'code copy controls are not styled');
 });
 
-test('mobile header keeps every horizontally scrolling link reachable', () => {
+test('mobile layout reveals menu toggle, hub switcher, and drawer actions', () => {
   const mobileStyles = styles.match(/@media \(max-width: 900px\) \{([\s\S]*?)\n\}/)?.[1];
   assert.ok(mobileStyles, 'mobile navigation styles are missing');
-  assert.match(
-    mobileStyles,
-    /\.top-links\s*\{[\s\S]*?overflow-x:\s*auto;[\s\S]*?justify-content:\s*flex-start;/,
-    'scrollable mobile links must start-align so leading links are not clipped'
-  );
+  assert.match(mobileStyles, /\.menu-toggle\s*\{\s*display:\s*inline-flex;\s*\}/, 'mobile menu button is not shown');
+  assert.match(mobileStyles, /\.mobile-hubs\s*\{\s*display:\s*grid;\s*\}/, 'mobile hub switcher is not exposed in drawer');
+  assert.match(mobileStyles, /\.mobile-nav-actions\s*\{\s*display:\s*flex;\s*\}/, 'mobile GitHub and Log in links are not exposed in drawer');
 });
 
 test('mobile sidebar is inert when closed and manages keyboard focus', () => {
   assert.match(html, /sidebar\.toggleAttribute\('inert', mobileNav\.matches && !open\)/, 'closed mobile navigation remains keyboard focusable');
-  assert.match(html, /if \(open && mobileNav\.matches && search\) search\.focus\(\)/, 'opening mobile navigation does not move focus into it');
+  assert.match(html, /var firstLink = sidebar\.querySelector\('a'\);\s*if \(firstLink\) firstLink\.focus\(\);/, 'opening mobile navigation does not move focus into it');
   assert.match(html, /if \(restoreFocus && mobileNav\.matches && toggle\) toggle\.focus\(\)/, 'closing mobile navigation does not restore focus');
   assert.match(html, /setNavOpen\(false, true\)/, 'dismissal controls do not request focus restoration');
 });
 
-test('search uses an accessible name with compact borderless focus styling', () => {
-  assert.match(html, /<div class="docs-search"><input id="docs-search"[^>]+aria-label="Search documentation"[^>]*><\/div>/, 'search input does not have an accessible name');
-  assert.doesNotMatch(html, /<label for="docs-search">/, 'search label should not be visible above the input');
+test('popup search uses an icon trigger, accessible dialog, and complete versioned index', async () => {
   assert.match(
-    styles,
-    /\.docs-search input\s*\{[\s\S]*?border:\s*0;[\s\S]*?line-height:\s*1\.3;[\s\S]*?padding:\s*0\.35rem 0\.6rem;/,
-    'search input is not compact and borderless'
-  );
-  assert.doesNotMatch(
-    styles,
-    /--search-focus:/,
-    'search input should not define a selected-state fill color'
+    html,
+    /<button class="icon-btn" type="button" id="open-search" aria-label="Search documentation" aria-haspopup="dialog" aria-controls="docs-search-dialog"/,
+    'header search trigger should be an accessible icon button that opens the search dialog'
   );
   assert.match(
-    styles,
-    /\.docs-search input:focus-visible\s*\{[\s\S]*?outline:\s*none;[\s\S]*?box-shadow:\s*none;[\s\S]*?background:\s*var\(--b2\);[\s\S]*?caret-color:\s*var\(--primary\);/,
-    'search input should retain its resting appearance and use only the text caret as a keyboard focus cue'
-  );
-  assert.doesNotMatch(
-    styles,
-    /\.docs-search input:focus-visible::placeholder/,
-    'search placeholder should not change color when selected'
+    html,
+    /<div class="cmdk-backdrop" id="cmdk-backdrop" data-search-index="assets\/search-index\.json\?v=[a-f0-9]{12}" hidden>/,
+    'search dialog should reference a content-versioned search index'
   );
   assert.match(
-    styles,
-    /\.docs-search input::-webkit-search-cancel-button\s*\{[\s\S]*?-webkit-appearance:\s*none;[\s\S]*?appearance:\s*none;/,
-    'native search clear button should be hidden'
+    html,
+    /<input id="docs-search" type="search"[^>]+aria-label="Search documentation"[^>]*>/,
+    'search dialog input does not have an accessible name'
   );
+  const index = JSON.parse(await readFile(new URL('../dist/assets/search-index.json', import.meta.url), 'utf8'));
+  assert.equal(index.length, 62, 'global search index must cover every documentation page');
+  const hubNames = new Set(index.map(item => item.hub));
+  assert.deepEqual([...hubNames], ['Guides', 'Workflows', 'Integrations', 'Reference']);
 });
 
-test('search keeps every matching accordion section exposed', () => {
-  assert.match(html, /if \(!section\.open \|\| \(search && search\.value\.trim\(\)\)\) return;/, 'accordion still closes other sections during search');
-  assert.match(html, /if \(!query\)[\s\S]*?section\.open = Boolean\(section\.querySelector\('\.nav-link\.active'\)\)/, 'clearing search does not restore the active section');
-  assert.match(html, /if \(query && !section\.hidden\) section\.open = true;/, 'matching sections are not opened');
+test('sidebar is scoped to the active hub and updates cleanly on cross-hub navigation', () => {
+  assert.match(html, /<nav class="sidebar-nav" data-hub="guides">/, 'Guides page should scope sidebar to the Guides hub');
+  assert.doesNotMatch(html, /<nav class="sidebar-nav" data-hub="guides">[\s\S]*?href="deployment\.html"/, 'Guides sidebar should not dump Reference pages');
+  assert.match(deployment, /<nav class="sidebar-nav" data-hub="reference">/, 'Reference page should scope sidebar to the Reference hub');
+  assert.match(
+    html,
+    /if \(nextSidebarNav && sidebarNav && nextSidebarNav\.dataset\.hub !== sidebarNav\.dataset\.hub\)[\s\S]*?sidebarNav\.replaceChildren/,
+    'cross-hub navigation must swap sidebar groups inside .sidebar-nav without replacing the outer shell'
+  );
 });
 
 test('search hides nonmatching grid navigation links', () => {
@@ -291,3 +292,273 @@ test('page outlines use real heading anchors and include nested sections', async
   assert.match(rail, /class="toc-level-3"/);
   assert.match(projects, /assets\/page-outline\.js\?v=[a-f0-9]{12}/);
 });
+
+test('global focus-visible outline preserves pill and circular control radii', () => {
+  const focusRule = styles.match(/a:focus-visible,[\s\S]*?summary:focus-visible\s*\{([^}]+)\}/)?.[1];
+  assert.ok(focusRule, 'focus-visible rule is missing');
+  assert.doesNotMatch(focusRule, /border-radius/, 'global focus-visible rule must not override pill/circle border-radius');
+});
+
+test('popup search retries failed index loads, traps background focus, and navigates across hubs', async () => {
+  const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+  assert.ok(script, 'generated client script is missing');
+
+  const docListeners = new Map();
+  const winListeners = new Map();
+  let currentUrl = new URL('https://docs.example/');
+  const bodyClasses = new Set();
+
+  function makeEl(tag, initial = {}) {
+    const attrs = new Map();
+    const classes = new Set();
+    const listeners = new Map();
+    let focused = false;
+    return {
+      tagName: tag.toUpperCase(),
+      dataset: Object.assign({}, initial.dataset || {}),
+      hidden: Boolean(initial.hidden),
+      value: '',
+      scrollTop: initial.scrollTop || 0,
+      innerHTML: '',
+      childNodes: [],
+      href: initial.href || '',
+      attrs,
+      classes,
+      listeners,
+      get focused() { return focused; },
+      focus() { focused = true; document.activeElement = this; },
+      blur() { focused = false; },
+      addEventListener(type, fn) { listeners.set(type, fn); },
+      setAttribute(k, v) { attrs.set(k, String(v)); },
+      getAttribute(k) { return attrs.get(k) ?? null; },
+      removeAttribute(k) { attrs.delete(k); },
+      toggleAttribute(k, force) { if (force) attrs.set(k, ''); else attrs.delete(k); },
+      hasAttribute(k) { return attrs.has(k); },
+      classList: {
+        toggle(c, force) { if (force) classes.add(c); else classes.delete(c); },
+        contains(c) { return classes.has(c); }
+      },
+      replaceChildren(...nodes) { this.childNodes = nodes; },
+      querySelector() { return null; },
+      querySelectorAll() { return []; },
+      scrollIntoView() {},
+      contains() { return false; }
+    };
+  }
+
+  const topbar = makeEl('header');
+  const docsShell = makeEl('div');
+  const skipLink = makeEl('a');
+  const sidebar = makeEl('aside', { scrollTop: 240 });
+  const sidebarNav = makeEl('nav', { dataset: { hub: 'guides' } });
+  const currentContent = makeEl('article');
+  const openSearch = makeEl('button');
+  // Simulate browser blur of focused descendants when an ancestor becomes inert.
+  const origTopbarToggle = topbar.toggleAttribute.bind(topbar);
+  topbar.toggleAttribute = (k, force) => {
+    origTopbarToggle(k, force);
+    if (k === 'inert' && force && document.activeElement === openSearch) {
+      openSearch.blur();
+      document.activeElement = document.body;
+    }
+  };
+  const cmdkBackdrop = makeEl('div', { hidden: true, dataset: { searchIndex: 'assets/search-index.json?v=abc123' } });
+  const cmdkInput = makeEl('input');
+  const cmdkList = makeEl('div');
+  const guidesHubLink = makeEl('a', { dataset: { hub: 'guides' }, href: 'https://docs.example/index.html' });
+  const refHubLink = makeEl('a', { dataset: { hub: 'reference' }, href: 'https://docs.example/deployment.html' });
+  const overviewNavLink = makeEl('a', { href: 'https://docs.example/index.html' });
+  const deployNavLink = makeEl('a', { href: 'https://docs.example/deployment.html' });
+
+  let renderedOptions = [];
+  Object.defineProperty(cmdkList, 'innerHTML', {
+    get() { return this._html || ''; },
+    set(val) {
+      this._html = val;
+      const matches = [...val.matchAll(/<a class="cmdk-item" id="([^"]+)"[^>]*href="([^"]+)"/g)];
+      renderedOptions = matches.map(([, id, href]) => {
+        const opt = makeEl('a', { href: new URL(href, 'https://docs.example/').href });
+        opt.id = id;
+        opt.setAttribute('aria-selected', id === 'cmdk-opt-0' ? 'true' : 'false');
+        return opt;
+      });
+    }
+  });
+  cmdkList.querySelectorAll = (sel) => sel === '.cmdk-item' ? renderedOptions : [];
+
+  let indexRequests = 0;
+  let pageRequests = [];
+  let resolveIndexFetch;
+  const fakeFetch = (url) => {
+    if (String(url).includes('search-index.json')) {
+      indexRequests++;
+      if (indexRequests === 1) {
+        return Promise.resolve({ ok: false, status: 503 });
+      }
+      return new Promise(resolve => {
+        resolveIndexFetch = () => resolve({
+          ok: true,
+          json: async () => [
+            { label: 'Overview', href: 'index.html', hub: 'Guides', group: 'Get Started', summary: 'Overview page' },
+            { label: 'Deployment Modes', href: 'deployment.html', hub: 'Reference', group: 'Platforms', summary: 'Deploy OpenVibely' }
+          ]
+        });
+      });
+    }
+    pageRequests.push(String(url));
+    const isDeploy = String(url).includes('deployment.html');
+    return Promise.resolve({
+      ok: true,
+      text: async () => isDeploy ? 'DEPLOY' : 'INDEX'
+    });
+  };
+
+  class FakeDOMParser {
+    parseFromString(text) {
+      const isDeploy = text === 'DEPLOY';
+      return {
+        title: isDeploy ? 'Deployment Modes' : 'OpenVibely Docs',
+        querySelector(sel) {
+          if (sel === '.content') return { childNodes: [{ page: text }] };
+          if (sel === '.sidebar-nav') return { dataset: { hub: isDeploy ? 'reference' : 'guides' }, childNodes: [{ hub: isDeploy ? 'reference' : 'guides' }] };
+          return null;
+        }
+      };
+    }
+  }
+
+  const document = {
+    title: 'OpenVibely Docs',
+    activeElement: openSearch,
+    body: {
+      classList: {
+        toggle(c, force) { if (force) bodyClasses.add(c); else bodyClasses.delete(c); },
+        contains(c) { return bodyClasses.has(c); }
+      }
+    },
+    querySelector(sel) {
+      return {
+        '.topbar': topbar,
+        '.docs-shell': docsShell,
+        '.skip-link': skipLink,
+        '.sidebar': sidebar,
+        '.sidebar-nav': sidebarNav,
+        '.content': currentContent,
+        '#open-search': openSearch,
+        '#cmdk-backdrop': cmdkBackdrop,
+        '#docs-search': cmdkInput,
+        '#cmdk-list': cmdkList
+      }[sel] || null;
+    },
+    querySelectorAll(sel) {
+      if (sel === '[data-hub]') return [guidesHubLink, refHubLink];
+      if (sel === '.nav-link') return [overviewNavLink, deployNavLink];
+      return [];
+    },
+    addEventListener(type, fn) { docListeners.set(type, fn); },
+    dispatchEvent() { return true; },
+    getElementById() { return null; }
+  };
+
+  const window = {
+    location: {
+      get href() { return currentUrl.href; },
+      get origin() { return currentUrl.origin; },
+      get pathname() { return currentUrl.pathname; },
+      get search() { return currentUrl.search; },
+      assign(u) { throw new Error(`unexpected native nav: ${u}`); }
+    },
+    history: {
+      state: {},
+      scrollRestoration: 'auto',
+      replaceState(s) { this.state = s; },
+      pushState(s, _u, url) { this.state = s; currentUrl = new URL(url); }
+    },
+    scrollX: 0,
+    scrollY: 0,
+    setTimeout() { return 1; },
+    clearTimeout() {},
+    matchMedia() { return { matches: false, addEventListener() {} }; },
+    addEventListener(type, fn) { winListeners.set(type, fn); },
+    scrollTo() {}
+  };
+
+  Function(
+    'window', 'document', 'history', 'sessionStorage', 'fetch', 'DOMParser', 'AbortController', 'URL', script
+  )(
+    window, document, window.history, { getItem() { return null; }, setItem() {} }, fakeFetch, FakeDOMParser, AbortController, URL
+  );
+
+  // 1) Open search -> transient 503 failure does not permanently cache empty index
+  openSearch.listeners.get('click')();
+  assert.equal(cmdkBackdrop.hidden, false);
+  assert.equal(bodyClasses.has('search-open'), true, 'opening search must lock body scroll');
+  assert.equal(topbar.hasAttribute('inert'), true, 'background header must be inert while modal is open');
+  assert.equal(docsShell.hasAttribute('inert'), true, 'background shell must be inert while modal is open');
+  assert.equal(cmdkInput.getAttribute('aria-expanded'), 'true');
+  assert.match(cmdkList.innerHTML, /Loading documentation index/, 'should show loading state while fetch is in flight');
+  await new Promise(resolve => setImmediate(resolve));
+  assert.match(cmdkList.innerHTML, /Unable to load search index/, '503 failure should show retryable error');
+
+  // Escape closes, clears inert, and restores focus even after inert blurred activeElement
+  docListeners.get('keydown')({ key: 'Escape' });
+  assert.equal(cmdkBackdrop.hidden, true);
+  assert.equal(bodyClasses.has('search-open'), false);
+  assert.equal(topbar.hasAttribute('inert'), false);
+  assert.equal(openSearch.focused, true);
+
+  // If prior focus is inside an inert container (e.g. closed mobile drawer), Escape falls back to search trigger
+  const inertDrawerLink = makeEl('a');
+  inertDrawerLink.closest = (sel) => sel === '[inert]' ? sidebar : null;
+  document.activeElement = inertDrawerLink;
+  openSearch.blur();
+  docListeners.get('keydown')({ metaKey: true, key: 'k', preventDefault() {} });
+  docListeners.get('keydown')({ key: 'Escape' });
+  assert.equal(inertDrawerLink.focused, false);
+  assert.equal(openSearch.focused, true);
+
+  // 2) Reopen via ⌘K -> retries index fetch, supports typing during flight, ArrowDown + Enter navigates across hubs
+  docListeners.get('keydown')({ metaKey: true, key: 'k', preventDefault() {} });
+  assert.equal(indexRequests, 2, 'reopening search after 503 must retry fetching the search index');
+  cmdkInput.value = 'deploy';
+  cmdkInput.listeners.get('input')();
+  assert.match(cmdkList.innerHTML, /Loading documentation index/, 'typing before index loads must not flash no-results');
+
+  resolveIndexFetch();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(renderedOptions.length, 1);
+  assert.equal(cmdkInput.getAttribute('aria-activedescendant'), 'cmdk-opt-0');
+
+  // Clear filter so both options appear, ArrowDown to Deployment Modes, Enter navigates immediately
+  cmdkInput.value = '';
+  cmdkInput.listeners.get('input')();
+  assert.equal(renderedOptions.length, 2);
+  cmdkInput.listeners.get('keydown')({ key: 'ArrowDown', preventDefault() {} });
+  assert.equal(cmdkInput.getAttribute('aria-activedescendant'), 'cmdk-opt-1');
+  assert.equal(renderedOptions[1].getAttribute('aria-selected'), 'true');
+
+  // Tab stays trapped inside dialog
+  let tabPrevented = false;
+  cmdkBackdrop.listeners.get('keydown')({ key: 'Tab', preventDefault() { tabPrevented = true; } });
+  assert.equal(tabPrevented, true, 'Tab inside open modal must stay trapped on search input');
+
+  cmdkInput.listeners.get('keydown')({ key: 'Enter', preventDefault() {} });
+  assert.equal(cmdkBackdrop.hidden, true, 'Enter must close modal immediately');
+  await new Promise(resolve => setImmediate(resolve));
+
+  assert.equal(pageRequests[0], 'https://docs.example/deployment.html');
+  assert.equal(sidebarNav.dataset.hub, 'reference', 'cross-hub navigation must switch sidebar hub');
+  assert.equal(sidebar.scrollTop, 0, 'cross-hub navigation must reset sidebar scroll');
+  assert.equal(refHubLink.getAttribute('aria-current'), 'true', 'Reference hub pill must become active');
+  assert.equal(guidesHubLink.getAttribute('aria-current'), null, 'Guides hub pill must deactivate');
+  assert.equal(deployNavLink.classes.has('active'), true);
+
+  // 3) Back navigation to canonical root "/" still highlights Overview (index.html)
+  currentUrl = new URL('https://docs.example/');
+  winListeners.get('popstate')({ state: {} });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(sidebarNav.dataset.hub, 'guides');
+  assert.equal(overviewNavLink.classes.has('active'), true, 'root "/" must match Overview (index.html)');
+  assert.equal(overviewNavLink.getAttribute('aria-current'), 'page');
+});
+
