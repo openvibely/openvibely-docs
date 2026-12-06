@@ -537,13 +537,17 @@ function clientScript() {
 
       function setSearchOpen(open, restoreFocus) {
         if (!cmdkBackdrop) return;
+        if (!open && cmdkBackdrop.hidden) return;
+        if (open) {
+          var active = document.activeElement;
+          lastFocusedBeforeSearch = active && active !== document.body ? active : searchTrigger;
+          setNavOpen(false, false);
+        }
         cmdkBackdrop.hidden = !open;
         document.body.classList.toggle('search-open', open);
         setSearchBackgroundInert(open);
         if (cmdkInput) cmdkInput.setAttribute('aria-expanded', open ? 'true' : 'false');
         if (open) {
-          lastFocusedBeforeSearch = document.activeElement;
-          setNavOpen(false, false);
           if (cmdkInput) {
             cmdkInput.value = '';
             cmdkInput.focus();
@@ -555,10 +559,13 @@ function clientScript() {
         } else {
           if (cmdkInput) cmdkInput.removeAttribute('aria-activedescendant');
           if (restoreFocus) {
-            var target = lastFocusedBeforeSearch && typeof lastFocusedBeforeSearch.focus === 'function'
-              ? lastFocusedBeforeSearch
-              : searchTrigger;
-            if (target) target.focus();
+            var target = lastFocusedBeforeSearch;
+            var blocked = !target
+              || target === document.body
+              || target.isConnected === false
+              || (typeof target.closest === 'function' && Boolean(target.closest('[inert]')));
+            if (blocked || typeof target.focus !== 'function') target = searchTrigger;
+            if (target && typeof target.focus === 'function') target.focus();
           }
         }
       }

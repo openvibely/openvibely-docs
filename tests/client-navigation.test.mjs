@@ -353,6 +353,15 @@ test('popup search retries failed index loads, traps background focus, and navig
   const sidebarNav = makeEl('nav', { dataset: { hub: 'guides' } });
   const currentContent = makeEl('article');
   const openSearch = makeEl('button');
+  // Simulate browser blur of focused descendants when an ancestor becomes inert.
+  const origTopbarToggle = topbar.toggleAttribute.bind(topbar);
+  topbar.toggleAttribute = (k, force) => {
+    origTopbarToggle(k, force);
+    if (k === 'inert' && force && document.activeElement === openSearch) {
+      openSearch.blur();
+      document.activeElement = document.body;
+    }
+  };
   const cmdkBackdrop = makeEl('div', { hidden: true, dataset: { searchIndex: 'assets/search-index.json?v=abc123' } });
   const cmdkInput = makeEl('input');
   const cmdkList = makeEl('div');
@@ -491,11 +500,21 @@ test('popup search retries failed index loads, traps background focus, and navig
   await new Promise(resolve => setImmediate(resolve));
   assert.match(cmdkList.innerHTML, /Unable to load search index/, '503 failure should show retryable error');
 
-  // Escape closes, clears inert, and restores focus
+  // Escape closes, clears inert, and restores focus even after inert blurred activeElement
   docListeners.get('keydown')({ key: 'Escape' });
   assert.equal(cmdkBackdrop.hidden, true);
   assert.equal(bodyClasses.has('search-open'), false);
   assert.equal(topbar.hasAttribute('inert'), false);
+  assert.equal(openSearch.focused, true);
+
+  // If prior focus is inside an inert container (e.g. closed mobile drawer), Escape falls back to search trigger
+  const inertDrawerLink = makeEl('a');
+  inertDrawerLink.closest = (sel) => sel === '[inert]' ? sidebar : null;
+  document.activeElement = inertDrawerLink;
+  openSearch.blur();
+  docListeners.get('keydown')({ metaKey: true, key: 'k', preventDefault() {} });
+  docListeners.get('keydown')({ key: 'Escape' });
+  assert.equal(inertDrawerLink.focused, false);
   assert.equal(openSearch.focused, true);
 
   // 2) Reopen via ⌘K -> retries index fetch, supports typing during flight, ArrowDown + Enter navigates across hubs
