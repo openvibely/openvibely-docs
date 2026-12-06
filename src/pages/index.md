@@ -1,4 +1,4 @@
-# OpenVibely Docs
+# Overview
 
 The only recursive self-improvement command center for software teams.
 
