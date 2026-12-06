@@ -416,6 +416,9 @@ function clientScript() {
     (function () {
       var sidebar = document.querySelector('.sidebar');
       var sidebarNav = document.querySelector('.sidebar-nav');
+      var topbar = document.querySelector('.topbar');
+      var docsShell = document.querySelector('.docs-shell');
+      var skipLink = document.querySelector('.skip-link');
       var toggle = document.querySelector('.menu-toggle');
       var backdrop = document.querySelector('.nav-backdrop');
       var mobileNav = window.matchMedia('(max-width: 900px)');
@@ -425,6 +428,7 @@ function clientScript() {
       var cmdkList = document.querySelector('#cmdk-list');
       var searchIndex = null;
       var searchPromise = null;
+      var searchFailed = false;
       var selectedHit = -1;
       var lastFocusedBeforeSearch = null;
 
@@ -453,18 +457,52 @@ function clientScript() {
       function loadSearchIndex() {
         if (searchIndex) return Promise.resolve(searchIndex);
         if (!cmdkBackdrop || !cmdkBackdrop.dataset || !cmdkBackdrop.dataset.searchIndex) return Promise.resolve([]);
+        searchFailed = false;
         if (!searchPromise) {
           searchPromise = fetch(cmdkBackdrop.dataset.searchIndex, { headers: { Accept: 'application/json' } })
-            .then(function (res) { return res.ok ? res.json() : []; })
-            .then(function (data) { searchIndex = Array.isArray(data) ? data : []; return searchIndex; })
-            .catch(function () { searchPromise = null; return []; });
+            .then(function (res) {
+              if (!res.ok) throw new Error('Search index request failed');
+              return res.json();
+            })
+            .then(function (data) {
+              if (!Array.isArray(data)) throw new Error('Search index payload is invalid');
+              searchIndex = data;
+              searchFailed = false;
+              return searchIndex;
+            })
+            .catch(function () {
+              searchPromise = null;
+              searchFailed = true;
+              return null;
+            });
         }
         return searchPromise;
       }
 
+      function syncActiveOption(options) {
+        options.forEach(function (el, index) {
+          el.setAttribute('aria-selected', index === selectedHit ? 'true' : 'false');
+        });
+        if (cmdkInput) {
+          if (selectedHit >= 0 && options[selectedHit] && options[selectedHit].id) {
+            cmdkInput.setAttribute('aria-activedescendant', options[selectedHit].id);
+          } else {
+            cmdkInput.removeAttribute('aria-activedescendant');
+          }
+        }
+      }
+
       function renderSearchResults(query) {
         if (!cmdkList) return;
-        var items = searchIndex || [];
+        if (searchIndex === null) {
+          selectedHit = -1;
+          if (cmdkInput) cmdkInput.removeAttribute('aria-activedescendant');
+          cmdkList.innerHTML = searchFailed
+            ? '<div class="cmdk-empty">Unable to load search index. Reopen search to retry.</div>'
+            : '<div class="cmdk-empty">Loading documentation index…</div>';
+          return;
+        }
+        var items = searchIndex;
         var term = (query || '').trim().toLowerCase();
         var hits = items.filter(function (item) {
           if (!term) return true;
@@ -475,20 +513,34 @@ function clientScript() {
         }).slice(0, 16);
         selectedHit = hits.length ? 0 : -1;
         if (!hits.length) {
+          if (cmdkInput) cmdkInput.removeAttribute('aria-activedescendant');
           cmdkList.innerHTML = '<div class="cmdk-empty">No matching documentation pages</div>';
           return;
         }
         cmdkList.innerHTML = hits.map(function (hit, index) {
-          return '<a class="cmdk-item" role="option" aria-selected="' + (index === 0 ? 'true' : 'false') + '" href="' + escapeText(hit.href) + '">'
+          return '<a class="cmdk-item" id="cmdk-opt-' + index + '" role="option" tabindex="-1" aria-selected="' + (index === 0 ? 'true' : 'false') + '" href="' + escapeText(hit.href) + '">'
             + '<span>' + escapeText(hit.label) + '</span>'
             + '<small>' + escapeText(hit.hub + ' · ' + hit.group) + '</small>'
             + '</a>';
         }).join('');
+        if (cmdkInput) cmdkInput.setAttribute('aria-activedescendant', 'cmdk-opt-0');
+      }
+
+      function setSearchBackgroundInert(inert) {
+        [topbar, docsShell, skipLink].forEach(function (el) {
+          if (!el) return;
+          el.toggleAttribute('inert', inert);
+          if (inert) el.setAttribute('aria-hidden', 'true');
+          else el.removeAttribute('aria-hidden');
+        });
       }
 
       function setSearchOpen(open, restoreFocus) {
         if (!cmdkBackdrop) return;
         cmdkBackdrop.hidden = !open;
+        document.body.classList.toggle('search-open', open);
+        setSearchBackgroundInert(open);
+        if (cmdkInput) cmdkInput.setAttribute('aria-expanded', open ? 'true' : 'false');
         if (open) {
           lastFocusedBeforeSearch = document.activeElement;
           setNavOpen(false, false);
@@ -496,14 +548,18 @@ function clientScript() {
             cmdkInput.value = '';
             cmdkInput.focus();
           }
+          renderSearchResults('');
           loadSearchIndex().then(function () {
-            renderSearchResults(cmdkInput ? cmdkInput.value : '');
+            if (!cmdkBackdrop.hidden) renderSearchResults(cmdkInput ? cmdkInput.value : '');
           });
-        } else if (restoreFocus) {
-          var target = lastFocusedBeforeSearch && typeof lastFocusedBeforeSearch.focus === 'function'
-            ? lastFocusedBeforeSearch
-            : searchTrigger;
-          if (target) target.focus();
+        } else {
+          if (cmdkInput) cmdkInput.removeAttribute('aria-activedescendant');
+          if (restoreFocus) {
+            var target = lastFocusedBeforeSearch && typeof lastFocusedBeforeSearch.focus === 'function'
+              ? lastFocusedBeforeSearch
+              : searchTrigger;
+            if (target) target.focus();
+          }
         }
       }
 
@@ -515,6 +571,24 @@ function clientScript() {
       if (cmdkBackdrop) {
         cmdkBackdrop.addEventListener('click', function (event) {
           if (event.target === cmdkBackdrop) setSearchOpen(false, true);
+        });
+        cmdkBackdrop.addEventListener('keydown', function (event) {
+          if (event.key === 'Tab' && !cmdkBackdrop.hidden && cmdkInput) {
+            event.preventDefault();
+            cmdkInput.focus();
+          }
+        });
+      }
+      if (cmdkList) {
+        cmdkList.addEventListener('mousemove', function (event) {
+          var item = event.target.closest('.cmdk-item');
+          if (!item) return;
+          var options = Array.from(cmdkList.querySelectorAll('.cmdk-item'));
+          var index = options.indexOf(item);
+          if (index >= 0 && index !== selectedHit) {
+            selectedHit = index;
+            syncActiveOption(options);
+          }
         });
       }
       if (cmdkInput) {
@@ -528,10 +602,10 @@ function clientScript() {
           if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
             event.preventDefault();
             selectedHit = (selectedHit + (event.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length;
-            options.forEach(function (el, index) {
-              el.setAttribute('aria-selected', index === selectedHit ? 'true' : 'false');
-            });
-            options[selectedHit].scrollIntoView({ block: 'nearest' });
+            syncActiveOption(options);
+            if (typeof options[selectedHit].scrollIntoView === 'function') {
+              options[selectedHit].scrollIntoView({ block: 'nearest' });
+            }
           } else if (event.key === 'Enter' && selectedHit >= 0 && options[selectedHit]) {
             event.preventDefault();
             var url = new URL(options[selectedHit].href, window.location.href);
@@ -603,6 +677,10 @@ function clientScript() {
         scrollSaveTimer = window.setTimeout(saveScrollPosition, 200);
       }, { passive: true });
 
+      function normalizePath(pathname) {
+        return pathname === '/' ? '/index.html' : pathname;
+      }
+
       function updateActiveHub(hubId) {
         if (!hubId) return;
         document.querySelectorAll('[data-hub]').forEach(function (link) {
@@ -613,8 +691,9 @@ function clientScript() {
       }
 
       function updateActiveLink(url) {
+        var targetPath = normalizePath(url.pathname);
         document.querySelectorAll('.nav-link').forEach(function (link) {
-          var active = new URL(link.href, window.location.href).pathname === url.pathname;
+          var active = normalizePath(new URL(link.href, window.location.href).pathname) === targetPath;
           link.classList.toggle('active', active);
           if (active) link.setAttribute('aria-current', 'page');
           else link.removeAttribute('aria-current');
@@ -804,6 +883,9 @@ function clientScript() {
         }
 
         event.preventDefault();
+        if (cmdkBackdrop && !cmdkBackdrop.hidden && cmdkList && typeof cmdkList.contains === 'function' && cmdkList.contains(link)) {
+          setSearchOpen(false, false);
+        }
         navigate(url, true, true);
       });
 
@@ -913,7 +995,7 @@ function pageTemplate({ title, body, activeFile, modified, contents, searchIndex
     <div class="cmdk" id="docs-search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
       <div class="cmdk-head">
         <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
-        <input id="docs-search" type="search" placeholder="Search all docs..." aria-label="Search documentation" autocomplete="off">
+        <input id="docs-search" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cmdk-list" placeholder="Search all docs..." aria-label="Search documentation" autocomplete="off">
         <kbd>Esc</kbd>
       </div>
       <div class="cmdk-list" id="cmdk-list" role="listbox" aria-label="Search results"></div>

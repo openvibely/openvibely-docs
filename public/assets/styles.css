@@ -83,7 +83,6 @@ input:focus-visible,
 summary:focus-visible {
   outline: 2px solid var(--primary2);
   outline-offset: 3px;
-  border-radius: 8px;
 }
 
 .skip-link {
@@ -821,6 +820,7 @@ tr:last-child td { border-bottom: 0; }
 }
 
 /* ── Global ⌘K Search Popup ──────────────────────────────────────────────── */
+body.search-open { overflow: hidden; }
 .cmdk-backdrop {
   position: fixed;
   inset: 0;
@@ -889,9 +889,13 @@ tr:last-child td { border-bottom: 0; }
   color: var(--text);
   font-size: 14px;
 }
-.cmdk-item:hover,
+.cmdk-item > span { min-width: 0; }
 .cmdk-item[aria-selected="true"] {
   background: rgba(255, 255, 255, 0.075);
+  color: #fff;
+  text-decoration: none;
+}
+.cmdk-item:hover {
   color: #fff;
   text-decoration: none;
 }
@@ -968,6 +972,7 @@ tr:last-child td { border-bottom: 0; }
   .install-segments button { flex: 1; }
   .install-command { grid-template-columns: auto minmax(0, 1fr); }
   .install-command button { grid-column: 1 / -1; justify-self: start; }
+  .cmdk-item { flex-direction: column; align-items: flex-start; gap: 2px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
