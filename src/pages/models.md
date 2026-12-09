@@ -1,6 +1,6 @@
 # Models
 
-Models tell OpenVibely how to run AI work. Users configure them from the Models screen, then pick them as project defaults, task-specific choices, or agent defaults.
+Models tell OpenVibely how to run AI work. Users configure them from Settings → Providers, then pick them as project defaults, task-specific choices, or agent defaults.
 
 ## Bring Your Own Model Access
 
@@ -8,7 +8,7 @@ OpenVibely connects to hosted model providers, gateways, and local or self-hoste
 
 | Access Path | How To Set It Up |
 |---|---|
-| Provider API key | Choose Anthropic, OpenAI, Google Gemini, or an OpenAI-compatible provider in **Settings → Models**, select API-key authentication where offered, and enter your credentials. Usage is charged to your provider account. |
+| Provider API key | Choose Anthropic, OpenAI, Google Gemini, or an OpenAI-compatible provider in **Settings → Providers**, select API-key authentication where offered, and enter your credentials. Usage is charged to your provider account. |
 | Anthropic subscription sign-in | Choose Anthropic and OAuth, then connect your Claude account using the built-in sign-in flow. The app implements subscription OAuth access; availability and usage limits depend on the connected account. |
 | OpenAI subscription sign-in | Choose OpenAI and OAuth, then connect your ChatGPT account using the built-in sign-in flow. The app uses the connected account's supported model access and limits. |
 | Google sign-in | Choose Google Gemini and OAuth, then select your personal or business account type. See [Gemini setup and models](model-providers.html#google-gemini). |
@@ -31,21 +31,22 @@ OpenVibely includes its own provider clients, agent execution, tool handling, an
 
 The model service is still required: either a hosted provider or a running local inference server. Repository workflows use Git and the project's build/test tools; optional skills and integrations may require their own tools or services. See [Runtime Dependencies](installation.html#runtime-dependencies).
 
-## What Users Do In Models
+## Connect A Provider
 
-Open **Settings → Models** and create a model config.
+1. Open **Settings → Providers → Add provider**.
+2. Choose the provider and authentication method. Enter an API key or connect your account through OAuth; local providers use their server URL.
+3. Save the connection. Available models are discovered for that account.
+4. Open **Edit** on its provider card, choose the **Models** tab, select a model, and adjust its supported settings or mark it as the default. Save your changes.
 
-| UI Concept | Product Effect |
-|---|---|
-| Provider | Chooses Anthropic, OpenAI, Ollama, an OpenAI-compatible provider preset/custom endpoint, or a Mixture of Models virtual config. |
-| Auth method | Uses OAuth, API key, local Ollama configuration, or OpenAI-compatible header settings depending on provider. |
-| Model identifier | Selects a discovered model or a manually entered model ID used for execution. |
-| Default model | Lets tasks run without choosing a model every time. |
-| Reasoning, tokens, temperature | Tunes model behavior where supported. |
-| Max workers | Controls concurrent task work for this model. Leave blank or use `0` to inherit project/global capacity; any positive value sets a per-model cap with no product-imposed maximum. |
-| Worker timeout | Prevents stalled model executions from holding capacity forever. |
-| Auto-start tasks | Allows tasks created with the model to start immediately when configured. |
-| Tool policy | Changes by surface and mode, especially Chat `Plan` versus `Orchestrate`. |
+Use **Refresh models** on the provider card to reload its catalog. Give additional connections to the same provider distinct names so you can distinguish accounts in the model picker.
+
+## OpenVibely Account Access
+
+The built-in OpenVibely provider offers guest access where available. Sign in to use your OpenVibely account and its model credit. Account usage meters show the available balance; insufficient credit stops work with an error instead of repeatedly retrying it. You can also connect your own provider accounts or local inference server.
+
+## Reconnect An Account
+
+Use the provider card or account usage popup to reconnect without leaving your current project. If a localhost callback cannot open on a remote installation, paste the full callback URL into the sign-in form and choose **Complete OAuth**. Sign-out retains the account identity and usage history; reconnect the same account to resume using it.
 
 ## Supported Providers
 
@@ -61,7 +62,7 @@ A `test` provider exists in source code for tests and is not documented as a nor
 
 ## OpenAI-Compatible Models
 
-Choose an OpenAI-compatible preset when your provider or gateway already matches one of the supported setup patterns. OpenVibely ships presets for hosted gateways and providers such as OpenRouter, NVIDIA NIM, DeepInfra, Fireworks, Groq, Mistral, Cerebras, Together, Hugging Face Router, DeepSeek, Moonshot, DashScope/Qwen, Z.AI/GLM, StepFun, Tencent TokenHub, and several local runtimes including vLLM, LM Studio, SGLang, LiteLLM, Inferrs, and ds4. Presets fill in the expected endpoint details and, when the provider exposes a compatible model list, the Models screen can discover available models for you.
+Choose an OpenAI-compatible preset when your provider or gateway already matches one of the supported setup patterns. OpenVibely ships presets for hosted gateways and providers such as OpenRouter, NVIDIA NIM, DeepInfra, Fireworks, Groq, Mistral, Cerebras, Together, Hugging Face Router, DeepSeek, Moonshot, DashScope/Qwen, Z.AI/GLM, StepFun, Tencent TokenHub, and several local runtimes including vLLM, LM Studio, SGLang, LiteLLM, Inferrs, and ds4. Presets fill in the expected endpoint details and, when the provider exposes a compatible model list, the Providers screen can discover available models for you.
 
 Use a custom OpenAI-compatible endpoint for local gateways, self-hosted inference, or providers that are not listed as presets. In that case, provide the base URL, auth header behavior if required, and either discover models from the endpoint or enter the model ID manually. Public endpoints should use HTTPS; plain HTTP is intended for localhost or private network hosts. The full preset list lives in [Model Providers](model-providers.html).
 
@@ -73,19 +74,15 @@ Current Claude models can expose `xhigh` where the provider supports it. Claude 
 
 ## Context Limits And Setup
 
-The model editor groups settings into tabs and supports OAuth connection before saving a configuration. Compatible endpoints can supply model metadata through discovery; Ollama setup can discover installed models from its base URL.
+The provider editor has Provider and Models tabs and supports OAuth connection before saving. Compatible endpoints can supply model metadata through discovery; Ollama setup can discover installed models from its base URL.
 
-In the Generation tab, `Context window (tokens)` sets the working context size and `Compact conversation at (tokens)` controls when history is compacted. The editor fills suggested positive values from the model's limits; verify the window against your server when discovery cannot report it.
+In the Models tab, `Context window` sets the working context size and `Compact at tokens` controls when history is compacted. The editor fills suggested positive values from the model's limits; verify the window against your server when discovery cannot report it.
 
 OpenAI-compatible and Ollama configurations also expose `Max output (tokens)`. Leave room for input; for context windows smaller than 32,768 tokens, the editor limits output to one quarter of the window. OpenAI and Anthropic adapters manage their output budgets without this control. Conversation composers offer searchable model selection, saved favorites, and supported reasoning-effort overrides.
 
-## Manage Model Configurations
+## Manage Provider Connections
 
-Use the Models collection toolbar to search configurations, including connected OAuth account labels, filter by provider, default status, authentication, or kind, and sort the results. Select configurations to delete several at once only after checking that no project, agent, or Mixture of Models still depends on them.
-
-OAuth credentials are stored as reusable provider connections. Multiple compatible model configurations can link to the same connection, so refreshed credentials and account identity stay consistent across those models. The model editor shows the selected provider account and lets you connect a new account or choose an existing compatible connection. Before disconnecting one, review the models listed as using it.
-
-OpenVibely refreshes eligible OAuth credentials before expiry and persists refreshed state so restarts do not revert to stale tokens. If a provider rejects refresh or requires renewed consent, the affected connection is marked for reauthentication instead of silently borrowing another account. Usage and cooldown state remain attributed to the exact provider connection.
+Each provider card represents a connection and its discovered models. Edit the connection to change authentication or use its **Models** tab for per-model settings. Credentials and refresh state are shared across models linked to that connection; usage remains attributed to the account used.
 
 ## Mixture Of Models
 
@@ -117,7 +114,7 @@ For supported OpenAI and Claude models, the model controls offer **Fast mode**. 
 
 ## Composer Model Menu
 
-In Chat or a task thread, click the model name at the bottom of the composer to open **Models**. **Command/Ctrl+M** opens or closes the same menu. The menu selects from your configured models; add or edit configurations in **Settings → Models**.
+In Chat or a task thread, click the model name at the bottom of the composer to open **Models**. **Command/Ctrl+M** opens or closes the same menu. The menu selects from your configured models; add or edit configurations in **Settings → Providers**.
 
 ### Find And Select A Model
 

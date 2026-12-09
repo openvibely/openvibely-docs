@@ -17,7 +17,7 @@ See [Installation](installation.html) if OpenVibely is not installed yet.
 
 ## 2. Add A Model In The App
 
-Open **Settings → Models** and create a model configuration. For the shortest Codex path, add `gpt-5.6-sol` with `medium` reasoning effort and set it as the default model.
+Open **Settings → Providers**, add a provider connection, and save it to discover its models. Open the connection’s **Models** tab to choose defaults. For the shortest Codex path, add `gpt-5.6-sol` with `medium` reasoning effort and set it as the default model.
 
 | Provider Path | Typical Setup |
 |---|---|

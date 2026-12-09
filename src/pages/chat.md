@@ -201,3 +201,9 @@ For SVG drawings, interactive HTML outputs, gallery controls, and revision examp
 ## Working Across Servers
 
 In **All Projects**, choose a server and then a project before sending. Search either picker to find the destination. The model picker groups choices by provider and uses that server’s models. Switching destinations preserves draft text and attachments. An offline destination blocks sending until it is reachable or you choose another one. See [Servers](servers.html).
+
+## Navigate Conversation History
+
+Use the prompt markers beside Chat or a task thread to preview earlier requests and jump directly to them. Choose **Latest** to return to current messages. New prompts update the navigation automatically, and older history loads as needed.
+
+The message box expands as you type multiple lines, then scrolls internally when it reaches its height limit. Sending or clearing the draft returns it to its normal size.

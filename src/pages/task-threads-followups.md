@@ -130,3 +130,9 @@ While a follow-up response is running, the send control becomes `Stop response`.
 | [Worker Capacity & Dispatch](workers.html) | Follow-ups wait for task execution capacity. |
 | [Task Diffs & Review](task-diffs-review.html) | Open the composer’s change summary to review diffs and follow-up changes. |
 | [Git Worktrees & Merge Safety](git-worktrees.html) | Repository-backed follow-ups continue in isolated task worktrees. |
+
+## Navigate Conversation History
+
+Use the prompt markers beside Chat or a task thread to preview earlier requests and jump directly to them. Choose **Latest** to return to current messages. New prompts update the navigation automatically, and older history loads as needed.
+
+The message box expands as you type multiple lines, then scrolls internally when it reaches its height limit. Sending or clearing the draft returns it to its normal size.

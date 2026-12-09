@@ -1,6 +1,6 @@
 # Model Providers
 
-Model providers are configured through the Models UI and stored as `LLMConfig` records.
+Connect accounts in **Settings → Providers**. Each connection provides a model catalog and per-model settings.
 
 For API-key versus subscription sign-in, local inference setup, and the built-in agent runtime, see [Bring Your Own Model Access](models.html#bring-your-own-model-access).
 
@@ -25,7 +25,7 @@ Claude Opus and Sonnet configs are alternatives for teams using Anthropic. Local
 
 ## OpenAI-Compatible Providers
 
-OpenAI-compatible configs are for providers and gateways that expose an OpenAI-style Chat Completions API. The Models UI includes built-in presets for common hosted providers, inference gateways, and local runtimes, plus a custom option for anything else.
+OpenAI-compatible configs are for providers and gateways that expose an OpenAI-style Chat Completions API. The Providers UI includes built-in presets for common hosted providers, inference gateways, and local runtimes, plus a custom option for anything else.
 
 Use a preset when available so OpenVibely can fill the expected endpoint pattern and attempt model discovery. Use `Custom OpenAI-Compatible` when you need to supply your own base URL, model list URL, auth header name or prefix, extra headers, or extra request body fields. If discovery returns no usable model list, enter the model ID manually.
 
@@ -45,7 +45,7 @@ These presets are convenience defaults, not separate provider types. They all sa
 
 ## Google Gemini
 
-In **Settings → Models**, choose **Google Gemini**, then use an API key or OAuth. For Google sign-in, select **Personal (Google AI subscription)** or **Business (Google Cloud)**. Supply the optional Google Cloud project for business accounts when required; `GOOGLE_CLOUD_PROJECT` supplies the fallback. Finish sign-in and wait for account setup to complete before using the model.
+In **Settings → Providers**, choose **Google Gemini**, then use an API key or OAuth. For Google sign-in, select **Personal (Google AI subscription)** or **Business (Google Cloud)**. Supply the optional Google Cloud project for business accounts when required; `GOOGLE_CLOUD_PROJECT` supplies the fallback. Finish sign-in and wait for account setup to complete before using the model.
 
 Compatible model configurations share the saved Google connection and refreshed credentials. Model access depends on the connected account. Gemini 4 through business Code Assist sign-in is not yet verified.
 
@@ -79,7 +79,7 @@ The Google-hosted Claude entries encode effort in the model selection. Google-ho
 
 Hosted OAuth can use provider-specific client IDs, client secrets, authorization URLs, token URLs, and scopes. `APP_BASE_URL` controls public callback origins, and `OAUTH_REDIRECT_MODE` controls hosted vs localhost/manual behavior.
 
-OAuth provider accounts are saved as reusable connections that compatible model configurations can share. OpenVibely refreshes eligible credentials before expiry, persists the rotated credentials, isolates refresh cooldowns and usage by connection, and marks only the affected connection when reauthentication is required. Search on the Models page includes provider-account labels, making it easier to find every configuration linked to an account.
+OAuth provider accounts are saved as reusable connections that compatible model configurations can share. OpenVibely refreshes eligible credentials before expiry, persists the rotated credentials, isolates refresh cooldowns and usage by connection, and marks only the affected connection when reauthentication is required. Provider cards show account identities, and the composer groups model choices by provider connection.
 
 ## Reasoning Effort
 

@@ -37,3 +37,9 @@ The setting survives restarts in desktop and web installations. Desktop stores i
 - [Chat](chat.html): work with conversations across servers.
 - [Settings](settings.html): find the Servers controls and other settings.
 - [Environment Variables](environment.html): configure desktop local services at startup.
+
+## Cloud Workspaces
+
+In the desktop app, signing in with your OpenVibely account connects its available hosted workspaces through **Cloud**. The connection is associated with the signed-in local user and renews its authorization automatically. Use **Disconnect** or **Reconnect** for this managed connection; manually added servers keep their own credentials and settings.
+
+Server cards show live connection status. Unavailable servers reconnect with increasing, staggered delays; choose **Reconnect now** to try immediately. Background refreshes preserve the current workspace and saved project pins.

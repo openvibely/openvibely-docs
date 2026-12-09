@@ -9,7 +9,7 @@ Click the **gear at the bottom of the app rail** to open Settings. The left task
 | Servers | Connect other installations and control local execution. | [Servers](servers.html) |
 | Appearance | Theme colors, workspace layout, and conversation presentation. | See the controls below. |
 | Shortcuts | Search keyboard actions and filter by category; check the focus requirements for each shortcut. | [Keyboard Shortcuts](keyboard-shortcuts.html) |
-| Models | Connect API keys, supported subscription accounts, or local inference; configure models, defaults, and generation settings. | [Models](models.html) |
+| Providers | Connect API keys, supported subscription accounts, or local inference; configure models, defaults, and generation settings. | [Models](models.html) |
 | Agents | Configure reusable execution profiles, plugins, marketplace sources, skills, lifecycle hooks, and advanced settings. | [Agents](agents.html) |
 | Skills | Browse and manage reusable instructions, including bundled document skills and optional learning behavior. | [Skill Curation](skills-and-learning.html) |
 | Channels | Connect external services, authorize inbound users, and configure outbound destinations. | [Channels](channels.html) |
@@ -21,7 +21,7 @@ Available actions depend on your organization and project permissions. Opening S
 
 ## Appearance: Themes
 
-Open **Settings → Appearance → Themes**, search the theme catalog, and select a palette. Theme previews show how the colors fit together. The chosen theme applies across the workspace, including conversations, boards, schedules, and code review.
+Open **Settings → Appearance → Themes**, search the theme catalog, and select a palette. Theme previews show how the colors fit together. **OpenVibely Onyx** adds a dark palette with blue accents. The chosen theme applies across the workspace, including conversations, boards, schedules, and code review.
 
 ## Appearance: Layout
 
