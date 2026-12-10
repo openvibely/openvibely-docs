@@ -417,6 +417,11 @@ function clientScript() {
       var sidebar = document.querySelector('.sidebar');
       var sidebarNav = document.querySelector('.sidebar-nav');
       var topbar = document.querySelector('.topbar');
+      function syncTopbar() {
+        if (topbar) topbar.classList.toggle('scrolled', window.scrollY > 8);
+      }
+      syncTopbar();
+      window.addEventListener('pageshow', syncTopbar);
       var docsShell = document.querySelector('.docs-shell');
       var skipLink = document.querySelector('.skip-link');
       var toggle = document.querySelector('.menu-toggle');
@@ -680,6 +685,7 @@ function clientScript() {
       // throttling, dropping later pushState calls while the article changes.
       // Navigation still saves immediately; scrolling saves once it settles.
       window.addEventListener('scroll', function () {
+        syncTopbar();
         window.clearTimeout(scrollSaveTimer);
         scrollSaveTimer = window.setTimeout(saveScrollPosition, 200);
       }, { passive: true });
@@ -988,7 +994,6 @@ function pageTemplate({ title, body, activeFile, modified, contents, searchIndex
       <nav class="mobile-hubs" aria-label="Documentation areas">${hubLinks(details.hub.id)}</nav>
       <nav class="sidebar-nav" data-hub="${details.hub.id}">${sidebar(details.hub, activeFile)}</nav>
       <div class="mobile-nav-actions"><a href="https://github.com/openvibely/openvibely">GitHub</a><a href="https://openvibely.ai/login">Log in</a></div>
-      <div class="sidebar-footer"><a href="llms.txt">llms.txt</a><a href="llms-full.txt">llms-full.txt</a><a href="sitemap.xml">sitemap</a></div>
     </aside>
     <div class="nav-backdrop" aria-hidden="true"></div>
     <main id="main-content" class="main">
