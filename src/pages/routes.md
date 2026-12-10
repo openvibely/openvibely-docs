@@ -13,7 +13,7 @@ This reference summarizes the major route groups registered by OpenVibely. Use r
 | Automations | `/automations`, `/automations/new`, builder, live graph, pause, resume, external refresh, and delete actions |
 | Schedule | `/schedule`, `/tasks/:taskId/schedule`, `/schedules/:id`, `/schedules/:scheduleId/reschedule` |
 | Agents | `/agents`, `/agents/generate`, plugin state/marketplaces/install, lifecycle hooks, skills JSON, agent-owned skill routes |
-| Models | `/models`, `/models/ollama/available`, model OAuth routes |
+| Providers | `/providers`, provider settings, refresh, reconnect, and delete actions. `/models` opens the same Providers page for old bookmarks; model OAuth routes remain available. |
 | Workers | `/workers`, worker stats routes |
 | Channels | `/channels`, GitHub, Slack, Telegram, Discord, Email, outbound message targets, webhooks |
 | Worktrees | `/tasks/:taskId/worktree`, merge, PR, resolve, abort, cleanup, settings |

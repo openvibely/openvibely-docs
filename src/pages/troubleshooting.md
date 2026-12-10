@@ -81,8 +81,8 @@ This page collects common operational issues that follow from the source-verifie
 
 ## Mixture Of Models Is Slow Or Expensive
 
-- Reduce the number of reference models.
-- Lower Reference Timeout or use faster reference configs.
+- Select a single model when the extra calls and latency are not useful.
+- The 0.17.0 Providers page has no mixture editor; see [existing mixture behavior](mixture-of-models.html).
 - Check provider rate limits and underlying model credentials.
 - Remember every turn calls all references plus the aggregator.
 

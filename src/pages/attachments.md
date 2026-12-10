@@ -16,6 +16,8 @@ Use attachments when the prompt needs something that is easier to provide as a f
 
 ## What The UI Shows
 
+Video attachments show thumbnail previews in attachment rows and galleries. Open the attachment to play it in the shared viewer.
+
 Attachment components include file lists, image previews, download links, delete controls, and file-size formatting. The task workspace supports multiple files with a max-size hint. Repeated drag-and-drop or file-picker additions accumulate instead of replacing earlier selections.
 
 Open a file to use the shared viewer. Previews support PDF, Word documents, spreadsheets, images/SVG, video/audio, text, JSON, HTML, and Markdown. The viewer supports fullscreen viewing and downloads; desktop downloads can use the native Save As dialog. In image views, Left and Right move between images, plus and minus change zoom, 0 resets zoom, and Escape closes the viewer. Sent task attachments remain available in the Details panel's `Files` view.

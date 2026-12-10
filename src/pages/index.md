@@ -10,9 +10,9 @@ Goal loops drive unfinished work forward. Main models use skills and preserve pr
 
 Self-hosted, single binary, SQLite by default, and built for teams that want speed without giving up control, auditability, or ownership.
 
-Choose from hosted providers, model gateways, and local inference. Bring API keys for Anthropic, OpenAI, DeepSeek, Mistral, Groq, and more; access models through gateways such as OpenRouter and NVIDIA NIM; connect supported Anthropic or OpenAI subscription accounts; or run local models through Ollama, LM Studio, vLLM, and other compatible servers. Built-in presets and custom OpenAI-compatible endpoints let you use additional providers and self-hosted gateways.
+Connect OpenAI, Anthropic, or Google Gemini with an API key or supported account sign-in. Use built-in OpenVibely model access, or connect Ollama, LM Studio, vLLM, SGLang, LiteLLM, or a custom compatible server. Save a provider connection to discover its available models.
 
-OpenVibely includes its own agent runtime—no separate coding-agent CLI is required. [Choose your model access](models.html#bring-your-own-model-access) or explore the [provider catalog](model-providers.html#built-in-presets).
+OpenVibely includes its own agent runtime—no separate coding-agent CLI is required. [Choose your model access](models.html#bring-your-own-model-access) or explore the [provider catalog](model-providers.html#provider-matrix).
 
 ## Start Fast
 
@@ -22,7 +22,7 @@ Choose the native desktop app or a server with a browser UI. The recommended com
 
 The installer verifies the release and selects the correct architecture-specific artifact. See [Installation](installation.html) for installed locations, pinned versions, and source builds.
 
-The first useful path is UI-first: add a model, create or select a project, then use Chat or Tasks to start work.
+The first useful path is UI-first: connect a provider, choose a model, create or select a project, then use Chat or Tasks to start work.
 
 | What You Want To Do | Start Here |
 |---|---|

@@ -81,7 +81,7 @@ The Chat bypass is intentional. You can keep planning, creating tasks, and check
 |---|---|
 | Tasks queuing across all projects | Raise the Global limit (if machine and provider can handle it) |
 | One project always queued while others are idle | Raise that project's limit |
-| A specific model is the bottleneck | Set a per-model pool limit on the Models page to fence it off |
+| A specific model is the bottleneck | Open **Settings → Providers → Edit → Models**, select the model, and set **Max workers** |
 | Machine or provider getting saturated | Lower the Global limit |
 | One project shouldn't block others | Set a cap on that project so it can't consume all global slots |
 | Local Ollama or self-hosted model is slow | Lower the model pool limit for that model config |
@@ -100,5 +100,5 @@ Open **Settings → Workers** to monitor running tasks and queues and change wor
 | [Task Threads & Follow-Ups](task-threads-followups.html) | Follow-ups queue when task capacity is full |
 | [Chat](chat.html) | Chat bypasses task limits and stays responsive while workers are busy |
 | [Chat](chat.html) | Launching many parallel tasks from Chat makes worker limits matter more |
-| [Models](models.html) | Configure per-model pool limits on the Models page |
+| [Models](models.html) | Configure per-model limits in a provider connection’s Models tab |
 | [Projects](projects.html) | Projects can have their own worker caps set here or on the project settings page |

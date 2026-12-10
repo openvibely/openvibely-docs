@@ -2,7 +2,7 @@
 
 OpenVibely is a native desktop app and browser-based workbench for AI-assisted software work that gets more useful the more project work flows through it. The UI is the primary surface: it gives teams a place to configure models and agents, select a project, create work, monitor execution, review changes, automate recurring tasks, and let OpenVibely build durable project memory from completed work.
 
-OpenVibely is **bring your own model access** across hosted providers, gateways, and local inference. Use API keys with Anthropic, OpenAI, DeepSeek, Mistral, Groq, and other providers; connect through OpenRouter, NVIDIA NIM, or a custom OpenAI-compatible gateway; sign in with supported Anthropic/OpenAI subscription accounts; or use local servers such as Ollama, LM Studio, and vLLM. Its built-in agent runtime connects directly to those endpoints; no external coding-agent CLI is required. See [Models](models.html#bring-your-own-model-access), the [provider catalog](model-providers.html#built-in-presets), and [Runtime Dependencies](installation.html#runtime-dependencies).
+Connect your own OpenAI, Anthropic, or Google account, use built-in OpenVibely model access, or run local inference through Ollama, LM Studio, vLLM, SGLang, LiteLLM, or a custom compatible endpoint. The built-in agent runtime connects directly to those services. See [Models](models.html), [Model Providers](model-providers.html), and [Runtime Dependencies](installation.html#runtime-dependencies).
 
 ## Product At A Glance
 
@@ -24,7 +24,7 @@ OpenVibely is **bring your own model access** across hosted providers, gateways,
 | Automations | Project-scoped visual graphs that connect schedules, tasks, Agents, Native approvals, supported GitHub actions, and outcomes through explicit handoffs. | [Automations](automations.html) |
 | Scheduling | Time-based automation for one-time, recurring, and system maintenance runs. | [Schedule](schedule.html), [Scheduled Task Runs](scheduled-tasks.html) |
 | Alerts | Failure and follow-up notices, human approval decisions, provider usage alerts, and update availability. | [Alerts](alerts.html) |
-| Providers | UI-managed access to Anthropic, OpenAI, Google Gemini, Ollama, OpenAI-compatible providers, and Mixture of Models virtual configs with defaults, auth options, tool policy, and capacity controls. | [Models](models.html), [Mixture of Models](mixture-of-models.html), [Model Selection & Tool Policy](model-selection-tool-policy.html), [Model Providers](model-providers.html), [Worker Capacity & Dispatch](workers.html) |
+| Providers | Connect OpenVibely, OpenAI, Anthropic, Google Gemini, or compatible inference servers; discover models and configure defaults and capacity. | [Models](models.html), [Mixture of Models](mixture-of-models.html), [Model Selection & Tool Policy](model-selection-tool-policy.html), [Model Providers](model-providers.html), [Worker Capacity & Dispatch](workers.html) |
 | Agents | Reusable AI worker profiles with prompts, skills, plugins, MCP servers, permissions, routing, and lifecycle hooks. | [Agents](agents.html), [Lifecycle Hooks](lifecycle-hooks.html), [Skill Curation](skills-and-learning.html) |
 | Plugins and marketplaces | Extend agents with selected integration packages and manage the sources used to discover them. | [Agent Editor Tabs](agents.html#agent-editor-tabs), [Runtime Capabilities](runtime-capabilities.html) |
 | Skills and learning | Use bundled or imported skills, manage their availability, and optionally enable learning from completed work. | [Skill Curation](skills-and-learning.html), [Lifecycle Hooks](lifecycle-hooks.html) |
@@ -56,7 +56,7 @@ See [Multi-Agent Workflows](workflows.html) for practical examples and where to 
 | Divide one request across parallel workers and review roles | [Swarms](swarm-orchestration.html) |
 | Run one task at a particular time or interval | [Schedule](schedule.html) |
 | Reuse a graph of tasks, triggers, approvals, and outcomes | [Automations](automations.html) |
-| Get advice from several models for one visible response | [Mixture of Models](mixture-of-models.html) |
+| Understand existing mixtures that combine advice from several models | [Mixture of Models](mixture-of-models.html) |
 
 ## What Makes It Different
 

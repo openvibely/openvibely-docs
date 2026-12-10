@@ -30,7 +30,7 @@ If `AUTH_ENABLED` is unset, auth is inferred enabled when both username and pass
 
 ## Model Provider Configuration
 
-Most model setup happens in the Models UI, not environment variables. Use that screen to configure provider auth, default models, OpenAI-compatible base URLs, gateway headers, and model discovery/manual model IDs. Environment variables are mainly for bootstrap secrets and deployment-wide OAuth settings.
+Open **Settings → Providers** to connect accounts or inference servers, discover models, and choose defaults. The connection form accepts authentication and server URLs; it does not expose manual model IDs or custom gateway headers. Environment variables provide bootstrap secrets and deployment-wide OAuth settings. See [Model Providers](model-providers.html).
 
 ## Integration Variables
 

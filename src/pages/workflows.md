@@ -6,15 +6,15 @@ OpenVibely coordinates work through Chat orchestration, task chaining, swarms, a
 
 | What You Need | Use | How To Start |
 |---|---|---|
-| Discuss a goal and coordinate several tasks interactively | Chat orchestration | Open **Chat** from the rail and use **Orchestrate** mode. |
+| Discuss a request and coordinate several tasks interactively | Chat orchestration | Open **Chat** from the rail and use **Orchestrate** mode. |
 | Run a known follow-up after one task | Task chaining | Open the task's right-hand panel and select **Chaining**. |
 | Divide one request among parallel workers with review and integration roles | Swarm | Create a task and enable **Swarm mode**. |
 | Save a reusable graph of tasks, schedules, approvals, and outcomes | Automation | Open **Automations** from the rail and create or edit a graph. |
-| Obtain advice from several models for one visible response | Mixture of Models | Add a mixture in **Settings → Models**, then select it as the conversation or task model. |
+| Obtain advice from several models for one visible response | Mixture of Models | Use an existing mixture configuration; 0.17.0 has no mixture creation form. |
 
 ## Coordinate From Chat
 
-Describe the overall goal and ask Chat to create or coordinate tasks. You can inspect their threads from the left task list, send follow-ups, and return to Chat to adjust the plan. Use All projects when coordinating work across project workspaces; each created task still needs an owning project.
+Describe the overall request and ask Chat to create or coordinate tasks. You can inspect their threads from the left task list, send follow-ups, and return to Chat to adjust the plan. Use All projects when coordinating work across project workspaces; each created task still needs an owning project.
 
 Example: “Create separate tasks for the API and UI changes, then help me review their progress.” See [Chat](chat.html).
 

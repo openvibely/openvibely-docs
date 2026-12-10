@@ -42,8 +42,11 @@ Set `OPENVIBELY_LOCAL_BACKEND=off` to disable local execution in desktop mode. Y
 | OpenAI OAuth | `OPENAI_OAUTH_CLIENT_ID`, `OPENAI_OAUTH_CLIENT_SECRET`, authorize/token URL, scopes |
 | Google Gemini OAuth | `GEMINI_OAUTH_CLIENT_ID`, `GEMINI_OAUTH_CLIENT_SECRET`, `GOOGLE_CLOUD_PROJECT` |
 | Provider bootstrap | `ANTHROPIC_API_KEY` |
+| Automatic guest setup | `OPENVIBELY_DISABLE_GUEST_SETUP` |
 
-For hosted Gemini sign-in, configure a Google OAuth Web application client with `APP_BASE_URL/oauth2callback` as an authorized redirect URI. Without the hosted client credentials, Gemini sign-in uses localhost callbacks. `GOOGLE_CLOUD_PROJECT` is the fallback when the model’s Google Cloud project field is blank.
+For hosted Gemini sign-in, configure a Google OAuth Web application client with `APP_BASE_URL/oauth2callback` as an authorized redirect URI. Without the hosted client credentials, Gemini sign-in uses localhost callbacks. Set `GOOGLE_CLOUD_PROJECT` when a business account requires a Google Cloud project. The provider form does not expose a project field.
+
+Set `OPENVIBELY_DISABLE_GUEST_SETUP=true` to skip automatic guest-provider creation and its background setup and renewal worker. It defaults to false and does not delete existing providers or disable manually requested guest operations.
 
 ## Channels
 

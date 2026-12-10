@@ -4,7 +4,7 @@ OpenVibely works best when setup follows the product dependency order: model acc
 
 ## Setup Order
 
-1. Add at least one model from **Settings → Models**.
+1. Open **Settings → Providers** and connect an account or inference server. Save to discover models, then choose a default in the connection’s **Models** tab.
 2. Create or import a project from the plus menu beside the project tabs (or the project selector on narrow layouts).
 3. Optionally create reusable agents from **Settings → Agents**.
 4. Open Chat from the app rail to plan, or use **+ New task** above the left task list for clear work. Manage tasks from the left task list or the Tasks board.

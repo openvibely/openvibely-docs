@@ -4,19 +4,11 @@ A Mixture of Models is a virtual model config that asks one or more reference mo
 
 Use a mixture when a task benefits from multiple model perspectives and the extra calls, latency, and cost are justified.
 
-## Create A Mixture
+## Availability In 0.17.0
 
-Configure the individual model configs first. Then open `Models`, click `+ Add Model`, and choose `Mixture of Models`.
+The Providers page does not offer mixture creation or editing. The former **Add Model** dialog is no longer available. This guide describes existing mixture configurations and their runtime behavior.
 
-| Control | Behavior |
-|---|---|
-| Reference Models | Existing non-mixture configs that produce advisory output. |
-| Aggregator Model | The acting model that receives the references and returns the final response. |
-| Reference Timeout | Maximum wait for each reference call. The default is 90 seconds. |
-| Reference Temperature | Sampling temperature for advisory calls. The default is `0.6`. |
-| Aggregator Temperature | Sampling temperature for the final call. The default is `0.4`. |
-
-Choose at least one reference model and one aggregator. A mixture cannot use another mixture as a reference or aggregator. The same non-mixture config may be both a reference and the aggregator if that behavior is intentional.
+A mixture uses one or more non-mixture reference models and one non-mixture aggregator. Its saved settings include reference timeout and separate reference and aggregator temperatures.
 
 ## Execution Flow
 
@@ -30,7 +22,7 @@ Reference outputs do not appear as separate Chat or task messages. The final res
 
 ## Cost And Capacity
 
-Each turn calls every reference model and then the aggregator. The Models dialog displays the expected call count and a cost warning. For example, three references mean four provider calls per turn.
+Each turn calls every reference model and then the aggregator. For example, three references mean four provider calls per turn.
 
 Reference calls fan out concurrently, but they still consume provider capacity and may encounter provider rate limits. The mixture's effective tool support comes from the aggregator, while actual task execution remains subject to global, project, and model worker limits.
 
@@ -38,13 +30,11 @@ Reference calls fan out concurrently, but they still consume provider capacity a
 
 A slow reference is bounded by the Reference Timeout. Reference advice is best-effort context; inspect the final response rather than assuming every configured reference contributed successfully.
 
-If the mixture is too slow or expensive, reduce the reference count, shorten the timeout, or choose faster reference configs. Use a single model for routine work where consensus is not valuable.
+For routine work, select a single model to avoid the additional calls and latency.
 
-## Editing And Deleting Models
+## Model Dependencies
 
-You cannot delete a model config while a mixture still depends on it as a reference or aggregator. Edit or delete the mixture first, then remove the underlying config.
-
-Changing an underlying model affects every mixture that references it. Use clear config names so the dependency is obvious in the Models UI.
+Existing mixtures refer to saved model configurations. Changing an underlying model affects mixtures that use it. Model deletion can be blocked while a mixture depends on it; the Providers page does not provide an editor for changing those references.
 
 ## Tool Policy
 
@@ -54,7 +44,7 @@ References are advisory and cannot mutate tasks, schedules, repositories, channe
 
 | Page | Why It Matters |
 |---|---|
-| [Models Overview](models.html) | Create model configs and defaults. |
+| [Models Overview](models.html) | Connect providers and choose model defaults. |
 | [Model Selection & Tool Policy](model-selection-tool-policy.html) | Tool availability follows the aggregator. |
 | [Model Providers](model-providers.html) | Configure the underlying provider models. |
 | [Worker Capacity & Dispatch](workers.html) | Task execution still respects capacity controls. |

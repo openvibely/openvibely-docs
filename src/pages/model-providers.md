@@ -4,55 +4,45 @@ Connect accounts in **Settings → Providers**. Each connection provides a model
 
 For API-key versus subscription sign-in, local inference setup, and the built-in agent runtime, see [Bring Your Own Model Access](models.html#bring-your-own-model-access).
 
-## Recommended Setup
+## Choose A Connection
 
-Start with one provider and model that fits your team's quality, latency, and cost requirements, then add specialized configs only when needed. For a straightforward Codex setup, choose `gpt-5.6-sol`. When a GPT-5.6 model config does not specify a reasoning effort, the runtime uses `medium`.
-
-Use higher reasoning effort for difficult implementation or review work when the additional latency is justified. Avoid assuming that a model name alone determines capability: runtime tools also depend on provider support, Chat mode, agent permissions, and configured integrations.
-
-Claude Opus and Sonnet configs are alternatives for teams using Anthropic. Local Ollama and OpenAI-compatible configs are useful when data location, custom gateways, or local capacity matter.
+Connect the account or inference server you intend to use, then select from its discovered models. Availability and supported settings depend on the account and provider. Set a default in the connection’s **Models** tab.
 
 ## Provider Matrix
 
-| Provider | Code Value | Key Details |
-|---|---|---|
-| Anthropic | `anthropic` | OAuth, API key; Anthropic API key can also serve as vision fallback when no vision-capable model is configured |
-| OpenAI | `openai` | OAuth, API key; OAuth includes account/workspace tracking |
-| Google Gemini | `gemini` | API key or Google sign-in; personal and business account types, shared OAuth connections, and quota tracking |
-| Ollama | `ollama` | Local provider with configurable base URL and default `http://localhost:11434` |
-| OpenAI-compatible | `openai_compatible` plus preset-specific values | OpenAI-style Chat Completions providers, gateways, and local endpoints with base URL, optional auth header settings, optional extra headers/body, and model discovery when supported |
-| Mixture of Models | `mixture` | Virtual config composed from existing non-mixture reference and aggregator model configs; no separate provider credential |
+| Connection | Setup |
+|---|---|
+| OpenVibely | Guest access or account sign-in for managed models and account credit. |
+| OpenAI, Anthropic | OAuth or an API key. Models depend on the connected account. |
+| Google Gemini | API key or Google sign-in with a Personal or Business account. |
+| Ollama | Server URL; the default is `http://localhost:11434`. |
+| LM Studio, vLLM, SGLang, LiteLLM | Server URL and an optional API key. |
+| Custom endpoint | An OpenAI-compatible server URL and optional API key. |
 
 ## OpenAI-Compatible Providers
 
-OpenAI-compatible configs are for providers and gateways that expose an OpenAI-style Chat Completions API. The Providers UI includes built-in presets for common hosted providers, inference gateways, and local runtimes, plus a custom option for anything else.
+Choose **LM Studio**, **vLLM**, **SGLang**, **LiteLLM**, or **Custom endpoint** in **Add provider**. Enter the server URL and an API key if the server requires one, then save to discover models. The endpoint must provide a compatible model list; this form does not offer manual model-ID entry.
 
-Use a preset when available so OpenVibely can fill the expected endpoint pattern and attempt model discovery. Use `Custom OpenAI-Compatible` when you need to supply your own base URL, model list URL, auth header name or prefix, extra headers, or extra request body fields. If discovery returns no usable model list, enter the model ID manually.
+Use HTTPS for public endpoints. Localhost and private-network endpoints can use HTTP. On a remote installation, the endpoint must be reachable from the server running OpenVibely.
 
-Public OpenAI-compatible endpoints should use HTTPS. Plain HTTP base URLs are accepted for localhost and private network hosts so local gateways can be used without public TLS.
+The 0.17.0 provider form does not expose the old hosted-provider preset list, custom auth headers, extra request bodies, or model-list URL controls. Existing configurations may retain those settings; they are not options in the new connection form.
 
 ### Built-In Presets
 
-OpenVibely ships presets for these OpenAI-compatible providers:
-
-| Category | Presets |
-|---|---|
-| Hosted gateways and provider routers | OpenRouter, NVIDIA NIM, DeepInfra, Fireworks, Groq, Mistral, Cerebras, Together, Hugging Face Router, DeepSeek, Moonshot, NovitaAI, Venice, Kilo Code, Arcee AI, GMI Cloud, Chutes |
-| Regional and platform providers | Qwen / DashScope, Qwen / DashScope Intl, Alibaba Coding Plan, Z.AI / GLM, Z.AI Coding Plan, Qianfan, StepFun, StepFun Step Plan, Tencent TokenHub, Tencent TokenHub Intl, Xiaomi MiMo |
-| Local and self-hosted runtimes | Local vLLM, LM Studio, SGLang, LiteLLM, Inferrs Local, ds4 Local |
-
-These presets are convenience defaults, not separate provider types. They all save as OpenAI-compatible model configs with preset-specific base URLs and discovery behavior.
+The connection choices above replace the old preset picker. Older saved connections may appear as **Existing connection**. See [provider setup](models.html#connect-a-provider).
 
 ## Google Gemini
 
-In **Settings → Providers**, choose **Google Gemini**, then use an API key or OAuth. For Google sign-in, select **Personal (Google AI subscription)** or **Business (Google Cloud)**. Supply the optional Google Cloud project for business accounts when required; `GOOGLE_CLOUD_PROJECT` supplies the fallback. Finish sign-in and wait for account setup to complete before using the model.
+In **Settings → Providers**, choose **Google Gemini**, then use an API key or OAuth. For Google sign-in, select **Personal** or **Business**. Administrators can set `GOOGLE_CLOUD_PROJECT` when a business account requires a Google Cloud project. Finish sign-in and wait for account setup to complete before using the model.
 
 Compatible model configurations share the saved Google connection and refreshed credentials. Model access depends on the connected account. Gemini 4 through business Code Assist sign-in is not yet verified.
 
-Gemini supports image attachments, tools, conversation compaction, and Google-backed web search with source links. Gemini 4 models provide the effort choices below and default to `medium`; temperature is not configurable for them. The default Gemini preset is `gemini-3.8-flash`.
+Gemini supports image attachments, tools, conversation compaction, and Google-backed web search with source links. The bundled Gemini catalog defaults to `gemini-4-neon` with `high` effort. Carbon, Hydrogen, and Argon default to `medium`; temperature is not configurable for these Gemini 4 models. Account discovery determines which models are available.
 
 | Model | Reasoning effort | Authentication |
 |---|---|---|
+| `claude-sonnet-5-5` | low / medium / high (default: medium) | OAuth only |
+| `claude-opus-5-5` | low / medium / high (default: medium) | OAuth only |
 | `claude-sonnet-5-5-low` | No separate effort dropdown | OAuth only |
 | `claude-sonnet-5-5-medium` | No separate effort dropdown | OAuth only |
 | `claude-sonnet-5-5-high` | No separate effort dropdown | OAuth only |
@@ -73,7 +63,7 @@ Gemini supports image attachments, tools, conversation compaction, and Google-ba
 | `gemini-3.1-pro-preview` | No separate effort dropdown | API key or OAuth |
 | `gemini-3-flash-preview` | No separate effort dropdown | API key or OAuth |
 
-The Google-hosted Claude entries encode effort in the model selection. Google-hosted Claude and GPT-OSS require OAuth and do not enable Google-backed web search. These are Google-provider configurations, separate from direct Anthropic or OpenAI connections.
+The Google-hosted Claude base entries expose a reasoning-effort selector. Older entries ending in `-low`, `-medium`, or `-high` encode effort in the model ID. Google-hosted Claude and GPT-OSS require OAuth and do not enable Google-backed web search. These are Google-provider configurations, separate from direct Anthropic or OpenAI connections.
 
 ## OAuth Variables
 
@@ -83,7 +73,7 @@ OAuth provider accounts are saved as reusable connections that compatible model 
 
 ## Reasoning Effort
 
-When a model supports reasoning modes, the model config UI shows an **Effort** dropdown. Models without reasoning support do not show the dropdown.
+When a model supports reasoning modes, the provider editor’s **Models** tab shows **Reasoning effort**. Models without reasoning support do not show the dropdown.
 
 **Codex (OpenAI) models**
 
@@ -105,7 +95,7 @@ When a model supports reasoning modes, the model config UI shows an **Effort** d
 | `gpt-5.3-codex` | low · medium · high · **xhigh** |
 | `gpt-5.4-mini` | low · medium · high · **xhigh** |
 
-The default effort is model-dependent. GPT-6.2 Astra/Sol and GPT-6.1 Sol/Terra default to `low`. GPT-6 Astra/Sol/Luna, GPT-5.6, GPT-5.5, and GPT-5.4 variants default to `medium`; GPT-5.3 Codex defaults to `high`. GPT-6.2 Astra/Sol, GPT-6 Astra, and GPT-6.1 Sol do not support `none` or configurable temperature, while GPT-6 Sol/Luna and GPT-6.1 Terra support `none`. The environment variable `OPENVIBELY_CODEX_REASONING_EFFORT` sets the configured-effort fallback when the model config does not specify one; unsupported values are normalized to a level the selected model accepts.
+The default effort is model-dependent. GPT-6.2 Astra/Sol, GPT-6.1 Sol/Terra, and GPT-5.6 Sol default to `low`. GPT-6 Astra/Sol/Luna, GPT-5.6 Terra/Luna, GPT-5.5, and GPT-5.4 variants default to `medium`; GPT-5.3 Codex defaults to `high`. GPT-6.2 Astra/Sol, GPT-6 Astra, and GPT-6.1 Sol do not support `none` or configurable temperature, while GPT-6 Sol/Luna and GPT-6.1 Terra support `none`. The environment variable `OPENVIBELY_CODEX_REASONING_EFFORT` sets the configured-effort fallback when the model config does not specify one; unsupported values are normalized to a level the selected model accepts.
 
 **Anthropic (Claude) models**
 

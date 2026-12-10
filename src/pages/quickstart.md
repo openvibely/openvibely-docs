@@ -15,20 +15,20 @@ Use this UI-first flow to get from an installed OpenVibely app to a running AI c
 
 See [Installation](installation.html) if OpenVibely is not installed yet.
 
-## 2. Add A Model In The App
+## 2. Connect A Provider
 
-Open **Settings → Providers**, add a provider connection, and save it to discover its models. Open the connection’s **Models** tab to choose defaults. For the shortest Codex path, add `gpt-5.6-sol` with `medium` reasoning effort and set it as the default model.
+Open **Settings → Providers → Add provider**. Choose the provider, connect your account or enter its API key/server URL, and save. Models are discovered for the connection.
 
-| Provider Path | Typical Setup |
+| Connection | Setup |
 |---|---|
-| OpenAI | OAuth or API key auth for Codex models. Suggested starting model: `gpt-5.6-sol`; if its model config does not specify a reasoning effort, the runtime uses `medium`. |
-| Anthropic | OAuth or API key auth for Claude models. Useful as a secondary coding model. |
-| Ollama | Local model server, defaulting to `http://localhost:11434` when no base URL is set. |
-| OpenAI-compatible | Use a built-in preset or custom endpoint for OpenAI-style Chat Completions providers and gateways. Presets include OpenRouter, NVIDIA NIM, DeepInfra, Fireworks, Groq, Mistral, Cerebras, Together, Hugging Face Router, DeepSeek, Qwen / DashScope, Z.AI / GLM, Tencent TokenHub, LiteLLM, vLLM, LM Studio, SGLang, and more. |
+| OpenVibely | Guest access or account sign-in for managed models and account credit. |
+| OpenAI, Anthropic | OAuth or an API key. Models depend on the connected account. |
+| Google Gemini | API key or Google sign-in with a Personal or Business account. |
+| Ollama | Server URL; the default is `http://localhost:11434`. |
+| LM Studio, vLLM, SGLang, LiteLLM | Server URL and an optional API key. |
+| Custom endpoint | An OpenAI-compatible server URL and optional API key. |
 
-Use the preset list when your provider appears there; OpenVibely can fill the expected endpoint pattern and try model discovery. Use `Custom OpenAI-Compatible` for a gateway or local runtime that needs its own base URL, auth header, extra headers/body, or manual model ID.
-
-Set a default model if you want new tasks to work without choosing a model every time. See [Model Providers](model-providers.html) for the full provider setup guide.
+Open **Edit → Models** on the provider card, select a model, mark it as **Default model**, and save. See [Model Providers](model-providers.html) for connection details and [Models](models.html) for model settings.
 
 ## 3. Create A Project
 

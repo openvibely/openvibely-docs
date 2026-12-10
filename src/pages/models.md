@@ -4,22 +4,11 @@ Models tell OpenVibely how to run AI work. Users configure them from Settings �
 
 ## Bring Your Own Model Access
 
-OpenVibely connects to hosted model providers, gateways, and local or self-hosted inference servers. Bring API keys for providers such as Anthropic, OpenAI, DeepSeek, Mistral, Groq, Cerebras, and Together; use gateways such as OpenRouter or NVIDIA NIM; connect supported Anthropic/OpenAI/Google accounts through OAuth; or run local inference. Built-in presets simplify setup, and custom OpenAI-compatible endpoints support additional providers and gateways. See the [provider catalog](model-providers.html#built-in-presets) for the full preset list.
-
-| Access Path | How To Set It Up |
-|---|---|
-| Provider API key | Choose Anthropic, OpenAI, Google Gemini, or an OpenAI-compatible provider in **Settings → Providers**, select API-key authentication where offered, and enter your credentials. Usage is charged to your provider account. |
-| Anthropic subscription sign-in | Choose Anthropic and OAuth, then connect your Claude account using the built-in sign-in flow. The app implements subscription OAuth access; availability and usage limits depend on the connected account. |
-| OpenAI subscription sign-in | Choose OpenAI and OAuth, then connect your ChatGPT account using the built-in sign-in flow. The app uses the connected account's supported model access and limits. |
-| Google sign-in | Choose Google Gemini and OAuth, then select your personal or business account type. See [Gemini setup and models](model-providers.html#google-gemini). |
-| Local Ollama | Run Ollama with an installed model, choose Ollama, and set the base URL reachable from OpenVibely. The default is `http://localhost:11434`. |
-| Other local or self-hosted inference | Choose an OpenAI-compatible preset such as LM Studio, Local vLLM, or SGLang, or supply a custom compatible endpoint and model ID. |
-
-API-key billing and subscription access are separate authentication paths. Connecting an account does not guarantee every model or feature is available on its plan. Choose the auth method that matches the access you intend to use.
+Connect OpenAI, Anthropic, or Google Gemini with supported account sign-in or an API key. Use the built-in OpenVibely provider for guest or account-credit access, or connect a local or self-hosted inference server. See [Model Providers](model-providers.html#provider-matrix) for the available connection choices.
 
 ### Local Inference Setup
 
-Start your inference server and load or install a model before configuring it in OpenVibely. Enter its base URL, discover models where supported or enter the model ID manually, then save the configuration and select it in Chat or a task. Configure authentication if your endpoint requires it.
+Start your inference server and load or install a model before configuring it in OpenVibely. Enter its base URL, save the connection to discover models, then select one in Chat or a task. Configure authentication if your endpoint requires it.
 
 The endpoint must be reachable from the machine or container running OpenVibely. For a remote server or Docker installation, `localhost` refers to that runtime, not automatically to your laptop. Set context and output limits to match your inference server. Coding and orchestration capabilities depend on the selected model's tool support and quality.
 
@@ -50,25 +39,26 @@ Use the provider card or account usage popup to reconnect without leaving your c
 
 ## Supported Providers
 
-| Provider | Typical Use |
+| Connection | Setup |
 |---|---|
-| Anthropic | Hosted Claude models through OAuth or API key auth. |
-| OpenAI | Hosted OpenAI/Codex-compatible flows through OAuth or API key auth. |
-| Ollama | Local models through a local or configured Ollama base URL. |
-| OpenAI-compatible | Providers and gateways that expose an OpenAI-style Chat Completions API, including presets and custom endpoints. |
-| Mixture of Models | A virtual config that sends a turn to multiple reference models, then asks one configured aggregator model to produce the final response. |
-
-A `test` provider exists in source code for tests and is not documented as a normal production provider.
+| OpenVibely | Guest access or account sign-in for managed models and account credit. |
+| OpenAI, Anthropic | OAuth or an API key. Models depend on the connected account. |
+| Google Gemini | API key or Google sign-in with a Personal or Business account. |
+| Ollama | Server URL; the default is `http://localhost:11434`. |
+| LM Studio, vLLM, SGLang, LiteLLM | Server URL and an optional API key. |
+| Custom endpoint | An OpenAI-compatible server URL and optional API key. |
 
 ## OpenAI-Compatible Models
 
-Choose an OpenAI-compatible preset when your provider or gateway already matches one of the supported setup patterns. OpenVibely ships presets for hosted gateways and providers such as OpenRouter, NVIDIA NIM, DeepInfra, Fireworks, Groq, Mistral, Cerebras, Together, Hugging Face Router, DeepSeek, Moonshot, DashScope/Qwen, Z.AI/GLM, StepFun, Tencent TokenHub, and several local runtimes including vLLM, LM Studio, SGLang, LiteLLM, Inferrs, and ds4. Presets fill in the expected endpoint details and, when the provider exposes a compatible model list, the Providers screen can discover available models for you.
+Choose **LM Studio**, **vLLM**, **SGLang**, **LiteLLM**, or **Custom endpoint** in **Add provider**. Enter the server URL and an API key if the server requires one, then save to discover models. The endpoint must provide a compatible model list; this form does not offer manual model-ID entry.
 
-Use a custom OpenAI-compatible endpoint for local gateways, self-hosted inference, or providers that are not listed as presets. In that case, provide the base URL, auth header behavior if required, and either discover models from the endpoint or enter the model ID manually. Public endpoints should use HTTPS; plain HTTP is intended for localhost or private network hosts. The full preset list lives in [Model Providers](model-providers.html).
+Use HTTPS for public endpoints. Localhost and private-network endpoints can use HTTP. On a remote installation, the endpoint must be reachable from the server running OpenVibely.
+
+The 0.17.0 provider form does not expose the old hosted-provider preset list, custom auth headers, extra request bodies, or model-list URL controls. Existing configurations may retain those settings; they are not options in the new connection form.
 
 ## Reasoning And Model Settings
 
-The Model dialog shows only settings supported by the selected provider and model. `gpt-6-astra` offers `low`, `medium`, `high`, `xhigh`, and `max` reasoning effort, uses `medium` when no effort is configured, and does not support `none` or configurable temperature. `gpt-6-sol` and `gpt-6-luna` add `none` to those effort choices and also default to `medium`. OpenVibely hides Temperature for Astra and ignores stale submitted temperature values.
+The provider editor’s **Models** tab shows only settings supported by the selected provider and model. `gpt-6-astra` offers `low`, `medium`, `high`, `xhigh`, and `max` reasoning effort, uses `medium` when no effort is configured, and does not support `none` or configurable temperature. `gpt-6-sol` and `gpt-6-luna` add `none` to those effort choices and also default to `medium`. OpenVibely hides Temperature for Astra and ignores stale submitted temperature values.
 
 Current Claude models can expose `xhigh` where the provider supports it. Claude Opus 5.5, Fable 5.2, Mythos 5.2, Fable 5.1, and Mythos 5.1 are available in the Anthropic selector; consult [Model Providers](model-providers.html) for their supported effort levels and provider-specific constraints.
 
@@ -78,7 +68,7 @@ The provider editor has Provider and Models tabs and supports OAuth connection b
 
 In the Models tab, `Context window` sets the working context size and `Compact at tokens` controls when history is compacted. The editor fills suggested positive values from the model's limits; verify the window against your server when discovery cannot report it.
 
-OpenAI-compatible and Ollama configurations also expose `Max output (tokens)`. Leave room for input; for context windows smaller than 32,768 tokens, the editor limits output to one quarter of the window. OpenAI and Anthropic adapters manage their output budgets without this control. Conversation composers offer searchable model selection, saved favorites, and supported reasoning-effort overrides.
+OpenAI-compatible and Ollama configurations also expose `Max output tokens`. Leave room for input when setting this value. For context windows below 32,768 tokens, runtime budgeting caps the reserved output allowance at one quarter of the window, except when Ollama has an explicit output limit. This is a runtime budgeting rule, not a restriction enforced by the editor. OpenAI and Anthropic adapters manage their output budgets without this control. Conversation composers offer searchable model selection, saved favorites, and supported reasoning-effort overrides.
 
 ## Manage Provider Connections
 
@@ -86,11 +76,11 @@ Each provider card represents a connection and its discovered models. Edit the c
 
 ## Mixture Of Models
 
-Create a Mixture of Models after configuring the individual models it should call. Choose one or more references and one aggregator; references run concurrently as private advisory calls with tools disabled, then the aggregator receives their output and produces the visible response with its supported runtime capabilities.
+Existing mixtures combine private advice from reference models into one aggregator response. The 0.17.0 Providers page has no mixture creation or editing form. See [Mixture of Models](mixture-of-models.html) for existing-configuration behavior.
 
-Each turn calls every reference plus the aggregator, so the Models dialog shows the expected call count and cost warning. The dialog also controls reference timeout and separate reference/aggregator temperatures. Mixtures cannot recursively reference other mixtures, and a model config cannot be deleted while a mixture still depends on it.
+## Task Execution Settings
 
-See [Mixture of Models](mixture-of-models.html) for execution order, defaults, capacity, failure behavior, and tool policy.
+In a connection’s **Models** tab, select a model to set **Max workers**, **Worker timeout (seconds)**, and **Start created tasks automatically**. Save to apply the changes. See [Worker Capacity & Dispatch](workers.html) for how model limits combine with project and global limits.
 
 ## Choosing Defaults
 
@@ -106,8 +96,9 @@ For supported OpenAI and Claude models, the model controls offer **Fast mode**. 
 | Page | Why It Matters |
 |---|---|
 | [Quickstart](quickstart.html) | The first task requires at least one usable model. |
+| [Analytics](analytics.html#sidebar-usage-meters) | Check account credit, allowances, and reconnect status. |
 | [Agents](agents.html) | Agents can inherit or choose model behavior. |
-| [Mixture of Models](mixture-of-models.html) | Configures advisory references and the acting aggregator. |
+| [Mixture of Models](mixture-of-models.html) | Explains existing mixture configurations. |
 | [Model Selection & Tool Policy](model-selection-tool-policy.html) | Explains Plan/Orchestrate tool boundaries and provider-native tools. |
 | [Worker Capacity & Dispatch](workers.html) | Model configs participate in capacity control. |
 | [Model Providers](model-providers.html) | Provider-specific setup details live there. |

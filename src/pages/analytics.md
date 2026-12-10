@@ -27,7 +27,7 @@ Analytics is the quantitative view of whether project work is producing useful o
 
 **Provider accounts**
 
-OAuth-connected provider accounts (Anthropic, OpenAI) show a live usage card so users can see which account is consuming capacity.
+Connected provider accounts show a live usage card so users can see which account is consuming capacity.
 
 Analytics charts are rendered in the browser timezone so time-axis labels match local working hours. Long-range views can be used to inspect skill learning trends over time, not just short-term task usage.
 
@@ -45,6 +45,14 @@ Where your provider account offers usage-reset credits or grants, the usage cont
 Provider-account usage is also available directly in the app rail. Hover over or click a meter to see allowances, reset countdowns, and refresh controls without leaving your work. Usage updates are shared with Analytics. Gemini meters show its five-hour and weekly quotas when supplied by the connected account.
 
 Choose **Settings → Appearance → Account usage meters** for Logos + rings, Circle + dots, Circle + dots + numbers, Logo fill, or Logos + bars. Meters depend on provider usage data and account access; they are not spending limits or automatic scheduling controls.
+
+## Account Credit And Reconnects
+
+The OpenVibely account meter shows available model credit, including guest access where offered. Sign in to use your account’s credit. This balance is separate from the estimated task costs in Analytics; insufficient credit prevents new model work from continuing.
+
+When an account needs authentication, use its usage popup to sign in or reconnect without leaving the current project. Signing out preserves the account identity and usage history. Reconnect to restore access; retained usage does not mean the account is still authenticated.
+
+See [provider account access](models.html#openvibely-account-access) for setup.
 
 ## Account Usage Permissions
 

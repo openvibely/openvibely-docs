@@ -59,7 +59,7 @@ The narrow strip at the far left is the app rail. These are its destinations in 
 | Bar chart | [Analytics](analytics.html) | Inspect outcomes, performance, token usage, costs, and provider limits. |
 | Checklist | [Pulse](insights.html) | See running, waiting, and upcoming work and pulse summaries. |
 | History arrow / clock | [Reflection](insights.html) | Review historical activity and generated reflections. |
-| Gear, pinned at the bottom | Settings | Configure Appearance, Models, Agents, Channels, Workers, and other preferences. |
+| Gear, pinned at the bottom | Settings | Configure Appearance, Providers, Agents, Channels, Workers, and other preferences. |
 
 Workspace and Insights are navigation group names; in the compact rail, use the icons and their labels to find those destinations. The task rows and category headings sit in the separate task list beside the rail.
 
