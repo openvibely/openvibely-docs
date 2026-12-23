@@ -24,7 +24,7 @@ In the Goal editor, describe a clear completion condition and choose **Save**. E
 
 To remove a goal, choose **Clear goal**, or clear the objective text and save. See [The Right-Hand Task Panel](task-threads-followups.html#the-right-hand-task-panel) for opening and navigating Details.
 
-If the task has worktree-backed changes, `Auto-merge to target branch when goal is achieved` can merge through the guarded worktree flow when the Goal Agent marks the goal achieved. This setting is independent from `Auto-merge to target branch on successful completion`, and both are off by default. Paused, blocked, cleared, and failed goals do not trigger goal-based merging.
+In **Details → Git**, choose **Auto-merge** or **Create PR** and set the trigger to **Goal achieved**. The action waits for the stored goal to reach `achieved`. Paused, blocked, cleared and failed goals do not trigger it.
 
 ## Goal Statuses
 

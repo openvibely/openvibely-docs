@@ -15,7 +15,15 @@ Use follow-ups when the task is still the right unit of work but needs clarifica
 | Changes update | New follow-up changes can refresh diffs and review state. |
 | Alerts | Failed follow-ups or tasks needing more input can create attention notices. |
 
+## Collect Follow-Ups
+
+Select text in the thread and open the sparkle menu. Choose **Add to checklist** to save the quote with an optional note or files. Select several items to send them together. Files stay private until you send the item.
+
+Type `@` to reference another task by name, including tasks on connected servers. The agent receives the task reference so you can ask it to compare results or follow up.
+
 ## Choose A Model In The Composer
+
+Each task remembers **Default**, **Auto**, or your specific model choice. The picker updates when a provider refreshes its model list.
 
 Click the model name at the bottom of the task composer or press **Command/Ctrl+M**. The menu offers provider submenus, search, favorites, and model-supported Reasoning effort and Fast mode controls. Existing tasks save their own conversation model settings. See [Composer Model Menu](models.html#composer-model-menu) for the full guide.
 
@@ -37,7 +45,7 @@ The panel provides these tabs, with **Computer** available when project computer
 
 | Tab | What You Can Do |
 |---|---|
-| **Details** | Edit Model, Agent, Category, Priority, and Tag. Inspect execution status and timing, the task prompt, [Task Goal](task-goals.html), auto-merge settings, and worktree information when available. Swarm tasks also show their swarm context. |
+| **Details** | Edit Model, Agent, Category, Priority, and Tag. Inspect execution status and timing, the task prompt, [Task Goal](task-goals.html), automatic merge and PR settings, and worktree information when available. Swarm tasks also show their swarm context. |
 | **Computer** | Enable the task computer, view its desktop, and choose the tool destination. See [Task Computers](#using-a-task-computer). |
 | **Schedule** | Configure or manage this task's timed runs. See [Scheduled Task Runs](scheduled-tasks.html). |
 | **Chaining** | Configure how this task hands work to a child task. See [Task Chaining & Branch Lineage](task-chaining.html). |

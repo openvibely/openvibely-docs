@@ -22,8 +22,9 @@ Select `New Automation`, then choose a starting point.
 | `Template` | Starts from the maintained Native SDLC or GitHub SDLC topology. |
 | `Describe` | Generates a browser-local design from a natural-language description for you to review. |
 | `Custom` | Opens the builder with an empty custom graph. |
+| `Import` | Select a `.yaml` or `.yml` file up to 64 KiB and preview the draft in the destination project. |
 
-All three paths use the same graph builder and validation rules. A generated design is not active until you select `Save changes`.
+Check the project and server before importing. All four paths open the same builder. Save the draft to activate it.
 
 ## Find, Duplicate, Or Delete Automations
 
@@ -61,7 +62,8 @@ In Graph, select `Add node`, choose a supported capability, and drag from one no
 | `Task` | Defines project work, optionally assigned to a selected Agent. |
 | `Create notification` | Creates a Native Alert notification when its connected task runs. |
 | `Human approval` | Waits for a person to approve or reject the notification in Alerts. |
-| `Approved inbox` | Receives approved Native work and creates the next visible task. |
+| `Approved inbox` | Processes approved work on its schedule. |
+| `Publish to Channel` | Sends a reviewed message to a saved destination or a specific reply thread. |
 | `Native implementation` | Performs approved implementation work inside OpenVibely. |
 | `Create GitHub issue` | Creates a supported GitHub issue handoff. |
 | `Human assignment` | Waits for an issue to be assigned in GitHub. |
@@ -107,6 +109,13 @@ Editing a disabled Automation does not activate it. Saving preserves its current
 Native SDLC and GitHub SDLC Automations show `Update to latest template` when a newer maintained template revision is available.
 
 Updating replaces the current nodes, connections, prompts, and schedules with the latest template. The Automation name and lifecycle state are preserved, but template customizations are not merged. Review the confirmation carefully before applying the update.
+
+## Publish A Reviewed Message
+
+1. Save a destination in **Channels** for X, Slack, Discord, Telegram or email.
+2. Connect **Human approval** to **Approved inbox**, then **Publish to Channel**. Choose the recipient and set the inbox schedule.
+3. In **Alerts**, check the account, destination and exact message. Private context stays out of the sent message.
+4. Choose **Approve publication**. The next inbox run sends the approved version. Editing the draft clears approval and requires another review.
 
 ## Human Review Boundaries
 

@@ -21,7 +21,7 @@ Available actions depend on your organization and project permissions. Opening S
 
 ## Appearance: Themes
 
-Open **Settings → Appearance → Themes**, search the theme catalog, and select a palette. Theme previews show how the colors fit together. **OpenVibely Onyx** adds a dark palette with blue accents. The chosen theme applies across the workspace, including conversations, boards, schedules, and code review.
+Open **Settings → Appearance → Themes**, search the theme catalog, and select a palette. The default theme is **OpenVibely Indigo**. The former Dark theme is now **Classic**. **OpenVibely Onyx** adds a dark palette with blue accents. The chosen theme applies across the workspace, including conversations, boards, schedules, and code review.
 
 ## Appearance: Layout
 
@@ -69,5 +69,7 @@ Open **Custom pages** to describe a page for an agent to build, install an exist
 ## App Updates
 
 Administrators can enable or disable automatic installation in **Settings → App updates**. It is enabled by default on supported installations. See [Updates](updates.html#automatic-updates) for idle waiting, manual acceptance, and retries.
+
+Choose **New** under **Frame** for a slimmer top bar and left rail with faded tab dividers.
 
 Layout defaults are **Default** surfaces, **Floating** task list, **Detached** project tabs, **Logos + rings** usage meters, and **Faint tint** board columns. Saved layout choices are kept in local storage. Settings reopens the last section you visited, with Agents as the initial section.

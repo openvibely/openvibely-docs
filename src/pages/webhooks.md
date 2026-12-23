@@ -18,6 +18,10 @@ Open `Channels`, choose Webhooks, and create a webhook for the project that shou
 | Title template | Controls the generated task title. |
 | Prompt template | Controls the generated task prompt. |
 | Default priority | Sets the priority for created tasks. |
+| Task defaults | Set the model, primary agent, tag and goal. Goals use literal text. |
+| Git | Choose automatic merging or PR creation, a trigger and a target branch. |
+
+Use the editor’s template hints and sample cURL request to check the title and prompt. For remote projects, use the URL shown for the project’s server.
 
 ## Trigger Boundary
 

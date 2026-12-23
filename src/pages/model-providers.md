@@ -79,6 +79,7 @@ When a model supports reasoning modes, the provider editor’s **Models** tab sh
 
 | Model | Effort levels |
 |---|---|
+| `gpt-6.3-astra` | low · medium (default) · high · xhigh · **max** |
 | `gpt-6.2-astra` | low · medium · high · xhigh · **max** |
 | `gpt-6.2-sol` | low · medium · high · xhigh · **max** |
 | `gpt-6-astra` | low · medium · high · xhigh · **max** |
@@ -101,6 +102,7 @@ The default effort is model-dependent. GPT-6.2 Astra/Sol, GPT-6.1 Sol/Terra, and
 
 | Model | Effort levels |
 |---|---|
+| Claude Opus 5.6 | low · medium (default) · high · xhigh · **max** |
 | Claude Opus 5.5 | low · medium · high · xhigh · **max** |
 | Claude Sonnet 5.5 | low · medium · high · xhigh · **max** |
 | Claude Haiku 5.5 | low · medium · high · xhigh · **max** |
@@ -120,7 +122,7 @@ The default effort is model-dependent. GPT-6.2 Astra/Sol, GPT-6.1 Sol/Terra, and
 
 `xhigh` and `max` are distinct effort choices on models that support both. Claude Haiku 5.5 defaults to `medium` and supports API key or OAuth authentication; it does not support configurable temperature.
 
-Claude Opus 5.5 uses a 128K default and maximum output-token allowance in the Anthropic runtime.
+Claude Opus 5.5 and 5.6 use a 128K default and maximum output-token allowance in the Anthropic runtime.
 
 If a configured effort level is not supported by the selected model, OpenVibely falls back to the nearest supported level automatically.
 

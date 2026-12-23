@@ -16,7 +16,7 @@ Use attachments when the prompt needs something that is easier to provide as a f
 
 ## What The UI Shows
 
-Video attachments show thumbnail previews in attachment rows and galleries. Open the attachment to play it in the shared viewer.
+The server storing the video generates and caches a thumbnail on first request. Install FFmpeg there for video previews in Chat and Files. Docker includes it, and macOS and Windows can also use native thumbnail tools. Without a thumbnail, you can still play formats your browser supports. Open the attachment to play it in the shared viewer.
 
 Attachment components include file lists, image previews, download links, delete controls, and file-size formatting. The task workspace supports multiple files with a max-size hint. Repeated drag-and-drop or file-picker additions accumulate instead of replacing earlier selections.
 

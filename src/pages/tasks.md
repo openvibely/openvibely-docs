@@ -74,7 +74,7 @@ The new task appears in the task list for its project and in All projects. You c
 | Category | Places the card in Backlog or Active. |
 | Priority | Helps order and triage work. |
 | Tag | Organizes work with a built-in or custom project tag. |
-| Auto-merge | Independently merges after successful completion, after an attached goal is achieved, or both. Both triggers are off by default. |
+| Git | Choose Auto-merge or Create PR, a trigger and a target branch. Automation is off by default. |
 | Attachments | Adds files as extra task context. |
 
 Existing tasks open directly to their thread. Edit properties in the resizable Details panel, switch to `Changes` for code review, and use the panel's `Files`, `Schedule`, `Lifecycle`, and `Chaining` views for supporting work. Each task remembers whether its panel is open and which tab was selected. See [The Right-Hand Task Panel](task-threads-followups.html#the-right-hand-task-panel) for its tabs, optional Computer view, resizing, and how the panel works alongside Changes.
@@ -113,9 +113,15 @@ Use Command/Ctrl+K to open the breadcrumb selector, Command/Ctrl+Shift+Up or Dow
 
 ## Auto-Merge Triggers
 
-Tasks expose two independent, default-off worktree merge triggers. `Auto-merge to target branch on successful completion` runs after a successful task turn. `Auto-merge to target branch when goal is achieved` waits until the stored Task Goal reaches `achieved`, including when the Goal Agent confirms it after lifecycle review. Enable either or both to match the workflow; paused, blocked, cleared, and failed goals do not trigger a goal-achieved merge.
+In **Details → Git**, select **Auto-merge** to merge locally or **Create PR** to open a GitHub pull request. Choose **Successful completion** or **Goal achieved** and a target branch. Use the buttons below the composer to change or disable the action during a run.
 
-Both settings use the guarded worktree merge flow. Conflicts, stale branches, missing worktrees, and other unsafe states remain visible for manual recovery instead of being forced through.
+You need Manage permission. For a PR, choose a branch that exists locally and on GitHub. Follow-ups update the same open PR. If someone else changes the remote branch, review their changes before retrying.
+
+## Task Tabs And Split View
+
+Choose **Open in new tab** from a task card or the sidebar. To compare conversations, use **Split view** or drag a tab to the left or right edge of another conversation. Drag the divider to resize the panes. You can switch sides from the tab menu.
+
+To continue on another machine, see [Move a task](servers.html#move-a-task).
 
 ## Reviewing Work
 

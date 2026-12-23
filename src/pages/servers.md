@@ -17,7 +17,17 @@ For SSO, save the server first, then choose **Sign in with SSO**. Saved password
 
 Models and agents come from the selected destination. Server icons distinguish remote work in project and task navigation. Connecting a server does not copy its repositories or move execution onto your local machine.
 
-Switching destinations preserves draft text and attachments. See [Chat](chat.html#working-across-servers) for conversations across servers and [Projects](projects.html) for project settings.
+For **New Task**, select the server and model, then send. If the project is missing, a destination organization admin can clone the published default branch automatically using that server’s credentials. Local edits and project settings stay on the source machine.
+
+## Move A Task
+
+In an idle task, select the destination server and model, then send a follow-up. The move starts when you send. Once confirmed, the destination owns the task and the source machine can go offline.
+
+The conversation, saved attachments, linked PR details, unpushed commits and edits travel together. Ignored files, agent assignments and automatic merge settings stay behind. **Moving back replaces the destination’s existing task checkout**, including destination-only files. Save any work there first.
+
+Both servers must support transfers. The limit is 100 MB. Send or remove draft attachments first. Resolve Git conflicts, clear active goals and remove schedules or task chains before moving. Swarms, automation tasks, channel tasks, submodules and Git LFS are unsupported.
+
+See [Chat](chat.html#working-across-servers) for conversations across servers.
 
 ## Reconnect An Offline Server
 

@@ -13,7 +13,7 @@ Use schedules for work that should happen later or repeatedly without requiring 
 | Run at | The first or next intended run time. |
 | Next run | The exact computed upcoming execution time shown on schedule cards and task details. |
 | Enabled state | Keeps the schedule record while allowing future runs to pause. |
-| Auto-merge | Lets an eligible repository-backed scheduled task merge to its target branch after completion when enabled in the schedule/task setup. |
+| Git | Choose Auto-merge or Create PR on successful completion or goal achievement. The choice persists across scheduled runs. |
 | System schedules | Visible maintenance tasks such as memory consolidation and skill library upkeep. |
 
 ## Supported Recurrence
