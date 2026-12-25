@@ -62,6 +62,12 @@ Mermaid diagrams in responses render directly in Chat and task threads, making f
 | Streaming responses | Watch answers arrive live instead of waiting for a full page refresh. |
 | Clear history | Reset the conversation for the selected project when needed. |
 
+## Reference A Task
+
+Type `@` and search by task name. Select a result to give Chat the exact task reference. In Shared Chat, choose the project first. You can also reference tasks on connected copies of that project.
+
+For example, mention two tasks and ask, “Which parts of these changes overlap?” To follow up on a specific passage in an agent’s reply, open the [task thread](task-threads-followups.html#collect-follow-ups).
+
 ## Work With Documents
 
 Attach a document or describe a new one, then ask the AI to read, create, or edit it. The built-in Paperworks skills support Word files, spreadsheets, presentations, and PDFs, with published outputs for download and follow-up revisions. Use Orchestrate for file creation or edits. See [Documents With Paperworks](documents.html) for examples and setup.

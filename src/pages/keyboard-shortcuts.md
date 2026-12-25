@@ -19,6 +19,8 @@ Move between projects, tasks, and automations.
 | Previous task | Mod + Shift + , | On task pages, including the composer. Stops at the start; New task opens the last item. |
 | Next task | Mod + Shift + . | On task pages, including the composer. Stops at the end; New task opens the first item. |
 | Last visited task | Mod + Shift + L | Requires a previous task visit in this project and browser session. Works from the task composer. |
+| Zoom out the workspace | ⌘ + − | macOS desktop app only. Each press reduces zoom by 5 percentage points, down to 50%. |
+
 ## Task workspace
 
 Navigate the task list and inspect your work.
@@ -37,14 +39,13 @@ Write messages and revisit earlier inputs.
 
 | Action | Keys | Context |
 |---|---|---|
+| Open the mini composer | Alt + Enter (Option + Enter on macOS) | Hover over or select text in an agent’s reply in a [task thread](task-threads-followups.html#collect-follow-ups). |
 | Send message | Enter | From the composer. |
 | Insert a new line | Shift + Enter | From the composer. |
 | Steer the current turn | Mod + Enter | When a response is running and steering is available. |
 | Previous message in history | ↑ | Composer must have saved message history. Start from the first line with no selection. |
 | Next message in history | ↓ | Only while browsing message history, with no selection; eventually restores your draft. |
 | Exit message history | Esc | Only while browsing composer message history. Restores your draft. |
-| Jump to previous message | ⌘ + ↑ | In the conversation or its composer. macOS only. |
-| Jump to next message | ⌘ + ↓ | In the conversation or its composer. macOS only. |
 ## Menus & panels
 
 Use these when the relevant control has keyboard focus.

@@ -15,6 +15,8 @@ You can also ask a coding task to create a custom page. Published pages appear i
 
 Open the page's chat panel to ask questions, use its available actions, or request changes. The panel supports model selection, attachments, clarification questions, queued follow-ups, steering, and Stop. Its conversation persists when you leave and return.
 
+Type `@` in the side chat to reference a task from the page’s project. For example, select the task that built a dashboard and ask which data it uses. See [Reference a task](chat.html#reference-a-task).
+
 The assistant can edit the page's files and publish the changes. Publication refreshes the page while preserving its URL, saved data, and conversation. Pages explicitly supply context to their chat; the assistant does not automatically read everything displayed inside the page.
 
 ## Saved Data And Backend Actions

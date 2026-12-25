@@ -117,6 +117,10 @@ Updating replaces the current nodes, connections, prompts, and schedules with th
 3. In **Alerts**, check the account, destination and exact message. Private context stays out of the sent message.
 4. Choose **Approve publication**. The next inbox run sends the approved version. Editing the draft clears approval and requires another review.
 
+Choose **Fixed destination** to send every approved message to one saved target. Choose **Matching destination** when each reply should go to the original recipient or thread. A reply needs exactly one matching saved target. If there’s no unique match, use **Copy Response** and **Open Original** in Alerts to reply manually.
+
+Check delivery in [Alerts](alerts.html#review-a-publication). If a send is interrupted and delivery can’t be confirmed, the automation leaves it for review to avoid sending a duplicate.
+
 ## Human Review Boundaries
 
 Native approvals must be completed by a person in Alerts. GitHub assignment, pull request review, and merge remain human-controlled in GitHub. An Automation can observe those decisions and continue through configured handoffs, but it cannot approve itself or grant itself merge, release, or deployment authority.

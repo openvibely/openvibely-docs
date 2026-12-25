@@ -17,7 +17,21 @@ Use follow-ups when the task is still the right unit of work but needs clarifica
 
 ## Collect Follow-Ups
 
-Select text in the thread and open the sparkle menu. Choose **Add to checklist** to save the quote with an optional note or files. Select several items to send them together. Files stay private until you send the item.
+Hover over a paragraph in an agent’s reply or select a specific passage. Click the sparkle beside it to open the mini composer. Hover over a table cell to quote its row, or the header to quote the whole table.
+
+Open **Choose action** and pick what to do with the quote.
+
+- **Explain** asks for a plain-language explanation without changes.
+- **Plan** asks for an implementation plan and waits for your approval.
+- **Do** asks the agent to implement and verify the change.
+- **Custom** sends your own instruction with the quote.
+- **Add to checklist** saves the quote with an optional note or files for later.
+
+Check the action before pressing Enter. The mini composer remembers your last choice for the session.
+
+To save a list as separate items, hover over the heading immediately above it and choose **Add to checklist**. To follow up, select one saved item above the main composer, add your instruction, and send. Select the item again to deselect it. Its files stay private until you send it and count toward the [three-file limit](attachments.html#where-users-add-attachments).
+
+## Reference Another Task
 
 Type `@` to reference another task by name, including tasks on connected servers. The agent receives the task reference so you can ask it to compare results or follow up.
 

@@ -23,9 +23,15 @@ For **New Task**, select the server and model, then send. If the project is miss
 
 In an idle task, select the destination server and model, then send a follow-up. The move starts when you send. Once confirmed, the destination owns the task and the source machine can go offline.
 
-The conversation, saved attachments, linked PR details, unpushed commits and edits travel together. Ignored files, agent assignments and automatic merge settings stay behind. **Moving back replaces the destination’s existing task checkout**, including destination-only files. Save any work there first.
+The conversation, checklist, saved attachments, linked PR details, unpushed commits and edits travel together. Ignored files, agent assignments and automatic merge settings stay behind. **A transfer replaces any existing checkout for that task on the destination**, including untracked and ignored files. Save any destination-only work elsewhere first.
 
 Both servers must support transfers. The limit is 100 MB. Send or remove draft attachments first. Resolve Git conflicts, clear active goals and remove schedules or task chains before moving. Swarms, automation tasks, channel tasks, submodules and Git LFS are unsupported.
+
+## Work Across Project Copies
+
+Use `@` to reference a task on another connected copy of the same project. An agent can inspect its thread or swarm, edit the task, start it, or send a follow-up when your permissions allow. The task stays on its server and uses that server’s workers.
+
+Automations can act on accessible tasks across project copies, but create new tasks on their own server. If a server is offline, search results may be incomplete.
 
 See [Chat](chat.html#working-across-servers) for conversations across servers.
 

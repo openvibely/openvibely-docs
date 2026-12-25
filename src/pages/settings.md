@@ -21,12 +21,13 @@ Available actions depend on your organization and project permissions. Opening S
 
 ## Appearance: Themes
 
-Open **Settings → Appearance → Themes**, search the theme catalog, and select a palette. The default theme is **OpenVibely Indigo**. The former Dark theme is now **Classic**. **OpenVibely Onyx** adds a dark palette with blue accents. The chosen theme applies across the workspace, including conversations, boards, schedules, and code review.
+Open **Settings → Appearance → Themes**, search the theme catalog, and select a palette. The default theme is **OpenVibely Indigo**. The former Dark theme is now **OpenVibely Carbon**. Upgrading from the old default switches you to Indigo once. Select Carbon to keep the previous palette. **OpenVibely Onyx** adds a dark palette with blue accents. The chosen theme applies across the workspace, including conversations, boards, schedules, and code review.
 
 ## Appearance: Layout
 
 | Control | Choices And Purpose |
 |---|---|
+| Frame | **New** is the default, with a slimmer top bar, narrower left rail, and faded tab dividers. Choose **Classic** for the previous layout. |
 | Surfaces | **Default** uses the theme's standard backgrounds. **Layered** separates the outer frame, page, and cards with distinct shades. |
 | Task list | **Floating** leaves a gap between the list and main page. **Unified** joins them into one continuous surface. |
 | Project tabs | **Detached** keeps tabs separate from the page. **Attached** visually connects the active tab to the page. |
@@ -34,6 +35,8 @@ Open **Settings → Appearance → Themes**, search the theme catalog, and selec
 | Task board columns | **Faint tint**, **Filled**, **Inset cards**, or **Tint + header strip** changes how the board's drop zones and cards are distinguished. |
 
 Use the visual previews to compare options. These change presentation; closing tabs, moving tasks, and changing task categories are separate workspace actions.
+
+Layout defaults are **Default** surfaces, **Floating** task list, **Detached** project tabs, **Logos + rings** usage meters, and **Faint tint** board columns. Saved layout choices are kept in local storage. Settings reopens the last section you visited, with Agents as the initial section.
 
 ## Account Usage Meters
 
@@ -69,7 +72,3 @@ Open **Custom pages** to describe a page for an agent to build, install an exist
 ## App Updates
 
 Administrators can enable or disable automatic installation in **Settings → App updates**. It is enabled by default on supported installations. See [Updates](updates.html#automatic-updates) for idle waiting, manual acceptance, and retries.
-
-Choose **New** under **Frame** for a slimmer top bar and left rail with faded tab dividers.
-
-Layout defaults are **Default** surfaces, **Floating** task list, **Detached** project tabs, **Logos + rings** usage meters, and **Faint tint** board columns. Saved layout choices are kept in local storage. Settings reopens the last section you visited, with Agents as the initial section.

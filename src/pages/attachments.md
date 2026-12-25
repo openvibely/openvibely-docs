@@ -14,6 +14,10 @@ Use attachments when the prompt needs something that is easier to provide as a f
 | Follow-ups | Help explain review feedback, errors, screenshots, or additional instructions for the same task. |
 | Slack, Telegram, Discord, and Email | Add channel-uploaded files to the shared Chat/task context, including supported images for vision-capable models. |
 
+Chat and task follow-ups accept up to three files per message. Files on the [selected checklist item](task-threads-followups.html#collect-follow-ups) share that limit. If the item has two files, you can attach one more in the composer.
+
+If an upload fails, choose **Retry** on the failed upload. You can keep files that already uploaded successfully.
+
 ## What The UI Shows
 
 The server storing the video generates and caches a thumbnail on first request. Install FFmpeg there for video previews in Chat and Files. Docker includes it, and macOS and Windows can also use native thumbnail tools. Without a thumbnail, you can still play formats your browser supports. Open the attachment to play it in the shared viewer.

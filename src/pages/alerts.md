@@ -19,6 +19,17 @@ System update status also appears on this page when a packaged desktop app or se
 | Bulk actions | In selection mode, marks several alerts read or deletes selected alerts after confirmation. |
 | Delete | Removes alerts that are no longer useful. |
 
+## Review A Publication
+
+Open the draft in Alerts and check the sending account, recipient or thread, subject, and message. **Private context** is only for your review.
+
+- **Approve publication** queues this version for the next Approved inbox run.
+- **Edit draft** lets you change the message. **Save for review** clears any approval, so approve the revised version before it can go out.
+- **Regenerate** asks the source task for a replacement draft while review is pending.
+- **Reject** stops the draft from being sent.
+
+If delivery failed before sending began, choose **Retry on next inbox run** when offered. If delivery is unconfirmed, check the destination before sending another copy. See [Publish a reviewed message](automations.html#publish-a-reviewed-message).
+
 ## Account Usage Alerts
 
 OpenVibely automatically monitors supported provider accounts and creates usage-limit alerts. Alerts identify the account and plan where available, so you can see which connection needs attention. Repeated alerts for the same limit window are deduplicated.

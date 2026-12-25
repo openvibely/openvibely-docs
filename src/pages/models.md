@@ -112,7 +112,10 @@ In Chat or a task thread, click the model name at the bottom of the composer to 
 - **Provider icons:** Select a provider in the icon rail to show its models. OpenAI-compatible configurations use their provider preset names where available.
 - **Search models:** Search by configuration name, provider, model ID, or the model's displayed details. Results appear directly in the menu across provider groups.
 - **Favorites:** Click a model's star to add or remove it from **Favorites** in the main menu. Favorites are saved, so frequently used models are easier to reach next time.
-- **Auto/default choices:** These appear when offered by the current composer. They follow the app's selection rules rather than selecting a named configuration explicitly. See [Model Selection & Tool Policy](model-selection-tool-policy.html).
+- **Default** uses the project default or falls back to the app default. Changing the default later does not switch tasks already assigned a model.
+- **Auto** lets OpenVibely select a model for the request. Select a named model to keep that task on a specific configuration.
+
+Available choices depend on the composer. See [Model Selection & Tool Policy](model-selection-tool-policy.html).
 
 Click a model row to select it. The composer displays the selected model. You can also navigate rows with Up/Down, move from the provider rail into the model list with Right, return to the rail with Left, and activate a focused model with Enter.
 
@@ -129,6 +132,8 @@ The menu shows controls supported by the selected model:
 Unsupported controls are hidden. You do not need duplicate model configurations just to change effort or Fast mode for a conversation.
 
 ### Where Choices Are Saved
+
+New tasks remember model preferences separately for each server. Choose the destination first, then check the model, reasoning effort, and Fast mode. A provider catalog refresh keeps your selection when the model is still available.
 
 Chat model choices and overrides are saved for the project conversation. In All projects Chat, the model, reasoning effort, and Fast mode preferences are saved separately for each user. Existing task threads save their own model settings. Effort and Fast mode overrides are tracked per model, so switching models can restore the corresponding saved choices. These conversation controls do not rewrite the shared model configuration in Settings.
 

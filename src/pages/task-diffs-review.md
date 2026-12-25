@@ -27,6 +27,8 @@ For non-worktree tasks, the Changes tab uses the latest non-empty execution diff
 
 Saved changes remain available during reruns and page reloads while a new diff is being prepared.
 
+The viewer displays up to 300 files, 1 MiB of diff text, and 20,000 lines in total. A single file’s diff is limited to 500 KiB and 20,000 lines. Look for **diff too large to display** or an omitted file count. Review the full changes in the worktree before merging.
+
 ## Live Diff Snapshots
 
 During task follow-up execution, OpenVibely can broadcast periodic `diff_snapshot` events. The task Changes view can refresh from those snapshots so reviewers see current file changes while work is still in progress instead of waiting for completion.
@@ -44,6 +46,8 @@ Sticky headers keep the current file controls visible. Switching diff layouts an
 ## Review Comments
 
 Review comments let users leave targeted feedback on generated changes. The review toolbar can submit accumulated comments back to the AI agent, reactivating the task so it can respond to the requested changes.
+
+Choose **Edit** on a saved line comment to revise it before submitting the review. Open views update the comments and review count as changes arrive.
 
 Use review comments when the task is close but needs specific edits. Use a normal task follow-up when the feedback is broader and not tied to a line or file.
 

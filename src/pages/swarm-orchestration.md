@@ -34,9 +34,8 @@ Workers begin in parallel after the plan is applied. They do not form a dependen
 |---|---|
 | `Worktree` | Code-writing workers that need separate repository branches and reviewable diffs. This is the default. |
 | `Read only` | Research, inspection, or review roles that should not write repository files. |
-| `Shared` | Work that intentionally uses a shared checkout. Use only when overlapping writes and coordination risks are understood. |
 
-For normal coding swarms, keep `Worktree`. Each worktree-backed child preserves its own branch, diff, retries, and follow-up history.
+Workers can no longer share a checkout. For coding swarms, keep `Worktree`. Each worktree-backed child preserves its own branch, diff, retries, and follow-up history.
 
 ## Board And Task Detail
 

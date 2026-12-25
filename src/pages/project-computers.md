@@ -40,6 +40,8 @@ Recording stops after ten minutes. Pause before entering private information: th
 
 Open **Chrome permissions → Import Chrome sign-ins** to search and select local Chrome cookies for explicit sharing with the task computer. Local import supports macOS and Linux; encrypted Linux cookies require access to an unlocked supported keyring. Enabling a computer does not import sign-ins automatically.
 
+For a task on a connected server, enable its task computer and open **Chrome permissions** to start an import yourself. You don’t need to wait for the agent to request a login. Import uses Chrome profiles available on the server running the task computer.
+
 Review each permission's scope and expiration. Select an existing permission to revoke it. Project-scoped permissions survive deletion of the task that created them. A remote hosted instance cannot read Chrome profiles on your laptop.
 
 
