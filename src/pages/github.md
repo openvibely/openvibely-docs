@@ -43,6 +43,8 @@ Topologies that discover assigned issues or observe trusted actors require the a
 
 ## Pull Request Safety
 
+To open a PR automatically when a task succeeds or reaches its goal, [configure Create PR](tasks.html#auto-merge-triggers) on the task. Follow-ups update the same open PR.
+
 Routine publication opens or reuses the task's linked pull request and updates the persisted task, issue, and pull request relationship. Replacing pull request branch history is a separate destructive capability intended only for explicitly approved cleanup. It requires confirmation and the exact current remote head SHA as a force-with-lease guard; use normal publication for ordinary revisions.
 
 Publication reconciles the persisted pull request with the current task branch, including after startup synchronization or a confirmed branch replacement. Reused pull requests keep their existing body unless OpenVibely has an explicit update to apply, and task branches preserve their ancestry instead of introducing unnecessary merge commits.

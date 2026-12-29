@@ -66,6 +66,8 @@ Treat rebase like any other review action: confirm the updated diff still matche
 
 ## Auto-Merge Discipline
 
+If you want to review changes on GitHub before merging, [choose Create PR](tasks.html#auto-merge-triggers) instead of Auto-merge.
+
 Leave auto-merge disabled until the team trusts the project, model, and agent combination. Even with auto-merge enabled, generated work should be understood as task output that may need review, tests, conflict handling, or pull request inspection.
 
 Good auto-merge candidates are low-risk, repetitive, well-tested tasks. Risky migrations, broad refactors, security-sensitive changes, or generated code touching unfamiliar areas should stay manual.

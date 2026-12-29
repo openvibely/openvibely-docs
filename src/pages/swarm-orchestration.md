@@ -11,7 +11,7 @@ Click **+ New task** above the left task list, or **Add Task** on the Tasks boar
 | Max workers | Limits how many worker slices the planner may create. The default is `3`; the allowed range is `1` to `8`. |
 | Worker isolation | Sets the default execution boundary for worker roles. |
 | Reviewer enabled | Adds a read-only review phase after required workers finish. Enabled by default. |
-| Merger enabled | Adds an integration phase after review. Enabled by default. |
+| Merger enabled | Integrates worker changes after review. Leave this enabled (the default) to use [Auto-merge or Create PR](tasks.html#auto-merge-triggers) on the swarm parent. |
 | Category | `Active` starts planning; `Backlog` defers planning until the parent is run or moved to Active. |
 
 Chat in `Orchestrate` mode can also create a swarm when you explicitly ask it to split one request across coordinated workers.

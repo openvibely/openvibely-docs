@@ -35,7 +35,9 @@ The built-in OpenVibely provider offers guest access where available. Sign in to
 
 ## Reconnect An Account
 
-Use the provider card or account usage popup to reconnect without leaving your current project. If a localhost callback cannot open on a remote installation, paste the full callback URL into the sign-in form and choose **Complete OAuth**. Sign-out retains the account identity and usage history; reconnect the same account to resume using it.
+Each OAuth account can be connected to only one provider card. If you see **This account is already connected**, use the card named in the message. If that card is signed out, choose **Reconnect** on the card or in the account usage popup. To add another card for the same provider, sign in with a different account.
+
+If a localhost callback cannot open on a remote installation, paste the full callback URL into the sign-in form and choose **Complete OAuth**. Sign-out retains the account identity and usage history; reconnect the same account to resume using it.
 
 ## Supported Providers
 
@@ -54,7 +56,7 @@ Choose **LM Studio**, **vLLM**, **SGLang**, **LiteLLM**, or **Custom endpoint** 
 
 Use HTTPS for public endpoints. Localhost and private-network endpoints can use HTTP. On a remote installation, the endpoint must be reachable from the server running OpenVibely.
 
-The 0.17.0 provider form does not expose the old hosted-provider preset list, custom auth headers, extra request bodies, or model-list URL controls. Existing configurations may retain those settings; they are not options in the new connection form.
+Existing connections may retain hosted-provider presets, custom authentication headers, extra request bodies, or a model-list URL. The provider form does not offer these settings for new connections.
 
 ## Reasoning And Model Settings
 
@@ -76,7 +78,7 @@ Each provider card represents a connection and its discovered models. Edit the c
 
 ## Mixture Of Models
 
-Existing mixtures combine private advice from reference models into one aggregator response. The 0.17.0 Providers page has no mixture creation or editing form. See [Mixture of Models](mixture-of-models.html) for existing-configuration behavior.
+Existing mixtures combine private advice from reference models into one aggregator response. You can use saved mixtures, but you cannot create or edit them in **Settings → Providers**. See [Mixture of Models](mixture-of-models.html) for existing-configuration behavior.
 
 ## Task Execution Settings
 

@@ -34,6 +34,10 @@ A chain trigger is evaluated from parent task progress. The most common pattern 
 
 A child task can be pre-created for visibility and marked `blocked` until its trigger condition is satisfied. That makes the workflow visible on the board without pretending the child is ready to run.
 
+## Disabling A Chain
+
+Disabling a chain removes blocked child tasks that have never run. Removal continues down the chain until it reaches a task that has already run or is no longer blocked. That task and its children stay on the board.
+
 ## Branch Lineage
 
 For repository-backed work, lineage is not only a task relationship. OpenVibely also preserves branch context so dependent work knows what it is based on.

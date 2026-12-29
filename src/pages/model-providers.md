@@ -25,7 +25,7 @@ Choose **LM Studio**, **vLLM**, **SGLang**, **LiteLLM**, or **Custom endpoint** 
 
 Use HTTPS for public endpoints. Localhost and private-network endpoints can use HTTP. On a remote installation, the endpoint must be reachable from the server running OpenVibely.
 
-The 0.17.0 provider form does not expose the old hosted-provider preset list, custom auth headers, extra request bodies, or model-list URL controls. Existing configurations may retain those settings; they are not options in the new connection form.
+Existing connections may retain hosted-provider presets, custom authentication headers, extra request bodies, or a model-list URL. The provider form does not offer these settings for new connections.
 
 ### Built-In Presets
 

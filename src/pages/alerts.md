@@ -28,6 +28,8 @@ Open the draft in Alerts and check the sending account, recipient or thread, sub
 - **Regenerate** asks the source task for a replacement draft while review is pending.
 - **Reject** stops the draft from being sent.
 
+X publication drafts must fit the 280 weighted-character limit before approval. If a draft is too long, choose **Edit draft**, shorten the post, then choose **Save for review** and approve the revised version.
+
 If delivery failed before sending began, choose **Retry on next inbox run** when offered. If delivery is unconfirmed, check the destination before sending another copy. See [Publish a reviewed message](automations.html#publish-a-reviewed-message).
 
 ## Account Usage Alerts

@@ -10,7 +10,7 @@ OpenVibely coordinates work through Chat orchestration, task chaining, swarms, a
 | Run a known follow-up after one task | Task chaining | Open the task's right-hand panel and select **Chaining**. |
 | Divide one request among parallel workers with review and integration roles | Swarm | Create a task and enable **Swarm mode**. |
 | Save a reusable graph of tasks, schedules, approvals, and outcomes | Automation | Open **Automations** from the rail and create or edit a graph. |
-| Obtain advice from several models for one visible response | Mixture of Models | Use an existing mixture configuration; 0.17.0 has no mixture creation form. |
+| Obtain advice from several models for one visible response | Mixture of Models | Choose a previously configured mixture. The Providers page cannot create new mixtures. |
 
 ## Coordinate From Chat
 

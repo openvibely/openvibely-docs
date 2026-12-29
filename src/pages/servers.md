@@ -23,9 +23,19 @@ For **New Task**, select the server and model, then send. If the project is miss
 
 In an idle task, select the destination server and model, then send a follow-up. The move starts when you send. Once confirmed, the destination owns the task and the source machine can go offline.
 
-The conversation, checklist, saved attachments, linked PR details, unpushed commits and edits travel together. Ignored files, agent assignments and automatic merge settings stay behind. **A transfer replaces any existing checkout for that task on the destination**, including untracked and ignored files. Save any destination-only work elsewhere first.
+Conversation-only tasks can move without a Git checkout. The conversation, checklist and saved attachments move with the task. Agent assignments and automatic Git actions stay on the source server.
 
-Both servers must support transfers. The limit is 100 MB. Send or remove draft attachments first. Resolve Git conflicts, clear active goals and remove schedules or task chains before moving. Swarms, automation tasks, channel tasks, submodules and Git LFS are unsupported.
+For tasks with a Git checkout, the move also includes linked PR details, unpushed commits and edits. Ignored files stay behind. If the task’s checkout is missing or inaccessible, restore it before moving.
+
+**Moving a checkout replaces the existing checkout for that task on the destination**, including untracked and ignored files. Save any destination-only work elsewhere first.
+
+Both servers must support transfers. The limit is 100 MB. Wait for uploads to finish. Attachments in your follow-up and unsent draft transfer automatically. If a draft attachment is unavailable, reattach it and retry.
+
+Only standalone tasks created in the app can move. Tasks with child tasks or pending messages can’t move. Wait for queued messages to finish, clear the goal even if it’s already achieved, remove schedules, disable chaining and resolve Git conflicts.
+
+If the transfer fails, fix the reported problem and send the saved draft again to retry the same task. If the destination task opens but you see no response, check its thread before resending. The follow-up may already be running.
+
+Swarms, automation tasks, channel tasks, submodules and Git LFS are unsupported.
 
 ## Work Across Project Copies
 

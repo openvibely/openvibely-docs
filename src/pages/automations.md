@@ -121,6 +121,19 @@ Choose **Fixed destination** to send every approved message to one saved target.
 
 Check delivery in [Alerts](alerts.html#review-a-publication). If a send is interrupted and delivery can’t be confirmed, the automation leaves it for review to avoid sending a duplicate.
 
+### Match Replies To Saved Destinations
+
+For **Matching destination**, have the source task call `create_notification` once per reply. Put the proposed reply in `body`, private context in `message` and the original public link in `metadata.original_url`. The link lets you check the conversation. OpenVibely matches the destination using these strings in `metadata`.
+
+| Field | Value |
+|---|---|
+| `platform` | Platform key saved in Channels |
+| `target_kind` | `user` or `email` for a direct recipient, `channel` or `chat` for a thread |
+| `target_id` | Exact recipient, channel or chat ID |
+| `thread_id` | Exact thread ID, or an empty string for a direct recipient |
+
+Verify the recipient and thread against the original link before approving. If the identifiers are missing or match more than one destination, the alert stays out of **Approved inbox**. Adding a destination later won’t queue that reply.
+
 ## Human Review Boundaries
 
 Native approvals must be completed by a person in Alerts. GitHub assignment, pull request review, and merge remain human-controlled in GitHub. An Automation can observe those decisions and continue through configured handoffs, but it cannot approve itself or grant itself merge, release, or deployment authority.

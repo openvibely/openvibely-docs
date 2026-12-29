@@ -17,6 +17,7 @@ Open `Channels`, choose Webhooks, and create a webhook for the project that shou
 | System instructions | Guides how OpenVibely should interpret incoming events. |
 | Title template | Controls the generated task title. |
 | Prompt template | Controls the generated task prompt. |
+| Category | Choose where new tasks appear on the board. The default is **Active**. |
 | Default priority | Sets the priority for created tasks. |
 | Task defaults | Set the model, primary agent, tag and goal. Goals use literal text. |
 | Git | Choose automatic merging or PR creation, a trigger and a target branch. |

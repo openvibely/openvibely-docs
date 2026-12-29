@@ -4,7 +4,7 @@ A Mixture of Models is a virtual model config that asks one or more reference mo
 
 Use a mixture when a task benefits from multiple model perspectives and the extra calls, latency, and cost are justified.
 
-## Availability In 0.17.0
+## Using Existing Mixtures
 
 The Providers page does not offer mixture creation or editing. The former **Add Model** dialog is no longer available. This guide describes existing mixture configurations and their runtime behavior.
 

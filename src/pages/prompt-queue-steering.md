@@ -36,9 +36,9 @@ In Chat or a task thread, choose `Edit` on a pending queued or steering message 
 
 ## Steering
 
-Steering is for correcting or redirecting the active response before it finishes. The web UI tracks the active turn and requires the expected turn id so a stale browser tab cannot accidentally steer the wrong response.
+Use **Steer** on a queued message to redirect the response currently in progress. Leave the message queued if you want it to start a separate turn after the current one finishes.
 
-Steering also works on task threads, not just Chat. When a follow-up is queued in a task thread, a Steer button appears on the pending input row. See [Task Threads & Follow-Ups](task-threads-followups.html) for details.
+In [task threads](task-threads-followups.html#steering-from-a-task-thread), **Steer** stays disabled while the task waits for a worker. It becomes available when the worker starts a turn that can accept the instruction.
 
 Use steering for immediate corrections:
 
@@ -46,7 +46,7 @@ Use steering for immediate corrections:
 Actually, do not include the deployment scripts in this plan. Keep the scope to the web UI and API handlers.
 ```
 
-If the active turn changed before the steering message is submitted, OpenVibely rejects the stale steer and the user should queue or send a normal follow-up instead.
+If the turn changes before you steer, check the queue before resending. If your message is still there, it can run as a follow-up.
 
 ## Channels Route Into Chat
 

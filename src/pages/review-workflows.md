@@ -38,6 +38,8 @@ Open a task's **Changes** view and choose a file from the sidebar explorer. File
 
 ## Choose Merge And Pull Request Targets
 
+To run a Git action automatically, [choose a trigger and target branch](tasks.html#auto-merge-triggers) in **Details → Git**.
+
 The Changes split buttons let you choose a local merge method and target branch, or a pull request repository and branch. The composer also provides access to Changes actions. Settings remain available while a task runs, but publication waits until it is eligible. OpenVibely rechecks the selected targets before acting.
 
 When direct pushes are unavailable, supported personal-token workflows can publish through a personal fork. See [GitHub](github.html#pull-requests-through-forks).

@@ -36,6 +36,17 @@ This page collects common operational issues that follow from the source-verifie
 - Use `OAUTH_REDIRECT_MODE=auto` or `hosted`.
 - Ensure provider callback URLs match the app callback routes.
 
+## OAuth Account Already Connected
+
+Open **Settings → Providers** and find the card named in the message. If it’s signed out, [reconnect the existing account](models.html#reconnect-an-account) to keep its usage history.
+
+## Dictation Does Not Work
+
+- **Dictation was denied.** On macOS, open **System Settings → Privacy & Security**. Check **Microphone** and **Speech Recognition** for OpenVibely or the browser you’re using. In a browser, also check the site’s microphone permission.
+- **Cannot access the microphone.** Check the selected audio input and make sure the microphone is connected.
+- **Dictation is unavailable here.** Open the web app in Chrome or Safari and try again.
+- **Dictation lost its connection.** Check your network before retrying.
+
 ## Local Repository Paths Are Missing
 
 - In server mode, set `OPENVIBELY_ENABLE_LOCAL_REPO_PATH=true`.
@@ -82,7 +93,7 @@ This page collects common operational issues that follow from the source-verifie
 ## Mixture Of Models Is Slow Or Expensive
 
 - Select a single model when the extra calls and latency are not useful.
-- The 0.17.0 Providers page has no mixture editor; see [existing mixture behavior](mixture-of-models.html).
+- You can’t edit a mixture in **Settings → Providers**. See [how existing mixtures work](mixture-of-models.html).
 - Check provider rate limits and underlying model credentials.
 - Remember every turn calls all references plus the aggregator.
 

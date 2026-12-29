@@ -124,9 +124,9 @@ Task-thread streams reconnect from their last received output offset and replay 
 
 ## Steering From A Task Thread
 
-When a follow-up is queued and the task thread shows a pending input row, a **Steer** button appears on that row. Steering from a task thread works the same way as Chat steering: it redirects the active turn rather than queuing behind it.
+While a task waits for a worker, you can edit or cancel a queued follow-up. **Steer** stays disabled until a worker starts a turn that can accept it.
 
-Use task-thread steering when you have already sent a follow-up but want to correct or narrow it before the worker picks it up. You can also cancel a queued follow-up before it is applied. If the turn has already started, the steer may be rejected and you should send a new follow-up instead.
+To change what the agent is doing now, choose **Steer** beside the queued message. To let the agent finish first, leave the message in the queue. See [Prompt Queue & Steering](prompt-queue-steering.html#steering).
 
 ## Edit Pending Instructions
 
